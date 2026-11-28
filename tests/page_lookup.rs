@@ -46,7 +46,8 @@ fn test_ac_005__unknown_page_exits_one_with_not_available_message() {
         .assert()
         .code(1)
         .stderr(predicate::str::contains("not available"))
-        .stderr(predicate::str::contains("nosuchpage"));
+        .stderr(predicate::str::contains("nosuchpage"))
+        .stderr(predicate::str::contains("http"));
 }
 
 /// @AC-035 — BR-26: TLDR_PAGES_SOURCE_LOCATION sets the base of the fetch URL, trailing slashes stripped.

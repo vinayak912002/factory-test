@@ -30,5 +30,6 @@ fn test_ac_038__request_over_ten_seconds_exits_one_with_network_error() {
         .code(1)
         .stdout(predicate::str::contains("List directory contents.").not())
         .stderr(predicate::str::is_empty().not())
-        .stderr(predicate::str::contains("not available").not());
+        .stderr(predicate::str::contains("not available").not())
+        .stderr(predicate::str::is_match("(?i)network|fetch").expect("valid regex"));
 }
