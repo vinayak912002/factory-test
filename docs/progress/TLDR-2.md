@@ -25,6 +25,12 @@ Lines marked (agent) are the agent's own notes; the others come from tool output
 - Cost: 0.0066 USD
 - Summary (agent): Reviewed TLDR-2 PR against AC-041/042/043, BR-14/30/31, design sections and engineering rules; no important findings, two minor notes.
 
+### code_reviewer attempt 2: failed
+
+- Session: `698bb84e-35c9-43fb-8a87-8cb3b65711e7/TLDR-2/-/code_reviewer/2`
+- Commit: none
+- Cost: 0.0079 USD
+
 ## Task TLDR-3
 
 ### researcher attempt 1: failed
@@ -103,6 +109,3 @@ Lines marked (agent) are the agent's own notes; the others come from tool output
 
 - Session: `698bb84e-35c9-43fb-8a87-8cb3b65711e7/TLDR-2/TLDR-4/implementer/2`
 - Commit: `2b3e8b5b160aa2aa2b1bfba17e84f298c56eeb0a`
-- Tests: `@AC-041` pass, `@AC-043` pass
-- Checks: build pass, lint pass, typecheck pass
-- Cost: 0.0050 USD
