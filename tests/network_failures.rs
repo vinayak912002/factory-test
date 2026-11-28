@@ -24,7 +24,7 @@ fn test_ac_038__request_over_ten_seconds_exits_one_with_network_error() {
     let cache = TempDir::new().expect("temp cache");
 
     let mut cmd = Command::cargo_bin("tldr").expect("tldr binary");
-    isolate(cmd.as_std_mut(), cache.path(), &server.url());
+    isolate(&mut cmd, cache.path(), &server.url());
     cmd.arg("ls")
         .assert()
         .code(1)

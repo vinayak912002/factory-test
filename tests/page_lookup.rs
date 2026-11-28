@@ -8,7 +8,7 @@ use mockito::Matcher;
 use predicates::prelude::*;
 use tempfile::TempDir;
 
-use common::{isolate, not_found_everywhere, GIT_COMMIT_BODY, LS_BODY};
+use common::{isolate, isolation_env, not_found_everywhere, GIT_COMMIT_BODY, LS_BODY};
 
 /// @AC-002 — BR-01, BR-02: `tldr git commit` looks up `git-commit`, prints the page, exits 0.
 #[test]
@@ -22,7 +22,7 @@ fn test_ac_002__git_commit_lookup_prints_page_and_exits_zero() {
     let cache = TempDir::new().expect("temp cache");
 
     let mut cmd = Command::cargo_bin("tldr").expect("tldr binary");
-    isolate(cmd.as_std_mut(), cache.path(), &server.url());
+    isolate(&mut cmd, cache.path(), &server.url());
     cmd.args(["git", "commit"])
         .assert()
         .success()
@@ -41,7 +41,7 @@ fn test_ac_005__unknown_page_exits_one_with_not_available_message() {
     let cache = TempDir::new().expect("temp cache");
 
     let mut cmd = Command::cargo_bin("tldr").expect("tldr binary");
-    isolate(cmd.as_std_mut(), cache.path(), &server.url());
+    isolate(&mut cmd, cache.path(), &server.url());
     cmd.arg("nosuchpage")
         .assert()
         .code(1)
@@ -61,11 +61,7 @@ fn test_ac_035__custom_source_env_builds_fetch_url() {
     let cache = TempDir::new().expect("temp cache");
 
     let mut cmd = Command::cargo_bin("tldr").expect("tldr binary");
-    isolate(
-        cmd.as_std_mut(),
-        cache.path(),
-        &format!("{}/pages/", server.url()),
-    );
+    isolate(&mut cmd, cache.path(), &format!("{}/pages/", server.url()));
     cmd.arg("ls")
         .assert()
         .success()
@@ -87,7 +83,7 @@ fn test_ac_036__source_flag_overrides_source_env() {
     let cache = TempDir::new().expect("temp cache");
 
     let mut cmd = Command::cargo_bin("tldr").expect("tldr binary");
-    isolate(cmd.as_std_mut(), cache.path(), &unused.url());
+    isolate(&mut cmd, cache.path(), &unused.url());
     cmd.args(["--source", &pages.url(), "ls"])
         .assert()
         .success()
@@ -112,7 +108,7 @@ fn test_ac_037__requests_send_tldr_rust_client_user_agent() {
     let cache = TempDir::new().expect("temp cache");
 
     let mut cmd = Command::cargo_bin("tldr").expect("tldr binary");
-    isolate(cmd.as_std_mut(), cache.path(), &server.url());
+    isolate(&mut cmd, cache.path(), &server.url());
     cmd.arg("ls").assert().success();
 
     page.assert();
@@ -136,7 +132,8 @@ fn test_ac_044__sigint_during_lookup_prints_notice_and_exits_zero() {
     let cache = TempDir::new().expect("temp cache");
 
     let mut cmd = StdCommand::new(env!("CARGO_BIN_EXE_tldr"));
-    isolate(&mut cmd, cache.path(), &server.url());
+    cmd.envs(isolation_env(cache.path(), &server.url()))
+        .env_remove("TLDR_DOWNLOAD_CACHE_LOCATION");
     cmd.arg("ls")
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::piped());

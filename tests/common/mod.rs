@@ -1,8 +1,8 @@
 #![allow(dead_code)]
 
 use std::path::Path;
-use std::process::Command as StdCommand;
 
+use assert_cmd::Command;
 use mockito::{Mock, ServerGuard};
 
 pub const PLATFORMS: [&str; 9] = [
@@ -14,14 +14,21 @@ pub const GIT_COMMIT_BODY: &str = "# git commit\n\n> Record changes to the repos
 pub const LS_BODY: &str =
     "# ls\n\n> List directory contents.\n\n- List files one per line:\n\n`ls -1`\n";
 
-/// Pins the environment of a `tldr` process: an isolated cache directory,
+/// The environment of a `tldr` process: an isolated cache directory,
 /// platform `linux`, language `en`, a C locale, and the given page source.
-pub fn isolate(cmd: &mut StdCommand, cache: &Path, source: &str) {
-    cmd.env("XDG_CACHE_HOME", cache)
-        .env("TLDR_PLATFORM", "linux")
-        .env("TLDR_LANGUAGE", "en")
-        .env("TLDR_PAGES_SOURCE_LOCATION", source)
-        .env("LANG", "C")
+pub fn isolation_env(cache: &Path, source: &str) -> Vec<(&'static str, String)> {
+    vec![
+        ("XDG_CACHE_HOME", cache.display().to_string()),
+        ("TLDR_PLATFORM", "linux".to_string()),
+        ("TLDR_LANGUAGE", "en".to_string()),
+        ("TLDR_PAGES_SOURCE_LOCATION", source.to_string()),
+        ("LANG", "C".to_string()),
+    ]
+}
+
+/// Pins the environment of a `tldr` process built by `assert_cmd`.
+pub fn isolate(cmd: &mut Command, cache: &Path, source: &str) {
+    cmd.envs(isolation_env(cache, source))
         .env_remove("TLDR_DOWNLOAD_CACHE_LOCATION");
 }
 
