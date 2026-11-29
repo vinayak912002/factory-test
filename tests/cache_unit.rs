@@ -45,6 +45,8 @@ fn ac_048__unit__system_cache_page_is_fresh_regardless_of_age() {
     let data = TempDir::new().expect("temp data dir");
     fs::create_dir_all(data.path().join("tldr")).expect("system cache dir");
     std::env::set_var("XDG_DATA_DIRS", data.path());
+    // The cache is enabled here whatever an earlier test in this binary left set.
+    std::env::set_var("TLDR_CACHE_ENABLED", "1");
 
     let system = LocalCache::system_cache().expect("system cache found under XDG_DATA_DIRS");
     let page = system.page_path("ls", "linux", "en");
