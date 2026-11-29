@@ -1,8 +1,10 @@
+use std::io::Write;
 use std::time::Duration;
 
 use anyhow::{bail, Context};
 use percent_encoding::{utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
 use reqwest::StatusCode;
+use termcolor::{Color, ColorChoice, ColorSpec, StandardStream, WriteColor};
 
 use crate::config::Config;
 
@@ -23,17 +25,42 @@ pub fn build_page_url(source: &str, platform: &str, command: &str, language: &st
     }
 }
 
+fn print_insecure_warning() -> anyhow::Result<()> {
+    let mut stderr = StandardStream::stderr(ColorChoice::Always);
+    stderr.set_color(ColorSpec::new().set_fg(Some(Color::Yellow)))?;
+    writeln!(
+        stderr,
+        "warning: TLDR_ALLOW_INSECURE is set; TLS certificate and hostname verification are disabled"
+    )?;
+    stderr.reset()?;
+    Ok(())
+}
+
 pub struct PageFetcher {
     client: reqwest::blocking::Client,
 }
 
 impl PageFetcher {
-    pub fn new(_config: &Config) -> anyhow::Result<Self> {
-        let client = reqwest::blocking::Client::builder()
+    pub fn new(config: &Config) -> anyhow::Result<Self> {
+        let certs = config.ssl_context()?;
+        if config.allow_insecure {
+            print_insecure_warning()?;
+        }
+        let mut builder = reqwest::blocking::Client::builder()
             .user_agent(concat!("tldr-rust-client/", env!("CARGO_PKG_VERSION")))
-            .connect_timeout(TIMEOUT)
-            .build()
-            .context("failed to build HTTP client")?;
+            .connect_timeout(TIMEOUT);
+        if !certs.is_empty() {
+            builder = builder.tls_built_in_root_certs(false);
+            for cert in certs {
+                builder = builder.add_root_certificate(cert);
+            }
+        }
+        if config.allow_insecure {
+            builder = builder
+                .danger_accept_invalid_certs(true)
+                .danger_accept_invalid_hostnames(true);
+        }
+        let client = builder.build().context("failed to build HTTP client")?;
         Ok(PageFetcher { client })
     }
 
