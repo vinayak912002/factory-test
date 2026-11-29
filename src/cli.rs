@@ -9,7 +9,7 @@ use clap::{ArgAction, CommandFactory, Parser};
 
 use crate::config::Config;
 use crate::fetch::PageFetcher;
-use crate::platform::{detect_platform, VALID_PLATFORMS};
+use crate::platform::{platform_list, VALID_PLATFORMS};
 use crate::render::{render_page, ColorScheme, DisplayMode};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -177,22 +177,60 @@ fn lookup_page(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::
     let config = Config::from_env();
     let source = args.source.as_deref().unwrap_or(&config.pages_source);
     let fetcher = PageFetcher::new(&config)?;
-    for platform in [detect_platform(), "common"] {
-        match fetcher.fetch_page(&command, platform, "en", source) {
-            Ok(Some(bytes)) => {
-                write_page(&bytes, args, mode, colors)?;
-                return Ok(());
-            }
-            Ok(None) => continue,
+    let order = platform_list(args.platform.as_deref());
+    let (hits, first_error) = collect_hits(&fetcher, &command, source, &order);
+    let Some((_, first_page)) = hits.first() else {
+        if let Some(err) = first_error {
+            eprintln!("error: failed to fetch the page '{command}': {err:#}");
+            process::exit(1);
+        }
+        eprintln!(
+            "error: the '{command}' page is not available on any platform. \
+             Contribute it at {CONTRIBUTE_URL}"
+        );
+        process::exit(1);
+    };
+    write_page(first_page, args, mode, colors)?;
+    print_platform_notes(args, &order, &hits);
+    Ok(())
+}
+
+fn collect_hits(
+    fetcher: &PageFetcher,
+    command: &str,
+    source: &str,
+    order: &[String],
+) -> (Vec<(String, Vec<u8>)>, Option<anyhow::Error>) {
+    let mut hits = Vec::new();
+    let mut first_error = None;
+    for platform in order {
+        match fetcher.fetch_page(command, platform, "en", source) {
+            Ok(Some(bytes)) => hits.push((platform.clone(), bytes)),
+            Ok(None) => {}
             Err(err) => {
-                eprintln!("error: failed to fetch the page '{command}': {err:#}");
-                process::exit(1);
+                eprintln!("warning: skipping platform '{platform}', failed to fetch the page '{command}': {err:#}");
+                first_error.get_or_insert(err);
             }
         }
     }
-    eprintln!(
-        "error: the '{command}' page is not available on any platform. \
-         Contribute it at {CONTRIBUTE_URL}"
-    );
-    process::exit(1);
+    (hits, first_error)
+}
+
+fn print_platform_notes(args: &Args, order: &[String], hits: &[(String, Vec<u8>)]) {
+    let (found_on, _) = &hits[0];
+    let current = &order[0];
+    if args.platform.is_none() && found_on != current && found_on != "common" {
+        eprintln!("warning: the page was found for platform '{found_on}', not the current platform '{current}'");
+    }
+    if hits.len() > 1 {
+        let others: Vec<&str> = hits[1..]
+            .iter()
+            .map(|(platform, _)| platform.as_str())
+            .collect();
+        eprintln!(
+            "note: the page is also available for {} other platform(s): {}",
+            others.len(),
+            others.join(", ")
+        );
+    }
 }

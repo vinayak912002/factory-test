@@ -47,3 +47,24 @@ pub fn not_found_everywhere(server: &mut ServerGuard, page: &str) -> Vec<Mock> {
         })
         .collect()
 }
+
+/// Serves `page` on every platform: 200 with a page describing itself as `description` for each
+/// platform named in `pages`, and 404 everywhere else, `common` included unless it is named.
+/// The returned mocks must stay alive until the test has finished.
+pub fn serve_pages(server: &mut ServerGuard, page: &str, pages: &[(&str, &str)]) -> Vec<Mock> {
+    PLATFORMS
+        .iter()
+        .map(|platform| {
+            let mock = server.mock("GET", format!("/{platform}/{page}.md").as_str());
+            match pages.iter().find(|(name, _)| name == platform) {
+                Some((_, description)) => mock
+                    .with_status(200)
+                    .with_body(format!(
+                        "# {page}\n\n> {description}\n\n- Example:\n\n`{page} -1`\n"
+                    ))
+                    .create(),
+                None => mock.with_status(404).create(),
+            }
+        })
+        .collect()
+}
