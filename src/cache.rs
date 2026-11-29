@@ -83,6 +83,12 @@ impl LocalCache {
         }
     }
 
+    pub fn store_bundle(&self, language: &str, pages: &[(String, String, Vec<u8>)]) {
+        for (platform, command, bytes) in pages {
+            self.store_page(bytes, command, platform, language);
+        }
+    }
+
     pub fn is_fresh(
         &self,
         command: &str,

@@ -1,8 +1,9 @@
-use std::io::Write;
+use std::io::{Cursor, Read, Write};
 use std::time::Duration;
 
 use anyhow::{bail, Context};
 use percent_encoding::{utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
+use regex::Regex;
 use reqwest::StatusCode;
 use termcolor::{Color, ColorChoice, ColorSpec, StandardStream, WriteColor};
 
@@ -23,6 +24,46 @@ pub fn build_page_url(source: &str, platform: &str, command: &str, language: &st
     } else {
         format!("{source}.{language}/{platform}/{encoded}.md")
     }
+}
+
+pub fn build_bundle_url(download_url: &str, language: &str) -> anyhow::Result<String> {
+    let Some(base) = download_url.strip_suffix(".zip") else {
+        bail!("bundle URL {download_url} does not end with .zip");
+    };
+    Ok(format!("{base}-pages.{language}.zip"))
+}
+
+pub fn extract_bundle(zip_bytes: &[u8]) -> anyhow::Result<Vec<(String, String, Vec<u8>)>> {
+    let page_pattern = Regex::new(r"^(.+)/(.+)\.md$").expect("valid page pattern");
+    let mut archive =
+        zip::ZipArchive::new(Cursor::new(zip_bytes)).context("failed to read zip bundle")?;
+    let mut pages = Vec::new();
+    for index in 0..archive.len() {
+        let mut entry = archive
+            .by_index(index)
+            .context("failed to read zip entry")?;
+        let name = entry.name().to_string();
+        let unsafe_path = name.starts_with('/')
+            || name.contains('\\')
+            || name.split('/').any(|part| part == "..");
+        if unsafe_path {
+            bail!("zip entry {name} has an unsafe path");
+        }
+        if entry.is_dir() {
+            continue;
+        }
+        let Some(captures) = page_pattern.captures(&name) else {
+            continue;
+        };
+        let platform = captures[1].to_string();
+        let command = captures[2].to_string();
+        let mut bytes = Vec::new();
+        entry
+            .read_to_end(&mut bytes)
+            .with_context(|| format!("failed to read zip entry {name}"))?;
+        pages.push((platform, command, bytes));
+    }
+    Ok(pages)
 }
 
 fn print_insecure_warning() -> anyhow::Result<()> {
@@ -88,5 +129,23 @@ impl PageFetcher {
             }
             status => bail!("unexpected HTTP status {status} fetching {url}"),
         }
+    }
+
+    pub fn download_bundle(&self, language: &str, download_url: &str) -> anyhow::Result<Vec<u8>> {
+        let url = build_bundle_url(download_url, language)?;
+        let response = self
+            .client
+            .get(&url)
+            .timeout(TIMEOUT)
+            .send()
+            .with_context(|| format!("network error downloading {url}"))?;
+        let status = response.status();
+        if !status.is_success() {
+            bail!("unexpected HTTP status {status} downloading {url}");
+        }
+        let body = response
+            .bytes()
+            .with_context(|| format!("network error reading {url}"))?;
+        Ok(body.to_vec())
     }
 }
