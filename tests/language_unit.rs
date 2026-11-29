@@ -20,7 +20,7 @@ fn with_language_env<T>(vars: &[(&str, &str)], body: impl FnOnce() -> T) -> T {
     body()
 }
 
-/// @AC-020 — BR-18: with `TLDR_LANGUAGE=de` and no `--language`, the resolved list starts with `de`.
+/// @AC-020:unit — BR-18: with `TLDR_LANGUAGE=de` and no `--language`, the resolved list starts with `de`.
 #[test]
 fn ac_020__unit__tldr_language_de_is_first() {
     let languages = with_language_env(&[("TLDR_LANGUAGE", "de")], || resolve_languages(None));
@@ -28,7 +28,7 @@ fn ac_020__unit__tldr_language_de_is_first() {
     assert_eq!(languages.first().map(String::as_str), Some("de"));
 }
 
-/// @AC-020 — BR-18: `pt` is normalised to `pt_PT`; `pt_BR` and `zh_TW` are kept as-is.
+/// @AC-020:unit — BR-18: `pt` is normalised to `pt_PT`; `pt_BR` and `zh_TW` are kept as-is.
 #[test]
 fn ac_020__unit__pt_normalises_to_pt_pt_and_regional_codes_are_kept() {
     assert_eq!(normalise_language_code("pt"), "pt_PT");
@@ -36,7 +36,7 @@ fn ac_020__unit__pt_normalises_to_pt_pt_and_regional_codes_are_kept() {
     assert_eq!(normalise_language_code("zh_TW"), "zh_TW");
 }
 
-/// @AC-020 — BR-18: `LANG=C` is treated as "no preference", so it contributes no language and
+/// @AC-020:unit — BR-18: `LANG=C` is treated as "no preference", so it contributes no language and
 /// only the final `en` fallback remains.
 #[test]
 fn ac_020__unit__lang_c_contributes_no_language() {
@@ -45,7 +45,7 @@ fn ac_020__unit__lang_c_contributes_no_language() {
     assert_eq!(languages, vec!["en".to_string()]);
 }
 
-/// @AC-020 — BR-18: `LANG=POSIX` is treated as "no preference", like `C`.
+/// @AC-020:unit — BR-18: `LANG=POSIX` is treated as "no preference", like `C`.
 #[test]
 fn ac_020__unit__lang_posix_contributes_no_language() {
     let languages = with_language_env(&[("LANG", "POSIX")], || resolve_languages(None));
@@ -53,7 +53,7 @@ fn ac_020__unit__lang_posix_contributes_no_language() {
     assert_eq!(languages, vec!["en".to_string()]);
 }
 
-/// @AC-021 — BR-18: `en` is always the final entry of the resolved list.
+/// @AC-021:unit — BR-18: `en` is always the final entry of the resolved list.
 #[test]
 fn ac_021__unit__en_is_always_last() {
     let languages = with_language_env(&[("LANG", "fr_FR.UTF-8")], || resolve_languages(Some("de")));
@@ -65,7 +65,7 @@ fn ac_021__unit__en_is_always_last() {
     );
 }
 
-/// @AC-021 — BR-18: with no language configured at all, the resolved list is just `en`.
+/// @AC-021:unit — BR-18: with no language configured at all, the resolved list is just `en`.
 #[test]
 fn ac_021__unit__en_is_the_only_language_when_none_is_set() {
     let languages = with_language_env(&[], || resolve_languages(None));
@@ -73,7 +73,7 @@ fn ac_021__unit__en_is_the_only_language_when_none_is_set() {
     assert_eq!(languages, vec!["en".to_string()]);
 }
 
-/// @AC-021 — BR-18: when the user's language is already `en`, `en` appears once, at the end.
+/// @AC-021:unit — BR-18: when the user's language is already `en`, `en` appears once, at the end.
 #[test]
 fn ac_021__unit__en_is_not_duplicated() {
     let languages = with_language_env(&[("TLDR_LANGUAGE", "en")], || resolve_languages(None));
@@ -81,7 +81,7 @@ fn ac_021__unit__en_is_not_duplicated() {
     assert_eq!(languages, vec!["en".to_string()]);
 }
 
-/// @AC-022 — BR-18: `--language fr` takes priority over `TLDR_LANGUAGE=de`, so `fr` is first.
+/// @AC-022:unit — BR-18: `--language fr` takes priority over `TLDR_LANGUAGE=de`, so `fr` is first.
 #[test]
 fn ac_022__unit__cli_language_overrides_tldr_language() {
     let languages = with_language_env(&[("TLDR_LANGUAGE", "de")], || resolve_languages(Some("fr")));
