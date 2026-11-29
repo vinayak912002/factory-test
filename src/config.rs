@@ -1,6 +1,8 @@
 use std::env;
 use std::process;
 
+use anyhow::{bail, Context};
+
 const DEFAULT_CACHE_ENABLED: i64 = 1;
 const DEFAULT_CACHE_MAX_AGE: u64 = 168;
 const DEFAULT_PAGES_SOURCE: &str = "https://raw.githubusercontent.com/tldr-pages/tldr/main/pages";
@@ -34,6 +36,20 @@ impl Config {
             cert_path: env_var("TLDR_CERT"),
             network_enabled: int_var("TLDR_NETWORK_ENABLED", DEFAULT_NETWORK_ENABLED) > 0,
         }
+    }
+
+    pub fn ssl_context(&self) -> anyhow::Result<Vec<reqwest::Certificate>> {
+        let Some(path) = &self.cert_path else {
+            return Ok(Vec::new());
+        };
+        let pem = std::fs::read(path)
+            .with_context(|| format!("failed to read TLDR_CERT bundle {path}"))?;
+        let certs = reqwest::Certificate::from_pem_bundle(&pem)
+            .with_context(|| format!("failed to parse TLDR_CERT bundle {path}"))?;
+        if certs.is_empty() {
+            bail!("TLDR_CERT bundle {path} contains no certificates");
+        }
+        Ok(certs)
     }
 }
 
