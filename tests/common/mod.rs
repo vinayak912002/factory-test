@@ -1,5 +1,6 @@
 #![allow(dead_code)]
 
+use std::io::{Cursor, Write};
 use std::path::Path;
 
 pub mod ansi;
@@ -32,6 +33,25 @@ pub fn isolation_env(cache: &Path, source: &str) -> Vec<(&'static str, String)> 
 pub fn isolate(cmd: &mut Command, cache: &Path, source: &str) {
     cmd.envs(isolation_env(cache, source))
         .env_remove("TLDR_DOWNLOAD_CACHE_LOCATION");
+}
+
+/// A zip bundle holding one entry per `(path, body)` pair, as served for `--update`.
+pub fn bundle_zip(entries: &[(&str, &str)]) -> Vec<u8> {
+    let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    for (path, body) in entries {
+        zip.start_file(*path, zip::write::SimpleFileOptions::default())
+            .expect("start zip entry");
+        zip.write_all(body.as_bytes()).expect("write zip entry");
+    }
+    zip.finish().expect("finish zip").into_inner()
+}
+
+/// The base URL of a local port that nothing listens on.
+pub fn unreachable_url() -> String {
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind free port");
+    let port = listener.local_addr().expect("local addr").port();
+    drop(listener);
+    format!("http://127.0.0.1:{port}")
 }
 
 /// Answers `GET /<platform>/<page>.md` with 404 on every platform, including `common`.
