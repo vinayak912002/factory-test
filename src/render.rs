@@ -94,7 +94,7 @@ fn named_colour(name: &str) -> Option<Color> {
         .map(|(_, color)| *color)
 }
 
-fn open(out: &mut impl Write, style: &Style) -> io::Result<()> {
+fn open(out: &mut impl Write, style: &Style) -> io::Result<bool> {
     let (fg, bg, attrs) = style;
     let mut codes: Vec<String> = attrs
         .iter()
@@ -107,13 +107,21 @@ fn open(out: &mut impl Write, style: &Style) -> io::Result<()> {
         codes.push(colour_code(*color, true));
     }
     if codes.is_empty() {
-        return Ok(());
+        return Ok(false);
     }
-    write!(out, "{ESC}{}m", codes.join(";"))
+    write!(out, "{ESC}{}m", codes.join(";"))?;
+    Ok(true)
 }
 
 fn reset(out: &mut impl Write) -> io::Result<()> {
     write!(out, "{ESC}0m")
+}
+
+fn close(out: &mut impl Write, active: bool) -> io::Result<()> {
+    if active {
+        reset(out)?;
+    }
+    Ok(())
 }
 
 fn attribute_code(attr: Attribute) -> u8 {
@@ -177,13 +185,13 @@ pub fn render_page(
 }
 
 fn styled(out: &mut impl Write, text: &[u8], style: &Style) -> io::Result<()> {
-    open(out, style)?;
+    let active = open(out, style)?;
     out.write_all(text)?;
-    reset(out)
+    close(out, active)
 }
 
 fn example_line(out: &mut impl Write, text: &[u8], style: &Style) -> io::Result<()> {
-    open(out, style)?;
+    let mut active = open(out, style)?;
     let mut rest = text;
     while let Some(start) = rest.iter().position(|&b| b == b'`') {
         let after = &rest[start + 1..];
@@ -191,19 +199,19 @@ fn example_line(out: &mut impl Write, text: &[u8], style: &Style) -> io::Result<
             break;
         };
         out.write_all(&rest[..start])?;
-        reset(out)?;
+        close(out, active)?;
         write!(out, "{ESC}3;33m")?;
         out.write_all(&after[..end])?;
         reset(out)?;
-        open(out, style)?;
+        active = open(out, style)?;
         rest = &after[end + 1..];
     }
     out.write_all(rest)?;
-    reset(out)
+    close(out, active)
 }
 
 fn command_line(out: &mut impl Write, text: &[u8], colors: &ColorScheme) -> io::Result<()> {
-    open(out, &colors.command)?;
+    let mut active = open(out, &colors.command)?;
     let mut rest = text;
     while !rest.is_empty() {
         if let Some(tail) = rest.strip_prefix(b"\\{\\{") {
@@ -213,11 +221,11 @@ fn command_line(out: &mut impl Write, text: &[u8], colors: &ColorScheme) -> io::
             out.write_all(b"}}")?;
             rest = tail;
         } else if let Some(end) = parameter_end(rest) {
-            reset(out)?;
-            open(out, &colors.parameter)?;
+            close(out, active)?;
+            let parameter_active = open(out, &colors.parameter)?;
             out.write_all(&rest[..end])?;
-            reset(out)?;
-            open(out, &colors.command)?;
+            close(out, parameter_active)?;
+            active = open(out, &colors.command)?;
             rest = &rest[end..];
         } else {
             let next = rest[1..]
@@ -228,7 +236,7 @@ fn command_line(out: &mut impl Write, text: &[u8], colors: &ColorScheme) -> io::
             rest = &rest[next..];
         }
     }
-    reset(out)
+    close(out, active)
 }
 
 /// Length of a leading `{{...}}` parameter, or `None` when `rest` does not start with one.
