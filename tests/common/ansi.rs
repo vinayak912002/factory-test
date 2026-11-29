@@ -21,7 +21,11 @@ pub fn sgr_before(output: &str, text: &str) -> Vec<u32> {
     let mut active: Vec<u32> = Vec::new();
     for caps in sgr.captures_iter(&output[line_start..idx]) {
         for part in caps[1].split(';') {
-            let param = if part.is_empty() { 0 } else { part.parse::<u32>().expect("numeric SGR") };
+            let param = if part.is_empty() {
+                0
+            } else {
+                part.parse::<u32>().expect("numeric SGR")
+            };
             if param == 0 {
                 active.clear();
             } else {

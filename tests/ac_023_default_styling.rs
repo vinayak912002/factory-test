@@ -21,11 +21,21 @@ fn test_ac_023__default_styling_per_element() {
     let mut cmd = Command::cargo_bin("tldr").expect("tldr binary");
     isolate(&mut cmd, cache.path(), &server.url());
     no_colour_overrides(&mut cmd);
-    let output = cmd.args(["-c", "git", "commit"]).output().expect("run tldr");
-    assert!(output.status.success(), "tldr exited with {:?}", output.status);
+    let output = cmd
+        .args(["-c", "git", "commit"])
+        .output()
+        .expect("run tldr");
+    assert!(
+        output.status.success(),
+        "tldr exited with {:?}",
+        output.status
+    );
     let out = String::from_utf8(output.stdout).expect("utf-8 output");
 
-    assert!(sgr_before(&out, "git commit").contains(&1), "name is not bold: {out:?}");
+    assert!(
+        sgr_before(&out, "git commit").contains(&1),
+        "name is not bold: {out:?}"
+    );
     assert!(
         is_unstyled(&sgr_before(&out, "Record changes to the repository.")),
         "description is styled: {out:?}"

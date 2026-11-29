@@ -6,8 +6,7 @@ use tempfile::TempDir;
 
 use common::isolate;
 
-const RENDER_PAGE: &str =
-    "# testpage\n\n> A local page.\n\n- Show a file:\n\n`cat {{file}}`\n";
+const RENDER_PAGE: &str = "# testpage\n\n> A local page.\n\n- Show a file:\n\n`cat {{file}}`\n";
 
 /// @AC-014 — BR-12: `--render <path>` renders the given local file to stdout and exits 0.
 #[test]

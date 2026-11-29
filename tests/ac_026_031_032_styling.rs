@@ -28,12 +28,12 @@ fn run_colour(page_name: &str, body: &str, args: &[&str], env: &[(&str, &str)]) 
     for (key, value) in env {
         cmd.env(key, value);
     }
-    let output = cmd
-        .arg("-c")
-        .args(args)
-        .output()
-        .expect("run tldr");
-    assert!(output.status.success(), "tldr exited with {:?}", output.status);
+    let output = cmd.arg("-c").args(args).output().expect("run tldr");
+    assert!(
+        output.status.success(),
+        "tldr exited with {:?}",
+        output.status
+    );
     page.assert();
     String::from_utf8(output.stdout).expect("utf-8 output")
 }
@@ -78,7 +78,10 @@ fn test_ac_031__parameter_and_command_colours_applied_separately() {
     );
     let command = sgr_before(&out, "git commit -m");
     assert!(command.contains(&32), "command is not green: {out:?}");
-    assert!(!command.contains(&31), "command still uses the default red: {out:?}");
+    assert!(
+        !command.contains(&31),
+        "command still uses the default red: {out:?}"
+    );
 }
 
 /// @AC-032 — BR-24: `\{\{` and `\}\}` in a command line render as literal `{{` and `}}`, not
@@ -93,8 +96,14 @@ fn test_ac_032__escaped_braces_render_as_literal_text() {
     );
 
     let plain = strip_sgr(&out);
-    assert!(plain.contains("echo {{literal}}"), "braces not literal: {plain:?}");
-    assert!(!plain.contains("\\{"), "backslash escapes leaked: {plain:?}");
+    assert!(
+        plain.contains("echo {{literal}}"),
+        "braces not literal: {plain:?}"
+    );
+    assert!(
+        !plain.contains("\\{"),
+        "backslash escapes leaked: {plain:?}"
+    );
     assert!(
         !sgr_before(&out, "{{literal}}").contains(&34),
         "escaped braces were styled as a parameter: {out:?}"
