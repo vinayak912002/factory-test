@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::io::{self, Write};
 
 use termcolor::Color;
@@ -156,7 +157,7 @@ fn colour_code(color: Color, background: bool) -> String {
 pub fn render_page(
     out: &mut impl Write,
     page: &[u8],
-    _mode: DisplayMode,
+    mode: DisplayMode,
     colors: &ColorScheme,
     plain: bool,
 ) -> io::Result<()> {
@@ -169,19 +170,68 @@ pub fn render_page(
             None => (line, b""),
         };
         if let Some(text) = body.strip_prefix(b"# ") {
-            styled(out, text, &colors.name)?;
+            styled(out, &substitute_options(text, mode), &colors.name)?;
         } else if let Some(text) = body.strip_prefix(b"> ") {
-            styled(out, text, &colors.description)?;
+            styled(out, &substitute_options(text, mode), &colors.description)?;
         } else if let Some(text) = body.strip_prefix(b"- ") {
-            example_line(out, text, &colors.example)?;
+            example_line(out, &substitute_options(text, mode), &colors.example)?;
         } else if let Some(text) = body.strip_prefix(b"`") {
-            command_line(out, text.strip_suffix(b"`").unwrap_or(text), colors)?;
+            let text = text.strip_suffix(b"`").unwrap_or(text);
+            command_line(out, &substitute_options(text, mode), colors)?;
         } else {
-            out.write_all(body)?;
+            out.write_all(&substitute_options(body, mode))?;
         }
         out.write_all(newline)?;
     }
     Ok(())
+}
+
+/// Replaces each well-formed `{{[short|long]}}` span with its form for `mode`.
+fn substitute_options(text: &[u8], mode: DisplayMode) -> Cow<'_, [u8]> {
+    if find(text, b"{{[").is_none() {
+        return Cow::Borrowed(text);
+    }
+    let mut out = Vec::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(start) = find(rest, b"{{[") {
+        out.extend_from_slice(&rest[..start]);
+        let body = &rest[start + 3..];
+        match option_span(body) {
+            Some((short, long, len)) => {
+                match mode {
+                    DisplayMode::Short => out.extend_from_slice(short),
+                    DisplayMode::Long => out.extend_from_slice(long),
+                    DisplayMode::Both => {
+                        out.extend_from_slice(short);
+                        out.push(b'/');
+                        out.extend_from_slice(long);
+                    }
+                }
+                rest = &body[len..];
+            }
+            None => {
+                out.extend_from_slice(b"{{[");
+                rest = body;
+            }
+        }
+    }
+    out.extend_from_slice(rest);
+    Cow::Owned(out)
+}
+
+/// Parses `short|long]}}` at the start of `body`, returning both forms and the length consumed.
+fn option_span(body: &[u8]) -> Option<(&[u8], &[u8], usize)> {
+    let end = find(body, b"]}}")?;
+    let inner = &body[..end];
+    if inner.iter().any(|&b| b == b'{' || b == b'[') {
+        return None;
+    }
+    let bar = inner.iter().position(|&b| b == b'|')?;
+    Some((&inner[..bar], &inner[bar + 1..], end + 3))
+}
+
+fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
+    haystack.windows(needle.len()).position(|w| w == needle)
 }
 
 fn styled(out: &mut impl Write, text: &[u8], style: &Style) -> io::Result<()> {
