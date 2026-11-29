@@ -178,8 +178,12 @@ fn lookup_page(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::
     let source = args.source.as_deref().unwrap_or(&config.pages_source);
     let fetcher = PageFetcher::new(&config)?;
     let order = platform_list(args.platform.as_deref());
-    let hits = collect_hits(&fetcher, &command, source, &order);
+    let (hits, first_error) = collect_hits(&fetcher, &command, source, &order);
     let Some((_, first_page)) = hits.first() else {
+        if let Some(err) = first_error {
+            eprintln!("error: failed to fetch the page '{command}': {err:#}");
+            process::exit(1);
+        }
         eprintln!(
             "error: the '{command}' page is not available on any platform. \
              Contribute it at {CONTRIBUTE_URL}"
@@ -196,22 +200,20 @@ fn collect_hits(
     command: &str,
     source: &str,
     order: &[String],
-) -> Vec<(String, Vec<u8>)> {
+) -> (Vec<(String, Vec<u8>)>, Option<anyhow::Error>) {
     let mut hits = Vec::new();
+    let mut first_error = None;
     for platform in order {
         match fetcher.fetch_page(command, platform, "en", source) {
             Ok(Some(bytes)) => hits.push((platform.clone(), bytes)),
             Ok(None) => {}
-            Err(err) if hits.is_empty() => {
-                eprintln!("error: failed to fetch the page '{command}': {err:#}");
-                process::exit(1);
-            }
             Err(err) => {
                 eprintln!("warning: skipping platform '{platform}', failed to fetch the page '{command}': {err:#}");
+                first_error.get_or_insert(err);
             }
         }
     }
-    hits
+    (hits, first_error)
 }
 
 fn print_platform_notes(args: &Args, order: &[String], hits: &[(String, Vec<u8>)]) {
