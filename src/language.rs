@@ -24,11 +24,13 @@ pub fn resolve_languages(cli_lang: Option<&str>) -> Vec<String> {
     let mut languages: Vec<String> = Vec::new();
     for code in raw.iter().filter(|code| !code.is_empty()) {
         let normalised = normalise_language_code(code);
-        if normalised != FALLBACK_LANGUAGE && !languages.contains(&normalised) {
+        if !languages.contains(&normalised) {
             languages.push(normalised);
         }
     }
-    languages.push(FALLBACK_LANGUAGE.to_string());
+    if !languages.iter().any(|code| code == FALLBACK_LANGUAGE) {
+        languages.push(FALLBACK_LANGUAGE.to_string());
+    }
     languages
 }
 
