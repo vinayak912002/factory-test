@@ -79,7 +79,9 @@ impl LocalCache {
                 };
                 for entry in entries.flatten() {
                     let path = entry.path();
-                    if !path.is_file() || path.extension().is_none_or(|ext| ext != "md") {
+                    if !path.is_file()
+                        || path.extension().and_then(|ext| ext.to_str()) != Some("md")
+                    {
                         continue;
                     }
                     if let Some(stem) = path.file_stem().and_then(|stem| stem.to_str()) {
