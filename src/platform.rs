@@ -24,7 +24,9 @@ pub fn platform_list(requested: Option<&str>) -> Vec<String> {
             .filter(|name| **name != current && **name != "common")
             .map(|name| name.to_string()),
     );
-    list.push("common".to_string());
+    if current != "common" {
+        list.push("common".to_string());
+    }
     list
 }
 
