@@ -1,0 +1,109 @@
+use std::env;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::time::{Duration, SystemTime};
+
+use crate::config::Config;
+
+const SYSTEM_CACHE_FALLBACK: &str = "/usr/share/tldr";
+
+pub struct LocalCache {
+    root: PathBuf,
+    use_cache: bool,
+    system: bool,
+}
+
+impl LocalCache {
+    pub fn new(config: &Config) -> Self {
+        let root = non_empty_var("XDG_CACHE_HOME")
+            .map(|dir| PathBuf::from(dir).join("tldr"))
+            .or_else(|| non_empty_var("HOME").map(|home| Path::new(&home).join(".cache/tldr")))
+            .unwrap_or_else(|| {
+                dirs::home_dir()
+                    .expect("home directory")
+                    .join(".cache/tldr")
+            });
+        LocalCache {
+            root,
+            use_cache: config.use_cache,
+            system: false,
+        }
+    }
+
+    pub fn system_cache() -> Option<Self> {
+        let data_dirs = non_empty_var("XDG_DATA_DIRS").unwrap_or_default();
+        let root = data_dirs
+            .split(':')
+            .filter(|entry| !entry.is_empty())
+            .map(|entry| Path::new(entry).join("tldr"))
+            .find(|dir| dir.is_dir())
+            .or_else(|| {
+                let fallback = PathBuf::from(SYSTEM_CACHE_FALLBACK);
+                fallback.is_dir().then_some(fallback)
+            })?;
+        Some(LocalCache {
+            root,
+            use_cache: Config::from_env().use_cache,
+            system: true,
+        })
+    }
+
+    pub fn page_path(&self, command: &str, platform: &str, language: &str) -> PathBuf {
+        let pages = if language == "en" {
+            "pages".to_string()
+        } else {
+            format!("pages.{language}")
+        };
+        self.root
+            .join(pages)
+            .join(platform)
+            .join(format!("{command}.md"))
+    }
+
+    pub fn load_page(&self, command: &str, platform: &str, language: &str) -> Option<Vec<u8>> {
+        if !self.use_cache {
+            return None;
+        }
+        fs::read(self.page_path(command, platform, language)).ok()
+    }
+
+    pub fn store_page(&self, page: &[u8], command: &str, platform: &str, language: &str) {
+        if !self.use_cache || self.system {
+            return;
+        }
+        let path = self.page_path(command, platform, language);
+        let Some(parent) = path.parent() else {
+            return;
+        };
+        if fs::create_dir_all(parent).is_ok() {
+            let _ = fs::write(&path, page);
+        }
+    }
+
+    pub fn is_fresh(
+        &self,
+        command: &str,
+        platform: &str,
+        language: &str,
+        max_age_hours: u64,
+    ) -> bool {
+        if !self.use_cache {
+            return false;
+        }
+        if self.system {
+            return true;
+        }
+        let path = self.page_path(command, platform, language);
+        let Ok(modified) = fs::metadata(&path).and_then(|meta| meta.modified()) else {
+            return false;
+        };
+        let Ok(age) = SystemTime::now().duration_since(modified) else {
+            return false;
+        };
+        age < Duration::from_secs(max_age_hours * 3600)
+    }
+}
+
+fn non_empty_var(name: &str) -> Option<String> {
+    env::var(name).ok().filter(|value| !value.is_empty())
+}
