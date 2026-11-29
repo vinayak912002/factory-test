@@ -9,7 +9,7 @@ use clap::{ArgAction, CommandFactory, Parser};
 
 use crate::cache::LocalCache;
 use crate::config::Config;
-use crate::fetch::PageFetcher;
+use crate::fetch::{extract_bundle, PageFetcher};
 use crate::language::resolve_languages;
 use crate::platform::{platform_list, VALID_PLATFORMS};
 use crate::render::{render_page, ColorScheme, DisplayMode};
@@ -97,6 +97,23 @@ pub fn run() -> anyhow::Result<()> {
     }
     if args.print_completion {
         println!("--print-completion is not supported");
+    }
+    if args.update {
+        let config = Config::from_env();
+        if !config.network_enabled {
+            eprintln!(
+                "error: no bundle could be fetched because network access is disabled by TLDR_NETWORK_ENABLED=0"
+            );
+            process::exit(1);
+        }
+        let languages = resolve_languages(args.language.as_deref());
+        let fetcher = PageFetcher::new(&config)?;
+        let cache = LocalCache::new(&config);
+        for language in &languages {
+            let bytes = fetcher.download_bundle(language, &config.download_cache)?;
+            let pages = extract_bundle(&bytes)?;
+            cache.store_bundle(language, &pages);
+        }
     }
     if args.clear_cache {
         let config = Config::from_env();
