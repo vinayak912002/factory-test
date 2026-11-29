@@ -20,6 +20,9 @@ const BACKTICK_PAGE: &str = "# git commit\n\n> Record changes to the repository.
 const ESCAPED_BRACES_PAGE: &str =
     "# echo\n\n> Print a literal.\n\n- Print braces:\n\n`echo \\{\\{literal\\}\\}`\n";
 
+const OPTIONS_PAGE: &str =
+    "# ls\n\n> List directory contents.\n\n- List files one per line:\n\n`ls -{{[s|l]}}`\n";
+
 /// Serialises the environment changes made by `colours_with`, since the test harness runs
 /// tests in one process.
 static ENV_LOCK: Mutex<()> = Mutex::new(());
@@ -166,4 +169,55 @@ fn test_ac_032__unit__escaped_braces_render_as_literal_text() {
         literal.contains(&31),
         "escaped braces not in command colour: {out:?}"
     );
+}
+
+/// Renders `OPTIONS_PAGE` through `render_page` in `mode` with the default colours and returns
+/// the uncoloured text.
+fn render_options(mode: DisplayMode) -> String {
+    let mut out: Vec<u8> = Vec::new();
+    render_page(
+        &mut out,
+        OPTIONS_PAGE.as_bytes(),
+        mode,
+        &colours_with(&[]),
+        false,
+    )
+    .expect("render page");
+    strip_sgr(&String::from_utf8(out).expect("utf-8 output"))
+}
+
+/// @AC-027:unit — BR-23: in Short mode, `{{[s|l]}}` renders as `s` and the long form and
+/// `s/l` pair do not appear.
+#[test]
+fn test_ac_027__unit__short_mode_renders_short_form() {
+    let out = render_options(DisplayMode::Short);
+
+    assert!(out.contains("ls -s"), "short form missing: {out:?}");
+    assert!(!out.contains("ls -l"), "long form shown: {out:?}");
+    assert!(!out.contains("s/l"), "both forms shown: {out:?}");
+    assert!(!out.contains("{{["), "pattern not substituted: {out:?}");
+}
+
+/// @AC-028:unit — BR-23: in Long mode, `{{[s|l]}}` renders as `l` and the short form and
+/// `s/l` pair do not appear.
+#[test]
+fn test_ac_028__unit__long_mode_renders_long_form() {
+    let out = render_options(DisplayMode::Long);
+
+    assert!(out.contains("ls -l"), "long form missing: {out:?}");
+    assert!(!out.contains("ls -s"), "short form shown: {out:?}");
+    assert!(!out.contains("s/l"), "both forms shown: {out:?}");
+    assert!(!out.contains("{{["), "pattern not substituted: {out:?}");
+}
+
+/// @AC-029:unit — BR-23: in Both mode, `{{[s|l]}}` renders as `s/l` and no pattern remains.
+#[test]
+fn test_ac_029__unit__both_mode_renders_slash_separated_forms() {
+    let out = render_options(DisplayMode::Both);
+
+    assert!(
+        out.contains("ls -s/l"),
+        "both forms not shown as s/l: {out:?}"
+    );
+    assert!(!out.contains("{{["), "pattern not substituted: {out:?}");
 }
