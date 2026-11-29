@@ -1,3 +1,4 @@
+use std::collections::BTreeSet;
 use std::env;
 use std::fs;
 use std::io;
@@ -66,6 +67,30 @@ impl LocalCache {
         } else {
             self.root.join(format!("pages.{language}"))
         }
+    }
+
+    pub fn list_commands(&self, platforms: &[String], languages: &[String]) -> Vec<String> {
+        let mut names = BTreeSet::new();
+        for language in languages {
+            let pages = self.pages_dir(language);
+            for platform in platforms {
+                let Ok(entries) = fs::read_dir(pages.join(path_segment(platform))) else {
+                    continue;
+                };
+                for entry in entries.flatten() {
+                    let path = entry.path();
+                    if !path.is_file()
+                        || path.extension().and_then(|ext| ext.to_str()) != Some("md")
+                    {
+                        continue;
+                    }
+                    if let Some(stem) = path.file_stem().and_then(|stem| stem.to_str()) {
+                        names.insert(stem.to_string());
+                    }
+                }
+            }
+        }
+        names.into_iter().collect()
     }
 
     pub fn clear(&self, languages: &[String]) -> anyhow::Result<()> {
