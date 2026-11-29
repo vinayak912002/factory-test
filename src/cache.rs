@@ -1,7 +1,10 @@
 use std::env;
 use std::fs;
+use std::io;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
+
+use anyhow::Context;
 
 use crate::config::Config;
 
@@ -51,16 +54,32 @@ impl LocalCache {
     pub fn page_path(&self, command: &str, platform: &str, language: &str) -> PathBuf {
         let command = path_segment(command);
         let platform = path_segment(platform);
-        let language = path_segment(language);
-        let pages = if language == "en" {
-            "pages".to_string()
-        } else {
-            format!("pages.{language}")
-        };
-        self.root
-            .join(pages)
+        self.pages_dir(language)
             .join(platform)
             .join(format!("{command}.md"))
+    }
+
+    fn pages_dir(&self, language: &str) -> PathBuf {
+        let language = path_segment(language);
+        if language == "en" {
+            self.root.join("pages")
+        } else {
+            self.root.join(format!("pages.{language}"))
+        }
+    }
+
+    pub fn clear(&self, languages: &[String]) -> anyhow::Result<()> {
+        for language in languages {
+            let dir = self.pages_dir(language);
+            match fs::remove_dir_all(&dir) {
+                Ok(()) => {}
+                Err(err) if err.kind() == io::ErrorKind::NotFound => {}
+                Err(err) => {
+                    return Err(err).with_context(|| format!("failed to clear '{}'", dir.display()))
+                }
+            }
+        }
+        Ok(())
     }
 
     pub fn load_page(&self, command: &str, platform: &str, language: &str) -> Option<Vec<u8>> {

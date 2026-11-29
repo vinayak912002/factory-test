@@ -98,6 +98,12 @@ pub fn run() -> anyhow::Result<()> {
     if args.print_completion {
         println!("--print-completion is not supported");
     }
+    if args.clear_cache {
+        let config = Config::from_env();
+        let languages = resolve_languages(args.language.as_deref());
+        LocalCache::new(&config).clear(&languages)?;
+        return Ok(());
+    }
     let colors = ColorScheme::from_env();
     let mode = display_mode(&args);
     if let Some(path) = &args.render {
