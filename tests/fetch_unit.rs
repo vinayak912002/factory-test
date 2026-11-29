@@ -47,6 +47,7 @@ fn ac_037__unit__fetcher_sends_tldr_rust_client_user_agent() {
         .fetch_page("ls", "linux", "en", &config.pages_source)
         .expect("request with tldr-rust-client User-Agent succeeds");
 
+    // fetch_page returns Result<Option<Vec<u8>>>; a 404 gives Ok(None).
     assert!(body.is_some(), "mock page was not served");
     page.assert();
 }
