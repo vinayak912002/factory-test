@@ -5,18 +5,6 @@ use tldr::fetch::{build_page_url, PageFetcher};
 
 const LS_BODY: &str = "# ls\n\n> List directory contents.\n";
 
-fn config_with_source(source: &str) -> Config {
-    Config {
-        use_cache: false,
-        max_cache_age: 168,
-        pages_source: source.to_string(),
-        download_cache: String::new(),
-        allow_insecure: false,
-        cert_path: None,
-        network_enabled: true,
-    }
-}
-
 /// @BR-26: an `en` page has no language suffix on the source base.
 #[test]
 fn br_026__english_page_url_has_no_language_suffix() {
@@ -51,7 +39,8 @@ fn ac_037__unit__fetcher_sends_tldr_rust_client_user_agent() {
         .with_status(200)
         .with_body(LS_BODY)
         .create();
-    let config = config_with_source(&server.url());
+    std::env::set_var("TLDR_PAGES_SOURCE_LOCATION", server.url());
+    let config = Config::from_env();
     let fetcher = PageFetcher::new(&config).expect("fetcher builds from config");
 
     let body = fetcher
