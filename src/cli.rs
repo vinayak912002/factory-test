@@ -134,8 +134,36 @@ pub fn run() -> anyhow::Result<()> {
     let mode = display_mode(&args);
     if let Some(path) = &args.render {
         render_local(path, &args, mode, &colors)?;
+    } else if let Some(keyword) = &args.search {
+        search_commands(keyword, &args)?;
     } else if !args.command.is_empty() {
         lookup_page(&args, mode, &colors)?;
+    }
+    Ok(())
+}
+
+fn search_commands(keyword: &str, args: &Args) -> anyhow::Result<()> {
+    let config = Config::from_env();
+    let cache = LocalCache::new(&config);
+    let languages = resolve_languages(args.language.as_deref());
+    let all_platforms: Vec<String> = VALID_PLATFORMS.iter().map(|p| p.to_string()).collect();
+    if cache.list_commands(&all_platforms, &languages).is_empty() {
+        println!("the local cache is empty; run 'tldr --update' to download pages");
+        return Ok(());
+    }
+    let order = platform_list(args.platform.as_deref());
+    let needle = keyword.to_lowercase();
+    let matches: Vec<String> = cache
+        .list_commands(&order, &languages)
+        .into_iter()
+        .filter(|name| name.to_lowercase().contains(&needle))
+        .collect();
+    if matches.is_empty() {
+        eprintln!("error: no cached command matches '{keyword}'");
+        process::exit(1);
+    }
+    for name in matches {
+        println!("{name}");
     }
     Ok(())
 }
