@@ -1,13 +1,17 @@
 use std::env;
+use std::io::{self, Write};
 use std::process;
 
 use clap::builder::PossibleValuesParser;
 use clap::{ArgAction, CommandFactory, Parser};
 
-use crate::platform::VALID_PLATFORMS;
+use crate::config::Config;
+use crate::fetch::PageFetcher;
+use crate::platform::{detect_platform, VALID_PLATFORMS};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 const CLIENT_SPEC_VERSION: &str = "2.3";
+const CONTRIBUTE_URL: &str = "https://github.com/tldr-pages/tldr";
 
 #[derive(Parser)]
 #[command(name = "tldr", disable_version_flag = true)]
@@ -89,5 +93,33 @@ pub fn run() -> anyhow::Result<()> {
     if args.print_completion {
         println!("--print-completion is not supported");
     }
+    if !args.command.is_empty() {
+        lookup_page(&args)?;
+    }
     Ok(())
+}
+
+fn lookup_page(args: &Args) -> anyhow::Result<()> {
+    let command = args.command.join("-").to_lowercase();
+    let config = Config::from_env();
+    let source = args.source.as_deref().unwrap_or(&config.pages_source);
+    let fetcher = PageFetcher::new(&config)?;
+    for platform in [detect_platform(), "common"] {
+        match fetcher.fetch_page(&command, platform, "en", source) {
+            Ok(Some(bytes)) => {
+                io::stdout().write_all(&bytes)?;
+                return Ok(());
+            }
+            Ok(None) => continue,
+            Err(err) => {
+                eprintln!("error: failed to fetch the page '{command}': {err:#}");
+                process::exit(1);
+            }
+        }
+    }
+    eprintln!(
+        "error: the '{command}' page is not available on any platform. \
+         Contribute it at {CONTRIBUTE_URL}"
+    );
+    process::exit(1);
 }
