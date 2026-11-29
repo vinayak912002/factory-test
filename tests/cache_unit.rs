@@ -64,3 +64,33 @@ fn ac_048__unit__system_cache_page_is_fresh_regardless_of_age() {
 
     assert!(system.is_fresh("ls", "linux", "en", 0));
 }
+
+/// @AC-034:unit — BR-06: with TLDR_CACHE_ENABLED=0 (`use_cache` false) `LocalCache` neither
+/// reads nor writes a cache file: `store_page` writes no file, and `load_page` returns None even
+/// when a page file already exists at its path.
+#[test]
+fn ac_034__unit__disabled_cache_neither_reads_nor_writes() {
+    let _guard = ENV_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
+    let root = TempDir::new().expect("temp cache root");
+    std::env::set_var("XDG_CACHE_HOME", root.path());
+
+    let disabled = Config {
+        use_cache: false,
+        ..config(168)
+    };
+    let cache = LocalCache::new(&disabled);
+
+    cache.store_page(b"# ls\n", "ls", "linux", "en");
+    assert!(
+        !cache.page_path("ls", "linux", "en").exists(),
+        "store_page must not write a file when the cache is disabled"
+    );
+
+    let page = cache.page_path("ls", "linux", "en");
+    fs::create_dir_all(page.parent().expect("page has a parent")).expect("platform dir");
+    fs::write(&page, b"# ls\n").expect("write page");
+    assert!(
+        cache.load_page("ls", "linux", "en").is_none(),
+        "load_page must return None when the cache is disabled"
+    );
+}
