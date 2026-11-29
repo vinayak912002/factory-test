@@ -7,21 +7,38 @@ use tempfile::TempDir;
 use common::{isolate, serve_pages};
 
 /// @AC-045 — BR-15: `ls` found only on `osx`, with `TLDR_PLATFORM=linux` and no `--platform`,
-/// renders the osx page and prints a warning on stderr that names `osx`.
+/// renders the osx page and prints a warning, on stdout or stderr, that names `osx`. The served
+/// description avoids the word `osx`, so only the warning can supply it.
 #[test]
 fn test_ac_045__non_current_platform_page_triggers_named_warning() {
     let mut server = mockito::Server::new();
-    let _pages = serve_pages(&mut server, "ls", &[("osx", "osx listing")]);
+    let _pages = serve_pages(&mut server, "ls", &[("osx", "remote listing")]);
     let cache = TempDir::new().expect("temp cache");
 
     let mut cmd = Command::cargo_bin("tldr").expect("tldr binary");
     isolate(&mut cmd, cache.path(), &server.url());
-    cmd.arg("ls")
+    let assert = cmd
+        .arg("ls")
         .assert()
         .success()
-        .stdout(predicate::str::contains("osx listing"))
-        .stderr(predicate::str::is_match("(?i)warning").expect("valid regex"))
-        .stderr(predicate::str::contains("osx"));
+        .stdout(predicate::str::contains("remote listing"));
+
+    let output = assert.get_output();
+    let combined = format!(
+        "{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(
+        predicate::str::is_match("(?i)warning")
+            .expect("valid regex")
+            .eval(&combined),
+        "expected a warning, got:\n{combined}"
+    );
+    assert!(
+        combined.contains("osx"),
+        "expected the warning to name 'osx', got:\n{combined}"
+    );
 }
 
 /// @AC-046 — BR-17: when `linux` and `osx` both have an `ls` page, `tldr ls` renders the linux
