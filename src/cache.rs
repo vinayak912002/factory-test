@@ -49,6 +49,9 @@ impl LocalCache {
     }
 
     pub fn page_path(&self, command: &str, platform: &str, language: &str) -> PathBuf {
+        let command = path_segment(command);
+        let platform = path_segment(platform);
+        let language = path_segment(language);
         let pages = if language == "en" {
             "pages".to_string()
         } else {
@@ -101,6 +104,24 @@ impl LocalCache {
             return false;
         };
         age < Duration::from_secs(max_age_hours * 3600)
+    }
+}
+
+fn path_segment(name: &str) -> String {
+    let cleaned: String = name
+        .chars()
+        .map(|c| {
+            if matches!(c, '/' | '\\' | '\0') {
+                '_'
+            } else {
+                c
+            }
+        })
+        .collect();
+    if cleaned == "." || cleaned == ".." {
+        "_".repeat(cleaned.len())
+    } else {
+        cleaned
     }
 }
 
