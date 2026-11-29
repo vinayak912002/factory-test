@@ -9,6 +9,7 @@ use clap::{ArgAction, CommandFactory, Parser};
 
 use crate::config::Config;
 use crate::fetch::PageFetcher;
+use crate::language::resolve_languages;
 use crate::platform::{platform_list, VALID_PLATFORMS};
 use crate::render::{render_page, ColorScheme, DisplayMode};
 
@@ -178,7 +179,8 @@ fn lookup_page(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::
     let source = args.source.as_deref().unwrap_or(&config.pages_source);
     let fetcher = PageFetcher::new(&config)?;
     let order = platform_list(args.platform.as_deref());
-    let (hits, first_error) = collect_hits(&fetcher, &command, source, &order);
+    let languages = resolve_languages(args.language.as_deref());
+    let (hits, first_error) = collect_hits(&fetcher, &command, source, &order, &languages);
     let Some((_, first_page)) = hits.first() else {
         if let Some(err) = first_error {
             eprintln!("error: failed to fetch the page '{command}': {err:#}");
@@ -200,16 +202,22 @@ fn collect_hits(
     command: &str,
     source: &str,
     order: &[String],
+    languages: &[String],
 ) -> (Vec<(String, Vec<u8>)>, Option<anyhow::Error>) {
     let mut hits = Vec::new();
     let mut first_error = None;
     for platform in order {
-        match fetcher.fetch_page(command, platform, "en", source) {
-            Ok(Some(bytes)) => hits.push((platform.clone(), bytes)),
-            Ok(None) => {}
-            Err(err) => {
-                eprintln!("warning: skipping platform '{platform}', failed to fetch the page '{command}': {err:#}");
-                first_error.get_or_insert(err);
+        for language in languages {
+            match fetcher.fetch_page(command, platform, language, source) {
+                Ok(Some(bytes)) => {
+                    hits.push((platform.clone(), bytes));
+                    break;
+                }
+                Ok(None) => {}
+                Err(err) => {
+                    eprintln!("warning: skipping platform '{platform}', failed to fetch the page '{command}': {err:#}");
+                    first_error.get_or_insert(err);
+                }
             }
         }
     }
