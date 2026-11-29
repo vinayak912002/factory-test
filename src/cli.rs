@@ -7,6 +7,7 @@ use anyhow::Context;
 use clap::builder::PossibleValuesParser;
 use clap::{ArgAction, CommandFactory, Parser};
 
+use crate::cache::LocalCache;
 use crate::config::Config;
 use crate::fetch::PageFetcher;
 use crate::language::resolve_languages;
@@ -173,17 +174,38 @@ fn render_local(
     Ok(())
 }
 
+struct Sources {
+    system: Option<LocalCache>,
+    user: LocalCache,
+    fetcher: Option<PageFetcher>,
+    max_age_hours: u64,
+}
+
 fn lookup_page(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Result<()> {
     let command = args.command.join("-").to_lowercase();
     let config = Config::from_env();
     let source = args.source.as_deref().unwrap_or(&config.pages_source);
-    let fetcher = PageFetcher::new(&config)?;
+    let sources = Sources {
+        system: LocalCache::system_cache(),
+        user: LocalCache::new(&config),
+        fetcher: config
+            .network_enabled
+            .then(|| PageFetcher::new(&config))
+            .transpose()?,
+        max_age_hours: config.max_cache_age,
+    };
     let order = platform_list(args.platform.as_deref());
     let languages = resolve_languages(args.language.as_deref());
-    let (hits, first_error) = collect_hits(&fetcher, &command, source, &order, &languages);
+    let (hits, first_error) = collect_hits(&sources, &command, source, &order, &languages);
     let Some((_, first_page)) = hits.first() else {
         if let Some(err) = first_error {
             eprintln!("error: failed to fetch the page '{command}': {err:#}");
+            process::exit(1);
+        }
+        if !config.network_enabled {
+            eprintln!(
+                "error: the '{command}' page is not in the local cache and network access is disabled by TLDR_NETWORK_ENABLED=0"
+            );
             process::exit(1);
         }
         eprintln!(
@@ -197,8 +219,40 @@ fn lookup_page(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::
     Ok(())
 }
 
+fn find_page(
+    sources: &Sources,
+    command: &str,
+    platform: &str,
+    language: &str,
+    source: &str,
+) -> anyhow::Result<Option<Vec<u8>>> {
+    if let Some(page) = sources
+        .system
+        .as_ref()
+        .and_then(|system| system.load_page(command, platform, language))
+    {
+        return Ok(Some(page));
+    }
+    if sources
+        .user
+        .is_fresh(command, platform, language, sources.max_age_hours)
+    {
+        if let Some(page) = sources.user.load_page(command, platform, language) {
+            return Ok(Some(page));
+        }
+    }
+    let Some(fetcher) = &sources.fetcher else {
+        return Ok(None);
+    };
+    let fetched = fetcher.fetch_page(command, platform, language, source)?;
+    if let Some(page) = &fetched {
+        sources.user.store_page(page, command, platform, language);
+    }
+    Ok(fetched)
+}
+
 fn collect_hits(
-    fetcher: &PageFetcher,
+    sources: &Sources,
     command: &str,
     source: &str,
     order: &[String],
@@ -208,7 +262,7 @@ fn collect_hits(
     let mut first_error = None;
     for platform in order {
         for language in languages {
-            match fetcher.fetch_page(command, platform, language, source) {
+            match find_page(sources, command, platform, language, source) {
                 Ok(Some(bytes)) => {
                     hits.push((platform.clone(), bytes));
                     break;
