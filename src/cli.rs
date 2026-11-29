@@ -121,6 +121,15 @@ pub fn run() -> anyhow::Result<()> {
         LocalCache::new(&config).clear(&languages)?;
         return Ok(());
     }
+    if args.list {
+        let config = Config::from_env();
+        let languages = resolve_languages(args.language.as_deref());
+        let order = platform_list(args.platform.as_deref());
+        for name in LocalCache::new(&config).list_commands(&order[..1], &languages) {
+            println!("{name}");
+        }
+        return Ok(());
+    }
     let colors = ColorScheme::from_env();
     let mode = display_mode(&args);
     if let Some(path) = &args.render {
