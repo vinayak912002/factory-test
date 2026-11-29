@@ -2,6 +2,8 @@
 
 use std::path::Path;
 
+pub mod ansi;
+
 use assert_cmd::Command;
 use mockito::{Mock, ServerGuard};
 
