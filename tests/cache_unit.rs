@@ -10,16 +10,12 @@ use tldr::config::Config;
 
 static ENV_LOCK: Mutex<()> = Mutex::new(());
 
-fn config(max_cache_age: u64) -> Config {
-    Config {
-        use_cache: true,
-        max_cache_age,
-        pages_source: "https://example.invalid/pages".to_string(),
-        download_cache: "https://example.invalid/tldr.zip".to_string(),
-        allow_insecure: false,
-        cert_path: None,
-        network_enabled: true,
-    }
+/// Resolves a `Config` from `TLDR_CACHE_MAX_AGE` and `TLDR_CACHE_ENABLED`. The caller must hold
+/// `ENV_LOCK`.
+fn config(max_cache_age: &str, cache_enabled: &str) -> Config {
+    std::env::set_var("TLDR_CACHE_MAX_AGE", max_cache_age);
+    std::env::set_var("TLDR_CACHE_ENABLED", cache_enabled);
+    Config::from_env()
 }
 
 /// @AC-033:unit — BR-06: with TLDR_CACHE_MAX_AGE=0 every cached page is stale, including a page
@@ -30,7 +26,7 @@ fn ac_033__unit__zero_max_age_treats_every_cached_page_as_stale() {
     let root = TempDir::new().expect("temp cache root");
     std::env::set_var("XDG_CACHE_HOME", root.path());
 
-    let cache = LocalCache::new(&config(0));
+    let cache = LocalCache::new(&config("0", "1"));
     cache.store_page(b"# ls\n", "ls", "linux", "en");
     assert!(
         cache.page_path("ls", "linux", "en").exists(),
@@ -74,12 +70,7 @@ fn ac_034__unit__disabled_cache_neither_reads_nor_writes() {
     let root = TempDir::new().expect("temp cache root");
     std::env::set_var("XDG_CACHE_HOME", root.path());
 
-    let disabled = Config {
-        use_cache: false,
-        ..config(168)
-    };
-    let cache = LocalCache::new(&disabled);
-
+    let cache = LocalCache::new(&config("168", "0"));
     cache.store_page(b"# ls\n", "ls", "linux", "en");
     assert!(
         !cache.page_path("ls", "linux", "en").exists(),
