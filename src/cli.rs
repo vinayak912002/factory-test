@@ -1,13 +1,16 @@
 use std::env;
-use std::io::{self, Write};
+use std::fs;
+use std::io::{self, IsTerminal, Write};
 use std::process;
 
+use anyhow::Context;
 use clap::builder::PossibleValuesParser;
 use clap::{ArgAction, CommandFactory, Parser};
 
 use crate::config::Config;
 use crate::fetch::PageFetcher;
 use crate::platform::{detect_platform, VALID_PLATFORMS};
+use crate::render::{render_page, ColorScheme, DisplayMode};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 const CLIENT_SPEC_VERSION: &str = "2.3";
@@ -93,13 +96,83 @@ pub fn run() -> anyhow::Result<()> {
     if args.print_completion {
         println!("--print-completion is not supported");
     }
-    if !args.command.is_empty() {
-        lookup_page(&args)?;
+    let colors = ColorScheme::from_env();
+    let mode = display_mode(&args);
+    if let Some(path) = &args.render {
+        render_local(path, &args, mode, &colors)?;
+    } else if !args.command.is_empty() {
+        lookup_page(&args, mode, &colors)?;
     }
     Ok(())
 }
 
-fn lookup_page(args: &Args) -> anyhow::Result<()> {
+fn display_mode(args: &Args) -> DisplayMode {
+    let env_mode = match env::var("TLDR_OPTIONS").as_deref() {
+        Ok("short") => DisplayMode::Short,
+        Ok("both") => DisplayMode::Both,
+        _ => DisplayMode::Long,
+    };
+    match (args.short_options, args.long_options) {
+        (true, true) => DisplayMode::Both,
+        (true, false) => DisplayMode::Short,
+        (false, true) => DisplayMode::Long,
+        (false, false) => env_mode,
+    }
+}
+
+fn strip_sgr(bytes: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == 0x1b && bytes.get(i + 1) == Some(&b'[') {
+            let mut end = i + 2;
+            while end < bytes.len() && (bytes[end].is_ascii_digit() || bytes[end] == b';') {
+                end += 1;
+            }
+            if bytes.get(end) == Some(&b'm') {
+                i = end + 1;
+                continue;
+            }
+        }
+        out.push(bytes[i]);
+        i += 1;
+    }
+    out
+}
+
+fn write_page(page: &[u8], args: &Args, mode: DisplayMode, colors: &ColorScheme) -> io::Result<()> {
+    let stdout = io::stdout();
+    let mut out = stdout.lock();
+    if args.markdown {
+        render_page(&mut out, page, mode, colors, true)
+    } else if args.color || io::stdout().is_terminal() {
+        render_page(&mut out, page, mode, colors, false)
+    } else {
+        let mut buf = Vec::new();
+        render_page(&mut buf, page, mode, colors, false)?;
+        out.write_all(&strip_sgr(&buf))
+    }
+}
+
+fn render_local(
+    path: &str,
+    args: &Args,
+    mode: DisplayMode,
+    colors: &ColorScheme,
+) -> anyhow::Result<()> {
+    let page = match fs::read(path) {
+        Ok(page) => page,
+        Err(err) if err.kind() == io::ErrorKind::NotFound => {
+            eprintln!("error: no such file: '{path}'");
+            process::exit(1);
+        }
+        Err(err) => return Err(err).with_context(|| format!("failed to read '{path}'")),
+    };
+    write_page(&page, args, mode, colors)?;
+    Ok(())
+}
+
+fn lookup_page(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Result<()> {
     let command = args.command.join("-").to_lowercase();
     let config = Config::from_env();
     let source = args.source.as_deref().unwrap_or(&config.pages_source);
@@ -107,7 +180,7 @@ fn lookup_page(args: &Args) -> anyhow::Result<()> {
     for platform in [detect_platform(), "common"] {
         match fetcher.fetch_page(&command, platform, "en", source) {
             Ok(Some(bytes)) => {
-                io::stdout().write_all(&bytes)?;
+                write_page(&bytes, args, mode, colors)?;
                 return Ok(());
             }
             Ok(None) => continue,
