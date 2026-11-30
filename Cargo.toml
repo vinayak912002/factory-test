@@ -17,6 +17,7 @@ dirs         = "5.0"
 anyhow       = "1.0"
 regex        = "1.10"
 percent-encoding = "2.3"
+ctrlc        = "3.4"
 
 [dev-dependencies]
 assert_cmd   = "2.0"

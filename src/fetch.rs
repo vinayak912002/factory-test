@@ -1,10 +1,16 @@
 use std::time::Duration;
 
-use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
+use percent_encoding::{utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
 
 use crate::config::Config;
 
 const TIMEOUT: Duration = Duration::from_secs(10);
+
+const COMMAND_ENCODE_SET: &AsciiSet = &NON_ALPHANUMERIC
+    .remove(b'-')
+    .remove(b'.')
+    .remove(b'_')
+    .remove(b'~');
 
 pub fn build_page_url(source: &str, platform: &str, command: &str, language: &str) -> String {
     let lang_suffix = if language.is_empty() || language == "en" {
@@ -12,7 +18,7 @@ pub fn build_page_url(source: &str, platform: &str, command: &str, language: &st
     } else {
         format!(".{language}")
     };
-    let encoded = utf8_percent_encode(command, NON_ALPHANUMERIC).to_string();
+    let encoded = utf8_percent_encode(command, COMMAND_ENCODE_SET).to_string();
     format!("{source}{lang_suffix}/{platform}/{encoded}.md")
 }
 
