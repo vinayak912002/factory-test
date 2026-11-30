@@ -160,9 +160,9 @@ fn write_command(out: &mut impl Write, colors: &ColorScheme, text: &[u8]) -> io:
     out.write_all(open.as_bytes())?;
     let mut rest = text;
     while let Some(&first) = rest.first() {
-        if rest.starts_with(b"\\{{") || rest.starts_with(b"\\}}") {
-            out.write_all(&rest[1..3])?;
-            rest = &rest[3..];
+        if rest.starts_with(b"\\{\\{") || rest.starts_with(b"\\}\\}") {
+            out.write_all(&[rest[1], rest[3]])?;
+            rest = &rest[4..];
             continue;
         }
         if rest.starts_with(b"{{") {
