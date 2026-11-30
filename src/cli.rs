@@ -1,7 +1,14 @@
+use std::io::Write;
+
+use anyhow::Context;
 use clap::builder::PossibleValuesParser;
 use clap::{ArgAction, CommandFactory, Parser};
 
-use crate::platform::VALID_PLATFORMS;
+use crate::config::Config;
+use crate::fetch::PageFetcher;
+use crate::platform::{detect_platform, VALID_PLATFORMS};
+
+const CONTRIBUTE_URL: &str = "https://github.com/tldr-pages/tldr";
 
 #[derive(Parser, Debug)]
 #[command(
@@ -28,7 +35,7 @@ pub struct Args {
     pub list: bool,
 
     #[arg(short = 's', long = "source")]
-    pub source: bool,
+    pub source: Option<String>,
 
     #[arg(short = 'c', long = "color")]
     pub color: bool,
@@ -65,5 +72,29 @@ pub fn run() -> anyhow::Result<()> {
         println!("--print-completion is not supported by this client.");
         std::process::exit(0);
     }
+    if !args.command.is_empty() {
+        return lookup(&args);
+    }
     Ok(())
+}
+
+fn lookup(args: &Args) -> anyhow::Result<()> {
+    let command = args.command.join("-").to_lowercase();
+    let config = Config::from_env();
+    let fetcher = PageFetcher::new(&config)?;
+    let source = args.source.as_deref().unwrap_or(&config.pages_source);
+    for platform in [detect_platform(), "common"] {
+        let page = fetcher
+            .fetch_page(&command, platform, "en", source)
+            .with_context(|| format!("could not fetch `{command}`"))?;
+        if let Some(bytes) = page {
+            std::io::stdout().write_all(&bytes)?;
+            return Ok(());
+        }
+    }
+    eprintln!("`{command}` documentation is not available.");
+    eprintln!(
+        "If you want to contribute it, feel free to send a pull request to: {CONTRIBUTE_URL}"
+    );
+    std::process::exit(1);
 }
