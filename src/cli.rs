@@ -1,4 +1,4 @@
-use std::io::Write;
+use std::io::{self, IsTerminal, Write};
 
 use anyhow::Context;
 use clap::builder::PossibleValuesParser;
@@ -7,6 +7,7 @@ use clap::{ArgAction, CommandFactory, Parser};
 use crate::config::Config;
 use crate::fetch::PageFetcher;
 use crate::platform::{detect_platform, VALID_PLATFORMS};
+use crate::render::{render_page, ColorScheme, DisplayMode};
 
 const CONTRIBUTE_URL: &str = "https://github.com/tldr-pages/tldr";
 
@@ -72,13 +73,80 @@ pub fn run() -> anyhow::Result<()> {
         println!("--print-completion is not supported by this client.");
         std::process::exit(0);
     }
+    let colors = ColorScheme::from_env();
+    let mode = display_mode(&args);
+    if let Some(path) = &args.render {
+        return render_file(path, &args, mode, &colors);
+    }
     if !args.command.is_empty() {
-        return lookup(&args);
+        return lookup(&args, mode, &colors);
     }
     Ok(())
 }
 
-fn lookup(args: &Args) -> anyhow::Result<()> {
+fn display_mode(args: &Args) -> DisplayMode {
+    let from_env = match std::env::var("TLDR_OPTIONS").as_deref() {
+        Ok("short") => DisplayMode::Short,
+        Ok("both") => DisplayMode::Both,
+        _ => DisplayMode::Long,
+    };
+    match (args.short_options, args.long_options) {
+        (true, false) => DisplayMode::Short,
+        (false, true) => DisplayMode::Long,
+        (true, true) => DisplayMode::Both,
+        (false, false) => from_env,
+    }
+}
+
+fn render_file(
+    path: &str,
+    args: &Args,
+    mode: DisplayMode,
+    colors: &ColorScheme,
+) -> anyhow::Result<()> {
+    let page = match std::fs::read(path) {
+        Ok(bytes) => bytes,
+        Err(error) if error.kind() == io::ErrorKind::NotFound => {
+            eprintln!("{path}: no such file");
+            std::process::exit(1);
+        }
+        Err(error) => return Err(error.into()),
+    };
+    output(&page, args, mode, colors)?;
+    Ok(())
+}
+
+fn output(page: &[u8], args: &Args, mode: DisplayMode, colors: &ColorScheme) -> io::Result<()> {
+    let stdout = io::stdout();
+    let mut out = stdout.lock();
+    if args.markdown {
+        render_page(page, mode, colors, true, &mut out)
+    } else if args.color || stdout.is_terminal() {
+        render_page(page, mode, colors, false, &mut out)
+    } else {
+        let mut rendered = Vec::new();
+        render_page(page, mode, colors, false, &mut rendered)?;
+        out.write_all(&strip_ansi(&rendered))
+    }
+}
+
+fn strip_ansi(bytes: &[u8]) -> Vec<u8> {
+    let mut stripped = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == 0x1b && bytes.get(i + 1) == Some(&b'[') {
+            if let Some(offset) = bytes[i + 2..].iter().position(u8::is_ascii_alphabetic) {
+                i += 2 + offset + 1;
+                continue;
+            }
+        }
+        stripped.push(bytes[i]);
+        i += 1;
+    }
+    stripped
+}
+
+fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Result<()> {
     let command = args.command.join("-").to_lowercase();
     let config = Config::from_env();
     let fetcher = PageFetcher::new(&config)?;
@@ -88,7 +156,7 @@ fn lookup(args: &Args) -> anyhow::Result<()> {
             .fetch_page(&command, platform, "en", source)
             .with_context(|| format!("could not fetch `{command}`"))?;
         if let Some(bytes) = page {
-            std::io::stdout().write_all(&bytes)?;
+            output(&bytes, args, mode, colors)?;
             return Ok(());
         }
     }
