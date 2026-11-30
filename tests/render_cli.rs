@@ -178,6 +178,26 @@ fn test_ac_023__default_styling_per_line_type() {
         codes_before(&out, "ls -a").contains(&"31".to_string()),
         "command not red"
     );
+
+    write_page(&dir, "cp.md", COPY_PAGE);
+    let output = Command::cargo_bin("tldr")
+        .expect("tldr binary is built")
+        .current_dir(dir.path())
+        .args(["-c", "--render", "./cp.md"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+    let parameter_out = String::from_utf8(output).expect("utf-8 output");
+    let parameter = codes_before(&parameter_out, "source");
+    assert!(
+        !parameter.iter().any(|c| matches!(
+            c.as_str(),
+            "30" | "31" | "32" | "33" | "34" | "35" | "36" | "37"
+        )),
+        "parameter coloured by default: {parameter:?}"
+    );
 }
 
 // @AC-026 (BR-22): inline backtick span in an example line is italic yellow, even when

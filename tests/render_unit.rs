@@ -132,6 +132,16 @@ fn test_ac_023__unit__default_styling_per_line_type() {
         codes_before(&out, "ls -a").contains(&"31".to_string()),
         "command not red: {out:?}"
     );
+
+    let parameter_out = render_str(COPY_PAGE, &colors);
+    let parameter = codes_before(&parameter_out, "source");
+    assert!(
+        !parameter.iter().any(|c| matches!(
+            c.as_str(),
+            "30" | "31" | "32" | "33" | "34" | "35" | "36" | "37"
+        )),
+        "parameter coloured by default: {parameter:?}"
+    );
 }
 
 // @AC-026:unit (BR-22): a backtick span in an example line is italic yellow even when
