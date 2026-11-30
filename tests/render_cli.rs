@@ -21,7 +21,8 @@ fn tldr(cache: &TempDir, source: &str) -> Command {
     let mut cmd = Command::cargo_bin("tldr").expect("tldr binary is built");
     cmd.env("XDG_CACHE_HOME", cache.path())
         .env("XDG_DATA_DIRS", cache.path())
-        .env("TLDR_PAGES_SOURCE_LOCATION", source);
+        .env("TLDR_PAGES_SOURCE_LOCATION", source)
+        .env("TLDR_LANGUAGE", "en");
     cmd
 }
 
@@ -62,22 +63,24 @@ fn sgr_params(out: &str) -> Vec<String> {
         .collect()
 }
 
+// SGR codes in effect at the first occurrence of `needle`: every code set since the last reset.
 fn codes_before(out: &str, needle: &str) -> Vec<String> {
     let end = out
         .find(needle)
         .unwrap_or_else(|| panic!("{needle:?} not in output:\n{out}"));
-    let mut prefix = &out[..end];
     let mut codes: Vec<String> = Vec::new();
-    while let Some(body) = prefix.strip_suffix('m') {
-        let Some(start) = body.rfind("\x1b[") else {
-            break;
+    for piece in out[..end].split("\x1b[").skip(1) {
+        let Some((params, _)) = piece.split_once('m') else {
+            continue;
         };
-        let params = &body[start + 2..];
         if !params.chars().all(|c| c.is_ascii_digit() || c == ';') {
-            break;
+            continue;
         }
-        codes.splice(0..0, params.split(';').map(str::to_string));
-        prefix = &body[..start];
+        if params.is_empty() || params == "0" {
+            codes.clear();
+        } else {
+            codes.extend(params.split(';').map(str::to_string));
+        }
     }
     codes
 }
@@ -157,7 +160,7 @@ fn test_ac_023__default_styling_per_line_type() {
     let out = String::from_utf8(output).expect("utf-8 output");
 
     assert!(
-        codes_before(&out, "ls\n").contains(&"1".to_string()),
+        codes_before(&out, "ls").contains(&"1".to_string()),
         "name not bold: {out:?}"
     );
     let description = codes_before(&out, "List directory contents.");
