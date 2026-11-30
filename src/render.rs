@@ -95,7 +95,7 @@ fn attribute(token: &str) -> Option<Attribute> {
 
 pub fn render_page(
     page: &[u8],
-    _mode: DisplayMode,
+    mode: DisplayMode,
     colors: &ColorScheme,
     plain: bool,
     out: &mut impl Write,
@@ -112,7 +112,7 @@ pub fn render_page(
             Some((b'>', rest)) => write_styled(out, &colors.description, drop_space(rest))?,
             Some((b'-', rest)) => write_example(out, &colors.example, drop_space(rest))?,
             Some((b'`', rest)) => {
-                write_command(out, colors, rest.strip_suffix(b"`").unwrap_or(rest))?
+                write_command(out, colors, mode, rest.strip_suffix(b"`").unwrap_or(rest))?
             }
             _ => out.write_all(body)?,
         }
@@ -154,7 +154,12 @@ fn write_example(out: &mut impl Write, style: &Style, text: &[u8]) -> io::Result
     Ok(())
 }
 
-fn write_command(out: &mut impl Write, colors: &ColorScheme, text: &[u8]) -> io::Result<()> {
+fn write_command(
+    out: &mut impl Write,
+    colors: &ColorScheme,
+    mode: DisplayMode,
+    text: &[u8],
+) -> io::Result<()> {
     let open = sgr(&colors.command);
     let parameter = sgr(&colors.parameter);
     out.write_all(open.as_bytes())?;
@@ -164,6 +169,15 @@ fn write_command(out: &mut impl Write, colors: &ColorScheme, text: &[u8]) -> io:
             out.write_all(&[rest[1], rest[3]])?;
             rest = &rest[4..];
             continue;
+        }
+        if rest.starts_with(b"{{[") {
+            if let Some(end) = find(&rest[3..], b"]}}") {
+                if let Some(form) = option_form(&rest[3..3 + end], mode) {
+                    out.write_all(&form)?;
+                    rest = &rest[3 + end + 3..];
+                    continue;
+                }
+            }
         }
         if rest.starts_with(b"{{") {
             if let Some(end) = find(&rest[2..], b"}}") {
@@ -183,6 +197,16 @@ fn write_command(out: &mut impl Write, colors: &ColorScheme, text: &[u8]) -> io:
         out.write_all(RESET)?;
     }
     Ok(())
+}
+
+fn option_form(inner: &[u8], mode: DisplayMode) -> Option<Vec<u8>> {
+    let bar = inner.iter().position(|&b| b == b'|')?;
+    let (short, long) = (&inner[..bar], &inner[bar + 1..]);
+    Some(match mode {
+        DisplayMode::Short => short.to_vec(),
+        DisplayMode::Long => long.to_vec(),
+        DisplayMode::Both => [short, b"/", long].concat(),
+    })
 }
 
 fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
