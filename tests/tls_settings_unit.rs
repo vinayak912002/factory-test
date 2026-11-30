@@ -40,8 +40,10 @@ fn test_ac_040__unit__cert_env_sets_custom_ca_bundle_path() {
 #[test]
 fn test_ac_039__unit__allow_insecure_is_on_only_when_set_to_one() {
     let insecure = config_from_env(None, Some("1"));
+    let zero = config_from_env(None, Some("0"));
     let default = config_from_env(None, None);
     assert!(insecure.allow_insecure);
+    assert!(!zero.allow_insecure);
     assert!(!default.allow_insecure);
 }
 

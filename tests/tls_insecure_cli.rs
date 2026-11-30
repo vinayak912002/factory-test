@@ -1,6 +1,6 @@
 use std::fs::{self, File};
 use std::net::{TcpListener, TcpStream};
-use std::process::{Command, Stdio};
+use std::process::{Child, Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -10,6 +10,15 @@ use tempfile::TempDir;
 const LS_PAGE: &str = "# ls\n\n> List directory contents.\n\n- List all files:\n\n`ls -a`\n";
 const YELLOW: &str = "\x1b[33m";
 const ACCEPT_DEADLINE: Duration = Duration::from_secs(20);
+
+struct KillOnDrop(Child);
+
+impl Drop for KillOnDrop {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
 
 fn stalled_https_source() -> (TcpListener, String) {
     let listener = TcpListener::bind("127.0.0.1:0").expect("bind local listener");
@@ -43,22 +52,23 @@ fn test_ac_039__insecure_warning_is_yellow_and_printed_before_first_request() {
     let stderr_path = output.path().join("stderr.txt");
     let (listener, source) = stalled_https_source();
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_tldr"))
-        .args(["-c", "ls"])
-        .env("XDG_CACHE_HOME", cache.path())
-        .env("XDG_DATA_DIRS", cache.path())
-        .env("TLDR_PAGES_SOURCE_LOCATION", &source)
-        .env("TLDR_ALLOW_INSECURE", "1")
-        .stdin(Stdio::null())
-        .stdout(File::create(&stdout_path).expect("stdout file"))
-        .stderr(File::create(&stderr_path).expect("stderr file"))
-        .spawn()
-        .expect("tldr process starts");
+    let _child = KillOnDrop(
+        Command::new(env!("CARGO_BIN_EXE_tldr"))
+            .args(["-c", "ls"])
+            .env("XDG_CACHE_HOME", cache.path())
+            .env("XDG_DATA_DIRS", cache.path())
+            .env("TLDR_PAGES_SOURCE_LOCATION", &source)
+            .env("TLDR_ALLOW_INSECURE", "1")
+            .env("TLDR_LANGUAGE", "en")
+            .stdin(Stdio::null())
+            .stdout(File::create(&stdout_path).expect("stdout file"))
+            .stderr(File::create(&stderr_path).expect("stderr file"))
+            .spawn()
+            .expect("tldr process starts"),
+    );
 
     let _request = accept_within(&listener, ACCEPT_DEADLINE);
     let stderr_before_request = fs::read_to_string(&stderr_path).expect("read stderr");
-    child.kill().expect("kill stalled tldr");
-    child.wait().expect("reap tldr");
 
     assert!(
         stderr_before_request.contains(YELLOW),
@@ -83,6 +93,7 @@ fn test_ac_039__insecure_mode_connects_renders_page_and_exits_zero() {
         .env("XDG_DATA_DIRS", cache.path())
         .env("TLDR_PAGES_SOURCE_LOCATION", server.url())
         .env("TLDR_ALLOW_INSECURE", "1")
+        .env("TLDR_LANGUAGE", "en")
         .stdin(Stdio::null())
         .output()
         .expect("tldr runs");
