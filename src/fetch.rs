@@ -1,10 +1,22 @@
+use std::io::Write;
 use std::time::Duration;
 
 use percent_encoding::{utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
+use termcolor::{Color, ColorChoice, ColorSpec, StandardStream, WriteColor};
 
 use crate::config::Config;
 
 const TIMEOUT: Duration = Duration::from_secs(10);
+const INSECURE_WARNING: &str =
+    "warning: TLDR_ALLOW_INSECURE=1 is set; TLS certificate and hostname checks are disabled";
+
+fn print_insecure_warning() -> std::io::Result<()> {
+    let mut stderr = StandardStream::stderr(ColorChoice::Always);
+    stderr.set_color(ColorSpec::new().set_fg(Some(Color::Yellow)))?;
+    writeln!(stderr, "{INSECURE_WARNING}")?;
+    stderr.reset()?;
+    stderr.flush()
+}
 
 const COMMAND_ENCODE_SET: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'-')
@@ -27,11 +39,24 @@ pub struct PageFetcher {
 }
 
 impl PageFetcher {
-    pub fn new(_config: &Config) -> anyhow::Result<Self> {
-        let client = reqwest::blocking::Client::builder()
+    pub fn new(config: &Config) -> anyhow::Result<Self> {
+        let mut builder = reqwest::blocking::Client::builder()
             .user_agent(concat!("tldr-rust-client/", env!("CARGO_PKG_VERSION")))
-            .connect_timeout(TIMEOUT)
-            .build()?;
+            .connect_timeout(TIMEOUT);
+        if let Some(path) = &config.cert_path {
+            let bytes = std::fs::read(path)?;
+            builder = builder.tls_built_in_root_certs(false);
+            for certificate in reqwest::Certificate::from_pem_bundle(&bytes)? {
+                builder = builder.add_root_certificate(certificate);
+            }
+        }
+        if config.allow_insecure {
+            print_insecure_warning()?;
+            builder = builder
+                .danger_accept_invalid_certs(true)
+                .danger_accept_invalid_hostnames(true);
+        }
+        let client = builder.build()?;
         Ok(Self { client })
     }
 
