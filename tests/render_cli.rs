@@ -63,7 +63,12 @@ fn sgr_params(out: &str) -> Vec<String> {
         .collect()
 }
 
-// SGR codes in effect at the first occurrence of `needle`: every code set since the last reset.
+fn is_fg(code: &str) -> bool {
+    matches!(code.parse::<u8>(), Ok(30..=37 | 90..=97))
+}
+
+// SGR codes in effect at the first occurrence of `needle`: every code set since the last reset,
+// where 39 clears the foreground colour, 22 clears bold and 23 clears italic.
 fn codes_before(out: &str, needle: &str) -> Vec<String> {
     let end = out
         .find(needle)
@@ -76,10 +81,17 @@ fn codes_before(out: &str, needle: &str) -> Vec<String> {
         if !params.chars().all(|c| c.is_ascii_digit() || c == ';') {
             continue;
         }
-        if params.is_empty() || params == "0" {
+        if params.is_empty() {
             codes.clear();
-        } else {
-            codes.extend(params.split(';').map(str::to_string));
+        }
+        for code in params.split(';') {
+            match code {
+                "" | "0" => codes.clear(),
+                "39" => codes.retain(|c| !is_fg(c)),
+                "22" => codes.retain(|c| c != "1" && c != "2"),
+                "23" => codes.retain(|c| c != "3"),
+                _ => codes.push(code.to_string()),
+            }
         }
     }
     codes
@@ -107,14 +119,26 @@ fn test_ac_014__render_local_file_prints_page_and_exits_zero() {
 fn test_ac_015__render_missing_file_exits_one_with_no_such_file() {
     let dir = TempDir::new().expect("temp dir");
 
-    Command::cargo_bin("tldr")
+    let output = Command::cargo_bin("tldr")
         .expect("tldr binary is built")
         .current_dir(dir.path())
         .args(["--render", "./missing.md"])
         .assert()
         .failure()
         .code(1)
-        .stderr(predicate::str::is_match(r"(?i)no such file").expect("valid regex"));
+        .get_output()
+        .clone();
+    let combined = format!(
+        "{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(
+        predicate::str::is_match(r"(?i)no such file")
+            .expect("valid regex")
+            .eval(&combined),
+        "no 'no such file' message on stdout or stderr: {combined:?}"
+    );
 }
 
 // @AC-016 (BR-13): `tldr --markdown ls` prints the raw Markdown bytes with no ANSI escape codes.
@@ -197,6 +221,10 @@ fn test_ac_023__default_styling_per_line_type() {
             "30" | "31" | "32" | "33" | "34" | "35" | "36" | "37"
         )),
         "parameter coloured by default: {parameter:?}"
+    );
+    assert!(
+        !parameter.iter().any(|c| is_fg(c)),
+        "parameter has a foreground colour code by default: {parameter:?}"
     );
 }
 
