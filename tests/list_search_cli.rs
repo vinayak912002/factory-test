@@ -47,6 +47,14 @@ fn stdout_names(output: &[u8]) -> BTreeSet<String> {
         .collect()
 }
 
+fn stdout_lines(output: &[u8]) -> Vec<String> {
+    String::from_utf8(output.to_vec())
+        .expect("stdout is UTF-8")
+        .lines()
+        .map(str::to_string)
+        .collect()
+}
+
 fn names(items: &[&str]) -> BTreeSet<String> {
     items.iter().map(|s| s.to_string()).collect()
 }
@@ -374,5 +382,36 @@ fn test_ac_012__search_empty_keyword_prints_names_cached_only_under_common() {
         stdout_names(&output),
         names(&["git", "tar"]),
         "AC-012 (BR-11): --search \"\" prints every cached name, including the common ones"
+    );
+}
+
+// @AC-010 (BR-10): a command cached under both the current platform and `common` is listed once,
+// since `--list` with no `--platform` covers every platform in the platform list with names deduplicated.
+#[test]
+fn test_ac_010__list_prints_name_cached_under_two_platforms_exactly_once() {
+    let cache = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
+    write_cached_page(cache.path(), "linux", "ls");
+    write_cached_page(cache.path(), "common", "ls");
+    let server = Server::new();
+
+    let output = tldr(
+        cache.path(),
+        &data.path().display().to_string(),
+        &server.url(),
+    )
+    .arg("--list")
+    .assert()
+    .success()
+    .code(0)
+    .get_output()
+    .stdout
+    .clone();
+
+    let lines = stdout_lines(&output);
+    assert_eq!(
+        lines.iter().filter(|line| line.as_str() == "ls").count(),
+        1,
+        "AC-010 (BR-10): ls cached under linux and common must be printed exactly once, got {lines:?}"
     );
 }
