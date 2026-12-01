@@ -1,3 +1,4 @@
+use std::collections::BTreeSet;
 use std::fs;
 use std::io::ErrorKind;
 use std::path::{Component, Path, PathBuf};
@@ -64,6 +65,27 @@ impl LocalCache {
             .join(pages_dir_name(language))
             .join(platform)
             .join(format!("{command}.md"))
+    }
+
+    pub fn list_commands(&self, platforms: &[String], languages: &[String]) -> Vec<String> {
+        let mut names = BTreeSet::new();
+        for language in languages {
+            for platform in platforms {
+                let dir = self.root.join(pages_dir_name(language)).join(platform);
+                let Ok(entries) = fs::read_dir(dir) else {
+                    continue;
+                };
+                for entry in entries.flatten() {
+                    let path = entry.path();
+                    let is_page = entry.file_type().is_ok_and(|kind| kind.is_file())
+                        && path.extension().is_some_and(|ext| ext == "md");
+                    if let Some(stem) = path.file_stem().filter(|_| is_page) {
+                        names.insert(stem.to_string_lossy().into_owned());
+                    }
+                }
+            }
+        }
+        names.into_iter().collect()
     }
 
     pub fn clear(&self, languages: &[String]) -> anyhow::Result<()> {

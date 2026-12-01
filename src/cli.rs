@@ -1,3 +1,4 @@
+use std::collections::BTreeSet;
 use std::io::{self, IsTerminal, Write};
 
 use anyhow::Context;
@@ -81,7 +82,7 @@ pub fn run() -> anyhow::Result<()> {
         let config = Config::from_env();
         let languages = resolve_languages(args.language.as_deref());
         update_cache(&config, &languages)?;
-        if args.command.is_empty() && args.render.is_none() && !args.clear_cache {
+        if args.command.is_empty() && args.render.is_none() && !args.clear_cache && !args.list {
             return Ok(());
         }
     }
@@ -89,6 +90,9 @@ pub fn run() -> anyhow::Result<()> {
         let config = Config::from_env();
         let languages = resolve_languages(args.language.as_deref());
         return LocalCache::new(&config).clear(&languages);
+    }
+    if args.list {
+        return print_command_list(&args);
     }
     if let Some(path) = &args.render {
         return render_file(path, &args, mode, &colors);
@@ -227,6 +231,23 @@ fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Resul
         eprintln!("warning: `{command}` page comes from the `{shown}` platform");
     }
     print_other_platforms(&command, &hits[1..]);
+    Ok(())
+}
+
+fn print_command_list(args: &Args) -> anyhow::Result<()> {
+    let config = Config::from_env();
+    let platforms = platform_list(args.platform.as_deref());
+    let languages = resolve_languages(args.language.as_deref());
+    let primary = &platforms[..1];
+    let user_cache = config.use_cache.then(|| LocalCache::new(&config));
+    let system_cache = config.use_cache.then(LocalCache::system_cache).flatten();
+    let mut names = BTreeSet::new();
+    for cache in [user_cache, system_cache].into_iter().flatten() {
+        names.extend(cache.list_commands(primary, &languages));
+    }
+    for name in names {
+        println!("{name}");
+    }
     Ok(())
 }
 
