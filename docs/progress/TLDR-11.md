@@ -62,15 +62,39 @@ Lines marked (agent) are the agent's own notes; the others come from tool output
 
 - Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/code_reviewer/3`
 - Commit: none
-- Cost: 0.0091 USD
-- Summary (agent): Round 4 review of TLDR-11: no important findings; four minor points on the BR-17 note wording, swallowed later-platform errors, colour forcing on the BR-16 warning, and fallback ordering when the primary platform is missing.
 
 ### code_reviewer attempt 4: done
 
 - Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/code_reviewer/4`
 - Commit: none
-- Cost: 0.0093 USD
-- Summary (agent): Round 5 review of TLDR-11: no important findings; minor points on fallback ordering, swallowed later-platform errors, forced colour on the BR-16 warning, and BR-17 note wording.
+
+### code_reviewer attempt 5: done
+
+- Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/code_reviewer/5`
+- Commit: none
+
+### fix attempt 4: done
+
+- Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/fix/4`
+- Commit: `f6841e811fe32670dff128c7248e0a0be3040e4e`
+- Files changed: `src/cli.rs`
+- Cost: 0.0072 USD
+- Summary (agent): Fixed R6-F1 (per-platform fetch errors no longer stop the lookup before common) and R6-F2 (removed truncation that dropped non-common platforms when the primary is common) in src/cli.rs; serves BR-03, BR-17, BR-14.
+- Decisions (agent):
+  - R6-F1: if no platform yields a page and at least one fetch errored, the first error is returned with the 'could not fetch' context, so a network failure is still reported rather than shown as 'not available' (rests on BR-03 for the search order).
+  - R6-F2: the search covers the full platform_list when the primary is common, per the owner's answer (2a) to escalation 812cf3d3 (rests on BR-17).
+- Interfaces (agent):
+  - lookup in src/cli.rs (private fn; behaviour change only, signature unchanged)
+- Follow-ups (agent):
+  - Tests were not run (blocked by policy); `cargo build --offline` passes.
+  - The lookup still requests every platform even after a hit, as the BR-17 count requires.
+
+### code_reviewer attempt 6: done
+
+- Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/code_reviewer/6`
+- Commit: none
+- Cost: 0.0062 USD
+- Summary (agent): Round 7 review of TLDR-11: no important findings; three minor points on swallowed later-platform fetch errors, forced colour on the BR-16 warning, and the BR-17 note wording for a single other platform.
 
 ## Task TLDR-12
 
