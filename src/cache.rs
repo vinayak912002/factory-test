@@ -77,8 +77,7 @@ impl LocalCache {
                 };
                 for entry in entries.flatten() {
                     let path = entry.path();
-                    let is_page = entry.file_type().is_ok_and(|kind| kind.is_file())
-                        && path.extension().is_some_and(|ext| ext == "md");
+                    let is_page = path.is_file() && path.extension().is_some_and(|ext| ext == "md");
                     if let Some(stem) = path.file_stem().filter(|_| is_page) {
                         names.insert(stem.to_string_lossy().into_owned());
                     }
