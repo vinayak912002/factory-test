@@ -41,6 +41,19 @@ fn linux_ls_mock_never_hit(server: &mut Server, body: &str) -> Mock {
         .create()
 }
 
+// The lookup also asks the other platforms for the page (BR-17); those misses answer 404.
+fn other_platforms_ls_mock_missing(server: &mut Server) -> Mock {
+    server
+        .mock(
+            "GET",
+            Matcher::Regex(
+                r"^/(android|common|freebsd|netbsd|openbsd|osx|sunos|windows)/ls\.md$".to_string(),
+            ),
+        )
+        .with_status(404)
+        .create()
+}
+
 // An empty `tldr` directory under the data dir is the system cache, so BR-07's
 // /usr/share/tldr fallback is never reached on a host that has those pages installed.
 fn data_dir_with_tldr() -> TempDir {
@@ -145,6 +158,7 @@ fn test_ac_048__system_cache_page_served_without_freshness_check() {
     write_page(&data.path().join("tldr"), SYSTEM_PAGE.as_bytes());
     let mut server = Server::new();
     let page = linux_ls_mock_never_hit(&mut server, NETWORK_PAGE);
+    let _missing = other_platforms_ls_mock_missing(&mut server);
 
     tldr(
         cache.path(),
@@ -254,6 +268,7 @@ fn test_ac_056__empty_data_dir_entry_ignores_current_directory_tldr() {
     let data_dirs = format!(":{}", share.path().display());
     let mut server = Server::new();
     let page = linux_ls_mock_never_hit(&mut server, NETWORK_PAGE);
+    let _missing = other_platforms_ls_mock_missing(&mut server);
 
     tldr(cache.path(), &data_dirs, &server.url())
         .current_dir(&cwd)
