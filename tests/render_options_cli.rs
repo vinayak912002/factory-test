@@ -38,7 +38,8 @@ fn test_ac_027__short_options_flag_shows_only_short_forms() {
         .assert()
         .success()
         .stdout(predicate::str::contains("ls -s"))
-        .stdout(predicate::str::contains("ls -l").not());
+        .stdout(predicate::str::contains("ls -l").not())
+        .stdout(predicate::str::contains("s/l").not());
     page.assert();
 }
 
