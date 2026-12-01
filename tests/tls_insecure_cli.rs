@@ -85,6 +85,7 @@ fn test_ac_039__insecure_mode_connects_renders_page_and_exits_zero() {
         .mock("GET", Matcher::Regex(r"^/[^/]+/ls\.md$".to_string()))
         .with_status(200)
         .with_body(LS_PAGE)
+        .expect_at_least(1)
         .create();
 
     let output = Command::new(env!("CARGO_BIN_EXE_tldr"))

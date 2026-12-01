@@ -31,6 +31,7 @@ fn serve_page(server: &mut Server, body: &str) -> mockito::Mock {
         .mock("GET", Matcher::Regex(r"^/[^/]+/ls\.md$".to_string()))
         .with_status(200)
         .with_body(body)
+        .expect_at_least(1)
         .create()
 }
 
