@@ -41,6 +41,7 @@ fn write_page(tldr_root: &Path, bytes: &[u8]) -> PathBuf {
 }
 
 // @AC-001 (BR-02, BR-05, BR-06): `tldr ls` renders the page with coloured output to stdout and exits 0.
+// The test has no terminal, so `-c` stands in for one (colour is otherwise only on a TTY).
 #[test]
 fn test_ac_001__ls_renders_coloured_page_and_exits_zero() {
     let cache = TempDir::new().expect("temp dir");
@@ -53,11 +54,13 @@ fn test_ac_001__ls_renders_coloured_page_and_exits_zero() {
         &data.path().display().to_string(),
         &server.url(),
     )
+    .arg("-c")
     .arg("ls")
     .assert()
     .success()
     .code(0)
-    .stdout(predicate::str::contains("List all files"));
+    .stdout(predicate::str::contains("List all files"))
+    .stdout(predicate::str::contains("\u{1b}["));
 
     page.assert();
 }
