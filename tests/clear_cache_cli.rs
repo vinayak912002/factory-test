@@ -10,6 +10,10 @@ use tempfile::TempDir;
 
 const CACHED_LS: &str = "# ls\n\n> Cached copy.\n";
 const NETWORK_LS: &str = "# ls\n\n> Network copy.\n\n- Fetched after clearing:\n\n`ls -l`\n";
+// Every platform the lookup asks for a page besides `linux` (BR-17); each answers 404, a miss.
+const OTHER_PLATFORMS: [&str; 8] = [
+    "android", "common", "freebsd", "netbsd", "openbsd", "osx", "sunos", "windows",
+];
 
 fn tldr(cache: &Path, data_dirs: &str, pages: &str, download: &str) -> Command {
     let mut cmd = Command::cargo_bin("tldr").expect("tldr binary is built");
@@ -89,6 +93,15 @@ fn test_ac_009__ls_after_clear_cache_fetches_from_network() {
     store(cache.path(), "pages", "linux", "ls", CACHED_LS);
     let offline_download = Server::new();
     let mut pages = Server::new();
+    let _other_platforms: Vec<_> = OTHER_PLATFORMS
+        .iter()
+        .map(|platform| {
+            pages
+                .mock("GET", format!("/{platform}/ls.md").as_str())
+                .with_status(404)
+                .create()
+        })
+        .collect();
     let network = pages
         .mock("GET", "/linux/ls.md")
         .with_status(200)
