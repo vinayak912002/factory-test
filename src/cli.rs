@@ -153,20 +153,16 @@ fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Resul
     let source = args.source.as_deref().unwrap_or(&config.pages_source);
     let platforms = platform_list(args.platform.as_deref());
     let mut hits: Vec<(String, Vec<u8>)> = Vec::new();
-    let mut first_error = None;
     for platform in &platforms {
         match fetcher.fetch_page(&command, platform, "en", source) {
             Ok(Some(bytes)) => hits.push((platform.clone(), bytes)),
             Ok(None) => {}
             Err(error) => {
-                first_error.get_or_insert(error);
+                return Err(error).with_context(|| format!("could not fetch `{command}`"));
             }
         }
     }
     let Some((shown, bytes)) = hits.first() else {
-        if let Some(error) = first_error {
-            return Err(error).with_context(|| format!("could not fetch `{command}`"));
-        }
         eprintln!("`{command}` documentation is not available.");
         eprintln!(
             "If you want to contribute it, feel free to send a pull request to: {CONTRIBUTE_URL}"
