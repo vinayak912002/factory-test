@@ -3,7 +3,7 @@ use std::io::{Cursor, Write};
 use std::path::{Path, PathBuf};
 
 use assert_cmd::Command;
-use mockito::{Matcher, Mock, Server};
+use mockito::{Matcher, Mock, Server, ServerGuard};
 use predicates::prelude::*;
 use tempfile::TempDir;
 use zip::write::SimpleFileOptions;
@@ -55,7 +55,7 @@ fn bundle_mock(server: &mut Server, path: &str, zip_bytes: Vec<u8>) -> Mock {
 }
 
 // Any request to this server fails the test: the network must not be used.
-fn offline_server() -> Server {
+fn offline_server() -> ServerGuard {
     let mut server = Server::new();
     server
         .mock("GET", Matcher::Any)
