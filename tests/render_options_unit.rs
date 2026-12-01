@@ -43,8 +43,25 @@ fn render_lines(mode: DisplayMode) -> Vec<String> {
     String::from_utf8(out)
         .expect("utf-8 output")
         .lines()
-        .map(str::to_string)
+        .map(strip_ansi)
         .collect()
+}
+
+fn strip_ansi(s: &str) -> String {
+    let mut out = String::new();
+    let mut chars = s.chars();
+    while let Some(c) = chars.next() {
+        if c == '\x1b' {
+            for d in chars.by_ref() {
+                if d == 'm' {
+                    break;
+                }
+            }
+        } else {
+            out.push(c);
+        }
+    }
+    out
 }
 
 // @AC-027:unit (BR-23): in Short mode `{{[s|l]}}` renders as `s` only.
