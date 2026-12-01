@@ -1,4 +1,5 @@
 use std::fs;
+use std::io::ErrorKind;
 use std::path::{Component, Path, PathBuf};
 use std::time::SystemTime;
 
@@ -7,6 +8,14 @@ use crate::config::Config;
 fn is_plain_name(name: &str) -> bool {
     let mut parts = Path::new(name).components();
     matches!(parts.next(), Some(Component::Normal(_))) && parts.next().is_none()
+}
+
+fn pages_dir_name(language: &str) -> String {
+    if language == "en" {
+        "pages".to_string()
+    } else {
+        format!("pages.{language}")
+    }
 }
 
 pub struct LocalCache {
@@ -51,15 +60,21 @@ impl LocalCache {
     }
 
     pub fn page_path(&self, command: &str, platform: &str, language: &str) -> PathBuf {
-        let pages_dir = if language == "en" {
-            "pages".to_string()
-        } else {
-            format!("pages.{language}")
-        };
         self.root
-            .join(pages_dir)
+            .join(pages_dir_name(language))
             .join(platform)
             .join(format!("{command}.md"))
+    }
+
+    pub fn clear(&self, languages: &[String]) -> anyhow::Result<()> {
+        for language in languages {
+            match fs::remove_dir_all(self.root.join(pages_dir_name(language))) {
+                Ok(()) => {}
+                Err(error) if error.kind() == ErrorKind::NotFound => {}
+                Err(error) => return Err(error.into()),
+            }
+        }
+        Ok(())
     }
 
     fn safe_page_path(&self, command: &str, platform: &str, language: &str) -> Option<PathBuf> {

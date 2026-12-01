@@ -77,6 +77,11 @@ pub fn run() -> anyhow::Result<()> {
     }
     let colors = ColorScheme::from_env();
     let mode = display_mode(&args);
+    if args.clear_cache {
+        let config = Config::from_env();
+        let languages = resolve_languages(args.language.as_deref());
+        return LocalCache::new(&config).clear(&languages);
+    }
     if let Some(path) = &args.render {
         return render_file(path, &args, mode, &colors);
     }
