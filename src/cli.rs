@@ -253,12 +253,16 @@ fn cached_command_names(args: &Args) -> BTreeSet<String> {
     let config = Config::from_env();
     let platforms = platform_list(args.platform.as_deref());
     let languages = resolve_languages(args.language.as_deref());
-    let primary = &platforms[..1];
+    let scope = if args.platform.is_some() {
+        &platforms[..1]
+    } else {
+        &platforms[..]
+    };
     let user_cache = config.use_cache.then(|| LocalCache::new(&config));
     let system_cache = config.use_cache.then(LocalCache::system_cache).flatten();
     let mut names = BTreeSet::new();
     for cache in [user_cache, system_cache].into_iter().flatten() {
-        names.extend(cache.list_commands(primary, &languages));
+        names.extend(cache.list_commands(scope, &languages));
     }
     names
 }
