@@ -6,7 +6,7 @@ use clap::{ArgAction, CommandFactory, Parser};
 
 use crate::cache::LocalCache;
 use crate::config::Config;
-use crate::fetch::PageFetcher;
+use crate::fetch::{build_bundle_url, extract_bundle, PageFetcher};
 use crate::language::resolve_languages;
 use crate::platform::{platform_list, VALID_PLATFORMS};
 use crate::render::{render_page, ColorScheme, DisplayMode};
@@ -77,11 +77,43 @@ pub fn run() -> anyhow::Result<()> {
     }
     let colors = ColorScheme::from_env();
     let mode = display_mode(&args);
+    if args.update {
+        let config = Config::from_env();
+        let languages = resolve_languages(args.language.as_deref());
+        update_cache(&config, &languages)?;
+        if args.command.is_empty() && args.render.is_none() && !args.clear_cache {
+            return Ok(());
+        }
+    }
+    if args.clear_cache {
+        let config = Config::from_env();
+        let languages = resolve_languages(args.language.as_deref());
+        return LocalCache::new(&config).clear(&languages);
+    }
     if let Some(path) = &args.render {
         return render_file(path, &args, mode, &colors);
     }
     if !args.command.is_empty() {
         return lookup(&args, mode, &colors);
+    }
+    Ok(())
+}
+
+fn update_cache(config: &Config, languages: &[String]) -> anyhow::Result<()> {
+    if !config.network_enabled {
+        eprintln!(
+            "`--update` needs network access and is not possible with network access disabled (TLDR_NETWORK_ENABLED=0)."
+        );
+        std::process::exit(1);
+    }
+    let fetcher = PageFetcher::new(config)?;
+    let cache = LocalCache::new(config);
+    for language in languages {
+        let url = build_bundle_url(&config.download_cache, language);
+        match fetcher.download_bundle(language, &url)? {
+            Some(bytes) => cache.store_bundle(&extract_bundle(&bytes)?, language),
+            None => eprintln!("warning: no bundle for language `{language}`"),
+        }
     }
     Ok(())
 }
@@ -157,23 +189,25 @@ fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Resul
     let languages = resolve_languages(args.language.as_deref());
     let user_cache = config.use_cache.then(|| LocalCache::new(&config));
     let system_cache = config.use_cache.then(LocalCache::system_cache).flatten();
-    let mut hits: Vec<(String, Vec<u8>)> = Vec::new();
-    for platform in &platforms {
-        for language in &languages {
-            let page = find_page(
-                system_cache.as_ref(),
+    let mut hits = collect_hits(&platforms, &languages, |platform, language| {
+        Ok(find_cached(
+            system_cache.as_ref(),
+            user_cache.as_ref(),
+            &config,
+            &command,
+            (platform, language),
+        ))
+    })?;
+    if hits.is_empty() && config.network_enabled {
+        hits = collect_hits(&platforms, &languages, |platform, language| {
+            fetch_network(
                 user_cache.as_ref(),
                 &fetcher,
-                &config,
                 source,
                 &command,
                 (platform, language),
-            )?;
-            if let Some(bytes) = page {
-                hits.push((platform.clone(), bytes));
-                break;
-            }
-        }
+            )
+        })?;
     }
     let Some((shown, bytes)) = hits.first() else {
         if config.network_enabled {
@@ -196,29 +230,48 @@ fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Resul
     Ok(())
 }
 
-fn find_page(
+fn collect_hits(
+    platforms: &[String],
+    languages: &[String],
+    mut find: impl FnMut(&str, &str) -> anyhow::Result<Option<Vec<u8>>>,
+) -> anyhow::Result<Vec<(String, Vec<u8>)>> {
+    let mut hits = Vec::new();
+    for platform in platforms {
+        for language in languages {
+            if let Some(bytes) = find(platform, language)? {
+                hits.push((platform.clone(), bytes));
+                break;
+            }
+        }
+    }
+    Ok(hits)
+}
+
+fn find_cached(
     system_cache: Option<&LocalCache>,
     user_cache: Option<&LocalCache>,
-    fetcher: &PageFetcher,
     config: &Config,
+    command: &str,
+    (platform, language): (&str, &str),
+) -> Option<Vec<u8>> {
+    if let Some(page) = system_cache.and_then(|cache| cache.load_page(command, platform, language))
+    {
+        return Some(page);
+    }
+    let cache = user_cache?;
+    if cache.is_fresh(command, platform, language, config.max_cache_age) {
+        return cache.load_page(command, platform, language);
+    }
+    None
+}
+
+fn fetch_network(
+    user_cache: Option<&LocalCache>,
+    fetcher: &PageFetcher,
     source: &str,
     command: &str,
     (platform, language): (&str, &str),
 ) -> anyhow::Result<Option<Vec<u8>>> {
-    if let Some(page) = system_cache.and_then(|cache| cache.load_page(command, platform, language))
-    {
-        return Ok(Some(page));
-    }
-    if let Some(cache) = user_cache {
-        if cache.is_fresh(command, platform, language, config.max_cache_age) {
-            if let Some(page) = cache.load_page(command, platform, language) {
-                return Ok(Some(page));
-            }
-        }
-    }
-    if !config.network_enabled {
-        return Ok(None);
-    }
     let fetched = fetcher
         .fetch_page(command, platform, language, source)
         .with_context(|| format!("could not fetch `{command}`"))?;
