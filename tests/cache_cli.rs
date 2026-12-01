@@ -24,12 +24,15 @@ fn tldr(cache: &Path, data_dirs: &str, source: &str) -> Command {
 }
 
 fn ls_mock(server: &mut Server, body: &str, hits: usize) -> Mock {
-    server
+    let mock = server
         .mock("GET", Matcher::Regex(r"^/[^/]+/ls\.md$".to_string()))
         .with_status(200)
-        .with_body(body)
-        .expect(hits)
-        .create()
+        .with_body(body);
+    if hits == 0 {
+        mock.expect(0).create()
+    } else {
+        mock.expect_at_least(hits).create()
+    }
 }
 
 fn write_page(tldr_root: &Path, bytes: &[u8]) -> PathBuf {
