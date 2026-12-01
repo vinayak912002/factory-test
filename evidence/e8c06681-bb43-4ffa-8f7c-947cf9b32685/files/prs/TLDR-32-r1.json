@@ -1,0 +1,127 @@
+{
+  "format": "factory-pull-request/1",
+  "kind": "pull_request",
+  "id": "TLDR-32-r1",
+  "title": "TLDR-32 List and search cached commands (rebuild round 1)",
+  "body": "Story: TLDR-32\nRun: e8c06681-bb43-4ffa-8f7c-947cf9b32685\nAcceptance criteria: AC-012\n\nTasks:\n- TLDR-32-R1: Fix after an independent check: AC-012 (AC-012)\n\nHandoff records: `docs/progress/TLDR-32.md`.\n\nOpened by the software factory. It merges this pull request only after the code review is clean, every test passes, and the traceability check passes.\n",
+  "base": "main",
+  "head": "story/TLDR-32-list-and-search-cached-commands-r1",
+  "head_sha": "e10066aa7d22b922cbcb62627967f810fc0fdb14",
+  "state": "closed",
+  "merged": true,
+  "created_at": "2026-12-01T18:31:38.237754+00:00",
+  "spec": {
+    "run_id": "e8c06681-bb43-4ffa-8f7c-947cf9b32685",
+    "story_key": "TLDR-32",
+    "summary": "List and search cached commands",
+    "branch": "story/TLDR-32-list-and-search-cached-commands-r1",
+    "base": "main",
+    "ac_ids": [
+      "AC-012"
+    ],
+    "tasks": [
+      {
+        "key": "TLDR-32-R1",
+        "summary": "Fix after an independent check: AC-012",
+        "ac_ids": [
+          "AC-012"
+        ]
+      }
+    ],
+    "rebuild_round": 1
+  },
+  "github": {
+    "repo": "vinayak912002/factory-test",
+    "number": 113,
+    "url": "https://github.com/vinayak912002/factory-test/pull/113"
+  },
+  "gate": {
+    "head": "e10066aa7d22b922cbcb62627967f810fc0fdb14",
+    "base": "1fa004a99608d4ad30c62ac4ea98295935db3a6b",
+    "ok": true,
+    "problems": [],
+    "review_round": 4,
+    "traceability": {
+      "story": "TLDR-32",
+      "base": "1fa004a99608d4ad30c62ac4ea98295935db3a6b",
+      "head": "e10066aa7d22b922cbcb62627967f810fc0fdb14",
+      "ok": true,
+      "passing_acs": [
+        "AC-010",
+        "AC-011",
+        "AC-012",
+        "AC-013"
+      ],
+      "missing_acs": [],
+      "not_passing_acs": [],
+      "unlinked_commits": [],
+      "linked_commits": [
+        "eba0afb7fc177cb123372bf11dfe314f6d3a1043",
+        "f1e1048faf8fc6012bc5addab7a4e06779f4816d",
+        "1712aa47babbb8d1b83ae622e9f31aae90f3caf7",
+        "a79e5aa3aa359066187d08c2859ee20e151f6726",
+        "4dd6e5a64af7f9290c222c03181ec94d63a8d683",
+        "b9ea7cdf78167c8a9f1e0f83842f909020b314ec",
+        "e10066aa7d22b922cbcb62627967f810fc0fdb14"
+      ],
+      "acs": [
+        {
+          "ac": "AC-010",
+          "status": "passing",
+          "test_files": [
+            "tests/list_search_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-010"
+          ],
+          "commits": []
+        },
+        {
+          "ac": "AC-011",
+          "status": "passing",
+          "test_files": [
+            "tests/list_search_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-011"
+          ],
+          "commits": []
+        },
+        {
+          "ac": "AC-012",
+          "status": "passing",
+          "test_files": [
+            "tests/list_search_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-012"
+          ],
+          "commits": [
+            "f1e1048faf8fc6012bc5addab7a4e06779f4816d",
+            "b9ea7cdf78167c8a9f1e0f83842f909020b314ec"
+          ]
+        },
+        {
+          "ac": "AC-013",
+          "status": "passing",
+          "test_files": [
+            "tests/list_search_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-013"
+          ],
+          "commits": []
+        }
+      ]
+    },
+    "tests": {
+      "@AC-010": "pass",
+      "@AC-011": "pass",
+      "@AC-012": "pass",
+      "@AC-013": "pass",
+      "suite": "pass"
+    }
+  },
+  "merged_at": "2026-12-01T18:33:34.480395+00:00",
+  "merge_commit": "30ebb01e97b6668b68ea782f7f621c29d3c70bc9"
+}

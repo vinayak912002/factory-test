@@ -1,0 +1,2354 @@
+# test run e8c06681-bb43-4ffa-8f7c-947cf9b32685 TLDR-28 TLDR-29 merge-5e45f880ea80
+
+=== check lint: cargo fmt --check && cargo clippy --all-targets -- -D warnings -A non_snake_case
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.00s
+=== check lint: pass (exit 0, 5.1s)
+
+=== check typecheck: cargo check --all-targets
+warning: function `test_ac_020__unit__tldr_language_de_leads_language_list` should have a snake case name
+  --> tests/language_unit.rs:29:4
+   |
+29 | fn test_ac_020__unit__tldr_language_de_leads_language_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_tldr_language_de_leads_language_list`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_020__unit__language_colon_list_keeps_order` should have a snake case name
+  --> tests/language_unit.rs:38:4
+   |
+38 | fn test_ac_020__unit__language_colon_list_keeps_order() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_language_colon_list_keeps_order`
+
+warning: function `test_ac_020__unit__pt_normalises_to_pt_pt` should have a snake case name
+  --> tests/language_unit.rs:48:4
+   |
+48 | fn test_ac_020__unit__pt_normalises_to_pt_pt() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_pt_normalises_to_pt_pt`
+
+warning: function `test_ac_020__unit__regional_codes_are_kept` should have a snake case name
+  --> tests/language_unit.rs:54:4
+   |
+54 | fn test_ac_020__unit__regional_codes_are_kept() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_regional_codes_are_kept`
+
+warning: function `test_ac_020__unit__lang_is_stripped_to_two_letter_code` should have a snake case name
+  --> tests/language_unit.rs:62:4
+   |
+62 | fn test_ac_020__unit__lang_is_stripped_to_two_letter_code() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_lang_is_stripped_to_two_letter_code`
+
+warning: function `test_ac_020__unit__lang_c_contributes_no_language` should have a snake case name
+  --> tests/language_unit.rs:71:4
+   |
+71 | fn test_ac_020__unit__lang_c_contributes_no_language() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_lang_c_contributes_no_language`
+
+warning: function `test_ac_021__unit__en_is_always_last` should have a snake case name
+  --> tests/language_unit.rs:79:4
+   |
+79 | fn test_ac_021__unit__en_is_always_last() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_unit_en_is_always_last`
+
+warning: function `test_ac_021__unit__en_is_the_fallback_with_no_preference` should have a snake case name
+  --> tests/language_unit.rs:88:4
+   |
+88 | fn test_ac_021__unit__en_is_the_fallback_with_no_preference() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_unit_en_is_the_fallback_with_no_preference`
+
+warning: function `test_ac_022__unit__language_flag_overrides_tldr_language` should have a snake case name
+  --> tests/language_unit.rs:96:4
+   |
+96 | fn test_ac_022__unit__language_flag_overrides_tldr_language() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_022_unit_language_flag_overrides_tldr_language`
+
+warning: function `test_ac_033__unit__is_fresh_false_when_max_age_zero` should have a snake case name
+  --> tests/cache_unit.rs:46:4
+   |
+46 | fn test_ac_033__unit__is_fresh_false_when_max_age_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_033_unit_is_fresh_false_when_max_age_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_034__unit__disabled_cache_neither_reads_nor_writes` should have a snake case name
+  --> tests/cache_unit.rs:64:4
+   |
+64 | fn test_ac_034__unit__disabled_cache_neither_reads_nor_writes() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_034_unit_disabled_cache_neither_reads_nor_writes`
+
+warning: function `test_ac_048__unit__system_cache_is_fresh_even_with_zero_max_age` should have a snake case name
+  --> tests/cache_unit.rs:90:4
+   |
+90 | fn test_ac_048__unit__system_cache_is_fresh_even_with_zero_max_age() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_048_unit_system_cache_is_fresh_even_with_zero_max_age`
+
+warning: function `test_ac_051__unit__empty_page_is_missing` should have a snake case name
+   --> tests/cache_unit.rs:106:4
+    |
+106 | fn test_ac_051__unit__empty_page_is_missing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_unit_empty_page_is_missing`
+
+warning: function `test_ac_051__unit__non_utf8_page_is_missing` should have a snake case name
+   --> tests/cache_unit.rs:129:4
+    |
+129 | fn test_ac_051__unit__non_utf8_page_is_missing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_unit_non_utf8_page_is_missing`
+
+warning: function `test_ac_055__unit__store_into_unwritable_cache_returns_and_writes_nothing` should have a snake case name
+   --> tests/cache_unit.rs:153:4
+    |
+153 | fn test_ac_055__unit__store_into_unwritable_cache_returns_and_writes_nothing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_055_unit_store_into_unwritable_cache_returns_and_writes_nothing`
+
+warning: function `test_ac_056__unit__system_cache_skips_empty_and_relative_entries` should have a snake case name
+   --> tests/cache_unit.rs:174:4
+    |
+174 | fn test_ac_056__unit__system_cache_skips_empty_and_relative_entries() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_056_unit_system_cache_skips_empty_and_relative_entries`
+
+warning: function `test_ac_003__platform_page_shown_over_common` should have a snake case name
+  --> tests/platform_cli.rs:43:4
+   |
+43 | fn test_ac_003__platform_page_shown_over_common() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_003_platform_page_shown_over_common`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_004__common_page_shown_without_error_or_warning` should have a snake case name
+  --> tests/platform_cli.rs:63:4
+   |
+63 | fn test_ac_004__common_page_shown_without_error_or_warning() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_004_common_page_shown_without_error_or_warning`
+
+warning: function `test_ac_017__platform_flag_looks_up_osx_not_detected` should have a snake case name
+  --> tests/platform_cli.rs:79:4
+   |
+79 | fn test_ac_017__platform_flag_looks_up_osx_not_detected() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_platform_flag_looks_up_osx_not_detected`
+
+warning: function `test_ac_018__env_platform_windows_renders_windows_page` should have a snake case name
+  --> tests/platform_cli.rs:99:4
+   |
+99 | fn test_ac_018__env_platform_windows_renders_windows_page() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_018_env_platform_windows_renders_windows_page`
+
+warning: function `test_ac_019__invalid_env_platform_warns_in_yellow_and_proceeds` should have a snake case name
+   --> tests/platform_cli.rs:120:4
+    |
+120 | fn test_ac_019__invalid_env_platform_warns_in_yellow_and_proceeds() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_019_invalid_env_platform_warns_in_yellow_and_proceeds`
+
+warning: function `test_ac_045__page_from_non_current_platform_warns_naming_it` should have a snake case name
+   --> tests/platform_cli.rs:137:4
+    |
+137 | fn test_ac_045__page_from_non_current_platform_warns_naming_it() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_045_page_from_non_current_platform_warns_naming_it`
+
+warning: function `test_ac_045__explicit_platform_flag_prints_no_origin_warning` should have a snake case name
+   --> tests/platform_cli.rs:158:4
+    |
+158 | fn test_ac_045__explicit_platform_flag_prints_no_origin_warning() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_045_explicit_platform_flag_prints_no_origin_warning`
+
+warning: function `test_ac_046__multiple_platforms_with_page_prints_note_listing_others` should have a snake case name
+   --> tests/platform_cli.rs:174:4
+    |
+174 | fn test_ac_046__multiple_platforms_with_page_prints_note_listing_others() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_046_multiple_platforms_with_page_prints_note_listing_others`
+
+warning: function `test_ac_020__german_page_fetched_when_tldr_language_is_de` should have a snake case name
+  --> tests/language_cli.rs:44:4
+   |
+44 | fn test_ac_020__german_page_fetched_when_tldr_language_is_de() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_german_page_fetched_when_tldr_language_is_de`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_021__english_page_served_when_language_page_missing` should have a snake case name
+  --> tests/language_cli.rs:63:4
+   |
+63 | fn test_ac_021__english_page_served_when_language_page_missing() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_english_page_served_when_language_page_missing`
+
+warning: function `test_ac_022__language_flag_overrides_env_and_shows_french` should have a snake case name
+  --> tests/language_cli.rs:81:4
+   |
+81 | fn test_ac_022__language_flag_overrides_env_and_shows_french() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_022_language_flag_overrides_env_and_shows_french`
+
+warning: function `test_ac_042__version_prints_name_version_and_spec_then_exits_zero` should have a snake case name
+ --> tests/cli.rs:7:4
+  |
+7 | fn test_ac_042__version_prints_name_version_and_spec_then_exits_zero() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_042_version_prints_name_version_and_spec_then_exits_zero`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one` should have a snake case name
+  --> tests/cli.rs:23:4
+   |
+23 | fn test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_041_no_arguments_prints_help_to_stderr_and_exits_one`
+
+warning: function `test_ac_043__invalid_platform_flag_exits_two` should have a snake case name
+  --> tests/cli.rs:34:4
+   |
+34 | fn test_ac_043__invalid_platform_flag_exits_two() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_043_invalid_platform_flag_exits_two`
+
+warning: function `test_ac_038__request_over_ten_seconds_exits_one_with_error_message` should have a snake case name
+  --> tests/lookup_network.rs:48:4
+   |
+48 | fn test_ac_038__request_over_ten_seconds_exits_one_with_error_message() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_038_request_over_ten_seconds_exits_one_with_error_message`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_044__sigint_during_lookup_prints_notice_and_exits_zero` should have a snake case name
+  --> tests/lookup_network.rs:80:4
+   |
+80 | fn test_ac_044__sigint_during_lookup_prints_notice_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_044_sigint_during_lookup_prints_notice_and_exits_zero`
+
+warning: function `test_ac_040__unit__cert_env_sets_custom_ca_bundle_path` should have a snake case name
+  --> tests/tls_settings_unit.rs:31:4
+   |
+31 | fn test_ac_040__unit__cert_env_sets_custom_ca_bundle_path() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_cert_env_sets_custom_ca_bundle_path`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_039__unit__allow_insecure_is_on_only_when_set_to_one` should have a snake case name
+  --> tests/tls_settings_unit.rs:41:4
+   |
+41 | fn test_ac_039__unit__allow_insecure_is_on_only_when_set_to_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_unit_allow_insecure_is_on_only_when_set_to_one`
+
+warning: function `test_ac_040__unit__missing_cert_file_fails_with_error` should have a snake case name
+  --> tests/tls_settings_unit.rs:52:4
+   |
+52 | fn test_ac_040__unit__missing_cert_file_fails_with_error() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_missing_cert_file_fails_with_error`
+
+warning: function `test_ac_040__unit__unreadable_cert_path_fails_with_error` should have a snake case name
+  --> tests/tls_settings_unit.rs:61:4
+   |
+61 | fn test_ac_040__unit__unreadable_cert_path_fails_with_error() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_unreadable_cert_path_fails_with_error`
+
+warning: function `test_ac_040__unit__no_cert_uses_system_default` should have a snake case name
+  --> tests/tls_settings_unit.rs:69:4
+   |
+69 | fn test_ac_040__unit__no_cert_uses_system_default() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_no_cert_uses_system_default`
+
+warning: `tldr` (test "language_unit") generated 9 warnings
+warning: `tldr` (test "cache_unit") generated 7 warnings
+warning: `tldr` (test "platform_cli") generated 8 warnings
+warning: `tldr` (test "language_cli") generated 3 warnings
+warning: `tldr` (test "cli") generated 3 warnings
+warning: `tldr` (test "lookup_network") generated 2 warnings
+warning: `tldr` (test "tls_settings_unit") generated 5 warnings
+warning: function `test_ac_002__words_join_to_git_commit_page_and_exit_zero` should have a snake case name
+  --> tests/lookup_pages.rs:19:4
+   |
+19 | fn test_ac_002__words_join_to_git_commit_page_and_exit_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_002_words_join_to_git_commit_page_and_exit_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_005__unknown_page_exits_one_with_not_available_message` should have a snake case name
+  --> tests/lookup_pages.rs:44:4
+   |
+44 | fn test_ac_005__unknown_page_exits_one_with_not_available_message() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_005_unknown_page_exits_one_with_not_available_message`
+
+warning: function `test_ac_035__custom_source_location_builds_fetch_url` should have a snake case name
+  --> tests/lookup_pages.rs:60:4
+   |
+60 | fn test_ac_035__custom_source_location_builds_fetch_url() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_custom_source_location_builds_fetch_url`
+
+warning: function `test_ac_036__source_flag_overrides_page_source_for_one_invocation` should have a snake case name
+  --> tests/lookup_pages.rs:78:4
+   |
+78 | fn test_ac_036__source_flag_overrides_page_source_for_one_invocation() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_036_source_flag_overrides_page_source_for_one_invocation`
+
+warning: function `test_ac_037__user_agent_header_starts_with_tldr_rust_client` should have a snake case name
+  --> tests/lookup_pages.rs:99:4
+   |
+99 | fn test_ac_037__user_agent_header_starts_with_tldr_rust_client() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_user_agent_header_starts_with_tldr_rust_client`
+
+warning: function `test_ac_050__soon_max_age_renders_page_and_exits_zero` should have a snake case name
+   --> tests/lookup_pages.rs:124:4
+    |
+124 | fn test_ac_050__soon_max_age_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_soon_max_age_renders_page_and_exits_zero`
+
+warning: function `test_ac_050__negative_max_age_renders_page_and_exits_zero` should have a snake case name
+   --> tests/lookup_pages.rs:130:4
+    |
+130 | fn test_ac_050__negative_max_age_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_negative_max_age_renders_page_and_exits_zero`
+
+warning: function `test_ac_039__insecure_warning_is_yellow_and_printed_before_first_request` should have a snake case name
+  --> tests/tls_insecure_cli.rs:48:4
+   |
+48 | fn test_ac_039__insecure_warning_is_yellow_and_printed_before_first_request() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_insecure_warning_is_yellow_and_printed_before_first_request`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_039__insecure_mode_connects_renders_page_and_exits_zero` should have a snake case name
+  --> tests/tls_insecure_cli.rs:81:4
+   |
+81 | fn test_ac_039__insecure_mode_connects_renders_page_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_insecure_mode_connects_renders_page_and_exits_zero`
+
+warning: function `test_ac_037__unit__english_url_has_no_language_suffix` should have a snake case name
+ --> tests/fetch_unit.rs:7:4
+  |
+7 | fn test_ac_037__unit__english_url_has_no_language_suffix() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_english_url_has_no_language_suffix`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_037__unit__german_url_has_dot_de_suffix` should have a snake case name
+  --> tests/fetch_unit.rs:16:4
+   |
+16 | fn test_ac_037__unit__german_url_has_dot_de_suffix() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_german_url_has_dot_de_suffix`
+
+warning: function `test_ac_037__unit__command_with_spaces_is_percent_encoded` should have a snake case name
+  --> tests/fetch_unit.rs:25:4
+   |
+25 | fn test_ac_037__unit__command_with_spaces_is_percent_encoded() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_command_with_spaces_is_percent_encoded`
+
+warning: function `test_ac_035__unit__custom_source_builds_fetch_url` should have a snake case name
+  --> tests/fetch_unit.rs:34:4
+   |
+34 | fn test_ac_035__unit__custom_source_builds_fetch_url() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_unit_custom_source_builds_fetch_url`
+
+warning: function `test_ac_016__unit__plain_outputs_raw_bytes_without_ansi` should have a snake case name
+   --> tests/render_unit.rs:111:4
+    |
+111 | fn test_ac_016__unit__plain_outputs_raw_bytes_without_ansi() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_016_unit_plain_outputs_raw_bytes_without_ansi`
+    |
+    = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_023__unit__default_styling_per_line_type` should have a snake case name
+   --> tests/render_unit.rs:123:4
+    |
+123 | fn test_ac_023__unit__default_styling_per_line_type() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_023_unit_default_styling_per_line_type`
+
+warning: function `test_ac_026__unit__backtick_span_is_italic_yellow_regardless_of_example_colour` should have a snake case name
+   --> tests/render_unit.rs:166:4
+    |
+166 | fn test_ac_026__unit__backtick_span_is_italic_yellow_regardless_of_example_colour() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_026_unit_backtick_span_is_italic_yellow_regardless_of_example_colour`
+
+warning: function `test_ac_031__unit__parameter_styled_with_parameter_colour_and_command_with_command_colour` should have a snake case name
+   --> tests/render_unit.rs:182:4
+    |
+182 | fn test_ac_031__unit__parameter_styled_with_parameter_colour_and_command_with_command_colour() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_031_unit_parameter_styled_with_parameter_colour_and_command_with_command_colour`
+
+warning: function `test_ac_032__unit__escaped_braces_render_as_literal_text` should have a snake case name
+   --> tests/render_unit.rs:202:4
+    |
+202 | fn test_ac_032__unit__escaped_braces_render_as_literal_text() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_032_unit_escaped_braces_render_as_literal_text`
+
+warning: function `test_ac_052__unit__crlf_page_renders_same_bytes_as_lf_without_carriage_return` should have a snake case name
+   --> tests/render_unit.rs:219:4
+    |
+219 | fn test_ac_052__unit__crlf_page_renders_same_bytes_as_lf_without_carriage_return() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_052_unit_crlf_page_renders_same_bytes_as_lf_without_carriage_return`
+
+warning: function `test_ac_050__unit__invalid_max_age_falls_back_to_168` should have a snake case name
+ --> tests/config_cache_age_unit.rs:6:4
+  |
+6 | fn test_ac_050__unit__invalid_max_age_falls_back_to_168() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_unit_invalid_max_age_falls_back_to_168`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_001__ls_renders_coloured_page_and_exits_zero` should have a snake case name
+  --> tests/cache_cli.rs:75:4
+   |
+75 | fn test_ac_001__ls_renders_coloured_page_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_001_ls_renders_coloured_page_and_exits_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_033__max_age_zero_fetches_cached_page_over_network` should have a snake case name
+  --> tests/cache_cli.rs:99:4
+   |
+99 | fn test_ac_033__max_age_zero_fetches_cached_page_over_network() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_033_max_age_zero_fetches_cached_page_over_network`
+
+warning: function `test_ac_034__cache_disabled_fetches_and_leaves_cache_file_alone` should have a snake case name
+   --> tests/cache_cli.rs:126:4
+    |
+126 | fn test_ac_034__cache_disabled_fetches_and_leaves_cache_file_alone() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_034_cache_disabled_fetches_and_leaves_cache_file_alone`
+
+warning: function `test_ac_048__system_cache_page_served_without_freshness_check` should have a snake case name
+   --> tests/cache_cli.rs:155:4
+    |
+155 | fn test_ac_048__system_cache_page_served_without_freshness_check() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_048_system_cache_page_served_without_freshness_check`
+
+warning: function `test_ac_051__empty_cached_page_is_fetched_again_and_stored` should have a snake case name
+   --> tests/cache_cli.rs:180:4
+    |
+180 | fn test_ac_051__empty_cached_page_is_fetched_again_and_stored() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_empty_cached_page_is_fetched_again_and_stored`
+
+warning: function `test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored` should have a snake case name
+   --> tests/cache_cli.rs:207:4
+    |
+207 | fn test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_non_utf8_cached_page_is_fetched_again_and_stored`
+
+warning: function `test_ac_055__read_only_user_cache_renders_page_and_exits_zero` should have a snake case name
+   --> tests/cache_cli.rs:235:4
+    |
+235 | fn test_ac_055__read_only_user_cache_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_055_read_only_user_cache_renders_page_and_exits_zero`
+
+warning: function `test_ac_056__empty_data_dir_entry_ignores_current_directory_tldr` should have a snake case name
+   --> tests/cache_cli.rs:260:4
+    |
+260 | fn test_ac_056__empty_data_dir_entry_ignores_current_directory_tldr() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_056_empty_data_dir_entry_ignores_current_directory_tldr`
+
+warning: `tldr` (test "lookup_pages") generated 7 warnings
+warning: `tldr` (test "tls_insecure_cli") generated 2 warnings
+warning: `tldr` (test "fetch_unit") generated 4 warnings
+warning: `tldr` (test "render_unit") generated 6 warnings
+warning: `tldr` (test "config_cache_age_unit") generated 1 warning
+warning: `tldr` (test "cache_cli") generated 8 warnings
+warning: function `test_ac_035__unit__custom_source_trailing_slashes_are_stripped` should have a snake case name
+ --> tests/config_source_unit.rs:5:4
+  |
+5 | fn test_ac_035__unit__custom_source_trailing_slashes_are_stripped() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_unit_custom_source_trailing_slashes_are_stripped`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_017__unit__platform_flag_osx_leads_platform_list` should have a snake case name
+  --> tests/platform_unit.rs:23:4
+   |
+23 | fn test_ac_017__unit__platform_flag_osx_leads_platform_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_unit_platform_flag_osx_leads_platform_list`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_017__unit__platform_flag_beats_env_platform` should have a snake case name
+  --> tests/platform_unit.rs:32:4
+   |
+32 | fn test_ac_017__unit__platform_flag_beats_env_platform() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_unit_platform_flag_beats_env_platform`
+
+warning: function `test_ac_018__unit__env_platform_windows_leads_platform_list` should have a snake case name
+  --> tests/platform_unit.rs:41:4
+   |
+41 | fn test_ac_018__unit__env_platform_windows_leads_platform_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_018_unit_env_platform_windows_leads_platform_list`
+
+warning: function `test_ac_019__unit__invalid_env_platform_falls_back_to_detected` should have a snake case name
+  --> tests/platform_unit.rs:50:4
+   |
+50 | fn test_ac_019__unit__invalid_env_platform_falls_back_to_detected() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_019_unit_invalid_env_platform_falls_back_to_detected`
+
+warning: `tldr` (test "config_source_unit") generated 1 warning
+warning: `tldr` (test "platform_unit") generated 4 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.06s
+=== check typecheck: pass (exit 0, 4.7s)
+
+=== check build: cargo build
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.40s
+=== check build: pass (exit 0, 3.9s)
+
+=== test @AC-007:unit: cargo test --all-targets ac_007__unit__
+warning: function `test_ac_035__unit__custom_source_trailing_slashes_are_stripped` should have a snake case name
+ --> tests/config_source_unit.rs:5:4
+  |
+5 | fn test_ac_035__unit__custom_source_trailing_slashes_are_stripped() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_unit_custom_source_trailing_slashes_are_stripped`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_003__platform_page_shown_over_common` should have a snake case name
+  --> tests/platform_cli.rs:43:4
+   |
+43 | fn test_ac_003__platform_page_shown_over_common() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_003_platform_page_shown_over_common`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_004__common_page_shown_without_error_or_warning` should have a snake case name
+  --> tests/platform_cli.rs:63:4
+   |
+63 | fn test_ac_004__common_page_shown_without_error_or_warning() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_004_common_page_shown_without_error_or_warning`
+
+warning: function `test_ac_017__platform_flag_looks_up_osx_not_detected` should have a snake case name
+  --> tests/platform_cli.rs:79:4
+   |
+79 | fn test_ac_017__platform_flag_looks_up_osx_not_detected() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_platform_flag_looks_up_osx_not_detected`
+
+warning: function `test_ac_018__env_platform_windows_renders_windows_page` should have a snake case name
+  --> tests/platform_cli.rs:99:4
+   |
+99 | fn test_ac_018__env_platform_windows_renders_windows_page() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_018_env_platform_windows_renders_windows_page`
+
+warning: function `test_ac_019__invalid_env_platform_warns_in_yellow_and_proceeds` should have a snake case name
+   --> tests/platform_cli.rs:120:4
+    |
+120 | fn test_ac_019__invalid_env_platform_warns_in_yellow_and_proceeds() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_019_invalid_env_platform_warns_in_yellow_and_proceeds`
+
+warning: function `test_ac_045__page_from_non_current_platform_warns_naming_it` should have a snake case name
+   --> tests/platform_cli.rs:137:4
+    |
+137 | fn test_ac_045__page_from_non_current_platform_warns_naming_it() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_045_page_from_non_current_platform_warns_naming_it`
+
+warning: function `test_ac_045__explicit_platform_flag_prints_no_origin_warning` should have a snake case name
+   --> tests/platform_cli.rs:158:4
+    |
+158 | fn test_ac_045__explicit_platform_flag_prints_no_origin_warning() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_045_explicit_platform_flag_prints_no_origin_warning`
+
+warning: function `test_ac_046__multiple_platforms_with_page_prints_note_listing_others` should have a snake case name
+   --> tests/platform_cli.rs:174:4
+    |
+174 | fn test_ac_046__multiple_platforms_with_page_prints_note_listing_others() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_046_multiple_platforms_with_page_prints_note_listing_others`
+
+warning: function `test_ac_020__unit__tldr_language_de_leads_language_list` should have a snake case name
+  --> tests/language_unit.rs:29:4
+   |
+29 | fn test_ac_020__unit__tldr_language_de_leads_language_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_tldr_language_de_leads_language_list`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_020__unit__language_colon_list_keeps_order` should have a snake case name
+  --> tests/language_unit.rs:38:4
+   |
+38 | fn test_ac_020__unit__language_colon_list_keeps_order() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_language_colon_list_keeps_order`
+
+warning: function `test_ac_020__unit__pt_normalises_to_pt_pt` should have a snake case name
+  --> tests/language_unit.rs:48:4
+   |
+48 | fn test_ac_020__unit__pt_normalises_to_pt_pt() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_pt_normalises_to_pt_pt`
+
+warning: function `test_ac_020__unit__regional_codes_are_kept` should have a snake case name
+  --> tests/language_unit.rs:54:4
+   |
+54 | fn test_ac_020__unit__regional_codes_are_kept() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_regional_codes_are_kept`
+
+warning: function `test_ac_020__unit__lang_is_stripped_to_two_letter_code` should have a snake case name
+  --> tests/language_unit.rs:62:4
+   |
+62 | fn test_ac_020__unit__lang_is_stripped_to_two_letter_code() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_lang_is_stripped_to_two_letter_code`
+
+warning: function `test_ac_020__unit__lang_c_contributes_no_language` should have a snake case name
+  --> tests/language_unit.rs:71:4
+   |
+71 | fn test_ac_020__unit__lang_c_contributes_no_language() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_lang_c_contributes_no_language`
+
+warning: function `test_ac_021__unit__en_is_always_last` should have a snake case name
+  --> tests/language_unit.rs:79:4
+   |
+79 | fn test_ac_021__unit__en_is_always_last() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_unit_en_is_always_last`
+
+warning: function `test_ac_021__unit__en_is_the_fallback_with_no_preference` should have a snake case name
+  --> tests/language_unit.rs:88:4
+   |
+88 | fn test_ac_021__unit__en_is_the_fallback_with_no_preference() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_unit_en_is_the_fallback_with_no_preference`
+
+warning: function `test_ac_022__unit__language_flag_overrides_tldr_language` should have a snake case name
+  --> tests/language_unit.rs:96:4
+   |
+96 | fn test_ac_022__unit__language_flag_overrides_tldr_language() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_022_unit_language_flag_overrides_tldr_language`
+
+warning: function `test_ac_042__version_prints_name_version_and_spec_then_exits_zero` should have a snake case name
+ --> tests/cli.rs:7:4
+  |
+7 | fn test_ac_042__version_prints_name_version_and_spec_then_exits_zero() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_042_version_prints_name_version_and_spec_then_exits_zero`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one` should have a snake case name
+  --> tests/cli.rs:23:4
+   |
+23 | fn test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_041_no_arguments_prints_help_to_stderr_and_exits_one`
+
+warning: function `test_ac_043__invalid_platform_flag_exits_two` should have a snake case name
+  --> tests/cli.rs:34:4
+   |
+34 | fn test_ac_043__invalid_platform_flag_exits_two() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_043_invalid_platform_flag_exits_two`
+
+warning: function `test_ac_020__german_page_fetched_when_tldr_language_is_de` should have a snake case name
+  --> tests/language_cli.rs:44:4
+   |
+44 | fn test_ac_020__german_page_fetched_when_tldr_language_is_de() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_german_page_fetched_when_tldr_language_is_de`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_021__english_page_served_when_language_page_missing` should have a snake case name
+  --> tests/language_cli.rs:63:4
+   |
+63 | fn test_ac_021__english_page_served_when_language_page_missing() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_english_page_served_when_language_page_missing`
+
+warning: function `test_ac_022__language_flag_overrides_env_and_shows_french` should have a snake case name
+  --> tests/language_cli.rs:81:4
+   |
+81 | fn test_ac_022__language_flag_overrides_env_and_shows_french() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_022_language_flag_overrides_env_and_shows_french`
+
+warning: function `test_ac_017__unit__platform_flag_osx_leads_platform_list` should have a snake case name
+  --> tests/platform_unit.rs:23:4
+   |
+23 | fn test_ac_017__unit__platform_flag_osx_leads_platform_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_unit_platform_flag_osx_leads_platform_list`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_017__unit__platform_flag_beats_env_platform` should have a snake case name
+  --> tests/platform_unit.rs:32:4
+   |
+32 | fn test_ac_017__unit__platform_flag_beats_env_platform() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_unit_platform_flag_beats_env_platform`
+
+warning: function `test_ac_018__unit__env_platform_windows_leads_platform_list` should have a snake case name
+  --> tests/platform_unit.rs:41:4
+   |
+41 | fn test_ac_018__unit__env_platform_windows_leads_platform_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_018_unit_env_platform_windows_leads_platform_list`
+
+warning: function `test_ac_019__unit__invalid_env_platform_falls_back_to_detected` should have a snake case name
+  --> tests/platform_unit.rs:50:4
+   |
+50 | fn test_ac_019__unit__invalid_env_platform_falls_back_to_detected() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_019_unit_invalid_env_platform_falls_back_to_detected`
+
+warning: `tldr` (test "config_source_unit") generated 1 warning
+warning: `tldr` (test "platform_cli") generated 8 warnings
+warning: `tldr` (test "language_unit") generated 9 warnings
+warning: `tldr` (test "cli") generated 3 warnings
+warning: `tldr` (test "language_cli") generated 3 warnings
+warning: `tldr` (test "platform_unit") generated 4 warnings
+warning: function `test_ac_040__unit__cert_env_sets_custom_ca_bundle_path` should have a snake case name
+  --> tests/tls_settings_unit.rs:31:4
+   |
+31 | fn test_ac_040__unit__cert_env_sets_custom_ca_bundle_path() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_cert_env_sets_custom_ca_bundle_path`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_039__unit__allow_insecure_is_on_only_when_set_to_one` should have a snake case name
+  --> tests/tls_settings_unit.rs:41:4
+   |
+41 | fn test_ac_039__unit__allow_insecure_is_on_only_when_set_to_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_unit_allow_insecure_is_on_only_when_set_to_one`
+
+warning: function `test_ac_040__unit__missing_cert_file_fails_with_error` should have a snake case name
+  --> tests/tls_settings_unit.rs:52:4
+   |
+52 | fn test_ac_040__unit__missing_cert_file_fails_with_error() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_missing_cert_file_fails_with_error`
+
+warning: function `test_ac_040__unit__unreadable_cert_path_fails_with_error` should have a snake case name
+  --> tests/tls_settings_unit.rs:61:4
+   |
+61 | fn test_ac_040__unit__unreadable_cert_path_fails_with_error() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_unreadable_cert_path_fails_with_error`
+
+warning: function `test_ac_040__unit__no_cert_uses_system_default` should have a snake case name
+  --> tests/tls_settings_unit.rs:69:4
+   |
+69 | fn test_ac_040__unit__no_cert_uses_system_default() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_no_cert_uses_system_default`
+
+warning: function `test_ac_016__unit__plain_outputs_raw_bytes_without_ansi` should have a snake case name
+   --> tests/render_unit.rs:111:4
+    |
+111 | fn test_ac_016__unit__plain_outputs_raw_bytes_without_ansi() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_016_unit_plain_outputs_raw_bytes_without_ansi`
+    |
+    = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_023__unit__default_styling_per_line_type` should have a snake case name
+   --> tests/render_unit.rs:123:4
+    |
+123 | fn test_ac_023__unit__default_styling_per_line_type() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_023_unit_default_styling_per_line_type`
+
+warning: function `test_ac_026__unit__backtick_span_is_italic_yellow_regardless_of_example_colour` should have a snake case name
+   --> tests/render_unit.rs:166:4
+    |
+166 | fn test_ac_026__unit__backtick_span_is_italic_yellow_regardless_of_example_colour() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_026_unit_backtick_span_is_italic_yellow_regardless_of_example_colour`
+
+warning: function `test_ac_031__unit__parameter_styled_with_parameter_colour_and_command_with_command_colour` should have a snake case name
+   --> tests/render_unit.rs:182:4
+    |
+182 | fn test_ac_031__unit__parameter_styled_with_parameter_colour_and_command_with_command_colour() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_031_unit_parameter_styled_with_parameter_colour_and_command_with_command_colour`
+
+warning: function `test_ac_032__unit__escaped_braces_render_as_literal_text` should have a snake case name
+   --> tests/render_unit.rs:202:4
+    |
+202 | fn test_ac_032__unit__escaped_braces_render_as_literal_text() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_032_unit_escaped_braces_render_as_literal_text`
+
+warning: function `test_ac_052__unit__crlf_page_renders_same_bytes_as_lf_without_carriage_return` should have a snake case name
+   --> tests/render_unit.rs:219:4
+    |
+219 | fn test_ac_052__unit__crlf_page_renders_same_bytes_as_lf_without_carriage_return() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_052_unit_crlf_page_renders_same_bytes_as_lf_without_carriage_return`
+
+warning: function `test_ac_037__unit__english_url_has_no_language_suffix` should have a snake case name
+ --> tests/fetch_unit.rs:7:4
+  |
+7 | fn test_ac_037__unit__english_url_has_no_language_suffix() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_english_url_has_no_language_suffix`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_037__unit__german_url_has_dot_de_suffix` should have a snake case name
+  --> tests/fetch_unit.rs:16:4
+   |
+16 | fn test_ac_037__unit__german_url_has_dot_de_suffix() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_german_url_has_dot_de_suffix`
+
+warning: function `test_ac_037__unit__command_with_spaces_is_percent_encoded` should have a snake case name
+  --> tests/fetch_unit.rs:25:4
+   |
+25 | fn test_ac_037__unit__command_with_spaces_is_percent_encoded() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_command_with_spaces_is_percent_encoded`
+
+warning: function `test_ac_035__unit__custom_source_builds_fetch_url` should have a snake case name
+  --> tests/fetch_unit.rs:34:4
+   |
+34 | fn test_ac_035__unit__custom_source_builds_fetch_url() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_unit_custom_source_builds_fetch_url`
+
+warning: function `test_ac_038__request_over_ten_seconds_exits_one_with_error_message` should have a snake case name
+  --> tests/lookup_network.rs:48:4
+   |
+48 | fn test_ac_038__request_over_ten_seconds_exits_one_with_error_message() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_038_request_over_ten_seconds_exits_one_with_error_message`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_044__sigint_during_lookup_prints_notice_and_exits_zero` should have a snake case name
+  --> tests/lookup_network.rs:80:4
+   |
+80 | fn test_ac_044__sigint_during_lookup_prints_notice_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_044_sigint_during_lookup_prints_notice_and_exits_zero`
+
+warning: function `test_ac_001__ls_renders_coloured_page_and_exits_zero` should have a snake case name
+  --> tests/cache_cli.rs:75:4
+   |
+75 | fn test_ac_001__ls_renders_coloured_page_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_001_ls_renders_coloured_page_and_exits_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_033__max_age_zero_fetches_cached_page_over_network` should have a snake case name
+  --> tests/cache_cli.rs:99:4
+   |
+99 | fn test_ac_033__max_age_zero_fetches_cached_page_over_network() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_033_max_age_zero_fetches_cached_page_over_network`
+
+warning: function `test_ac_034__cache_disabled_fetches_and_leaves_cache_file_alone` should have a snake case name
+   --> tests/cache_cli.rs:126:4
+    |
+126 | fn test_ac_034__cache_disabled_fetches_and_leaves_cache_file_alone() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_034_cache_disabled_fetches_and_leaves_cache_file_alone`
+
+warning: function `test_ac_048__system_cache_page_served_without_freshness_check` should have a snake case name
+   --> tests/cache_cli.rs:155:4
+    |
+155 | fn test_ac_048__system_cache_page_served_without_freshness_check() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_048_system_cache_page_served_without_freshness_check`
+
+warning: function `test_ac_051__empty_cached_page_is_fetched_again_and_stored` should have a snake case name
+   --> tests/cache_cli.rs:180:4
+    |
+180 | fn test_ac_051__empty_cached_page_is_fetched_again_and_stored() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_empty_cached_page_is_fetched_again_and_stored`
+
+warning: function `test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored` should have a snake case name
+   --> tests/cache_cli.rs:207:4
+    |
+207 | fn test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_non_utf8_cached_page_is_fetched_again_and_stored`
+
+warning: function `test_ac_055__read_only_user_cache_renders_page_and_exits_zero` should have a snake case name
+   --> tests/cache_cli.rs:235:4
+    |
+235 | fn test_ac_055__read_only_user_cache_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_055_read_only_user_cache_renders_page_and_exits_zero`
+
+warning: function `test_ac_056__empty_data_dir_entry_ignores_current_directory_tldr` should have a snake case name
+   --> tests/cache_cli.rs:260:4
+    |
+260 | fn test_ac_056__empty_data_dir_entry_ignores_current_directory_tldr() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_056_empty_data_dir_entry_ignores_current_directory_tldr`
+
+warning: function `test_ac_033__unit__is_fresh_false_when_max_age_zero` should have a snake case name
+  --> tests/cache_unit.rs:46:4
+   |
+46 | fn test_ac_033__unit__is_fresh_false_when_max_age_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_033_unit_is_fresh_false_when_max_age_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_034__unit__disabled_cache_neither_reads_nor_writes` should have a snake case name
+  --> tests/cache_unit.rs:64:4
+   |
+64 | fn test_ac_034__unit__disabled_cache_neither_reads_nor_writes() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_034_unit_disabled_cache_neither_reads_nor_writes`
+
+warning: function `test_ac_048__unit__system_cache_is_fresh_even_with_zero_max_age` should have a snake case name
+  --> tests/cache_unit.rs:90:4
+   |
+90 | fn test_ac_048__unit__system_cache_is_fresh_even_with_zero_max_age() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_048_unit_system_cache_is_fresh_even_with_zero_max_age`
+
+warning: function `test_ac_051__unit__empty_page_is_missing` should have a snake case name
+   --> tests/cache_unit.rs:106:4
+    |
+106 | fn test_ac_051__unit__empty_page_is_missing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_unit_empty_page_is_missing`
+
+warning: function `test_ac_051__unit__non_utf8_page_is_missing` should have a snake case name
+   --> tests/cache_unit.rs:129:4
+    |
+129 | fn test_ac_051__unit__non_utf8_page_is_missing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_unit_non_utf8_page_is_missing`
+
+warning: function `test_ac_055__unit__store_into_unwritable_cache_returns_and_writes_nothing` should have a snake case name
+   --> tests/cache_unit.rs:153:4
+    |
+153 | fn test_ac_055__unit__store_into_unwritable_cache_returns_and_writes_nothing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_055_unit_store_into_unwritable_cache_returns_and_writes_nothing`
+
+warning: function `test_ac_056__unit__system_cache_skips_empty_and_relative_entries` should have a snake case name
+   --> tests/cache_unit.rs:174:4
+    |
+174 | fn test_ac_056__unit__system_cache_skips_empty_and_relative_entries() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_056_unit_system_cache_skips_empty_and_relative_entries`
+
+warning: function `test_ac_002__words_join_to_git_commit_page_and_exit_zero` should have a snake case name
+  --> tests/lookup_pages.rs:19:4
+   |
+19 | fn test_ac_002__words_join_to_git_commit_page_and_exit_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_002_words_join_to_git_commit_page_and_exit_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_005__unknown_page_exits_one_with_not_available_message` should have a snake case name
+  --> tests/lookup_pages.rs:44:4
+   |
+44 | fn test_ac_005__unknown_page_exits_one_with_not_available_message() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_005_unknown_page_exits_one_with_not_available_message`
+
+warning: function `test_ac_035__custom_source_location_builds_fetch_url` should have a snake case name
+  --> tests/lookup_pages.rs:60:4
+   |
+60 | fn test_ac_035__custom_source_location_builds_fetch_url() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_custom_source_location_builds_fetch_url`
+
+warning: function `test_ac_036__source_flag_overrides_page_source_for_one_invocation` should have a snake case name
+  --> tests/lookup_pages.rs:78:4
+   |
+78 | fn test_ac_036__source_flag_overrides_page_source_for_one_invocation() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_036_source_flag_overrides_page_source_for_one_invocation`
+
+warning: function `test_ac_037__user_agent_header_starts_with_tldr_rust_client` should have a snake case name
+  --> tests/lookup_pages.rs:99:4
+   |
+99 | fn test_ac_037__user_agent_header_starts_with_tldr_rust_client() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_user_agent_header_starts_with_tldr_rust_client`
+
+warning: function `test_ac_050__soon_max_age_renders_page_and_exits_zero` should have a snake case name
+   --> tests/lookup_pages.rs:124:4
+    |
+124 | fn test_ac_050__soon_max_age_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_soon_max_age_renders_page_and_exits_zero`
+
+warning: function `test_ac_050__negative_max_age_renders_page_and_exits_zero` should have a snake case name
+   --> tests/lookup_pages.rs:130:4
+    |
+130 | fn test_ac_050__negative_max_age_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_negative_max_age_renders_page_and_exits_zero`
+
+warning: `tldr` (test "tls_settings_unit") generated 5 warnings
+warning: `tldr` (test "render_unit") generated 6 warnings
+warning: `tldr` (test "fetch_unit") generated 4 warnings
+warning: `tldr` (test "lookup_network") generated 2 warnings
+warning: `tldr` (test "cache_cli") generated 8 warnings
+warning: `tldr` (test "cache_unit") generated 7 warnings
+warning: `tldr` (test "lookup_pages") generated 7 warnings
+warning: function `test_ac_050__unit__invalid_max_age_falls_back_to_168` should have a snake case name
+ --> tests/config_cache_age_unit.rs:6:4
+  |
+6 | fn test_ac_050__unit__invalid_max_age_falls_back_to_168() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_unit_invalid_max_age_falls_back_to_168`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_039__insecure_warning_is_yellow_and_printed_before_first_request` should have a snake case name
+  --> tests/tls_insecure_cli.rs:48:4
+   |
+48 | fn test_ac_039__insecure_warning_is_yellow_and_printed_before_first_request() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_insecure_warning_is_yellow_and_printed_before_first_request`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_039__insecure_mode_connects_renders_page_and_exits_zero` should have a snake case name
+  --> tests/tls_insecure_cli.rs:81:4
+   |
+81 | fn test_ac_039__insecure_mode_connects_renders_page_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_insecure_mode_connects_renders_page_and_exits_zero`
+
+warning: `tldr` (test "config_cache_age_unit") generated 1 warning
+warning: `tldr` (test "tls_insecure_cli") generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.55s
+     Running unittests src/lib.rs (target/debug/deps/tldr-d18c2d5e67bbfbe9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/tldr-0f62cec61255b932)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cache_cli.rs (target/debug/deps/cache_cli-d4c7bc0883e224b2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests/cache_unit.rs (target/debug/deps/cache_unit-b936f0ece96047af)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/clear_cache_cli.rs (target/debug/deps/clear_cache_cli-fc7edf100ebc7f3c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-05bcb57a3fd4cccd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/config_cache_age_unit.rs (target/debug/deps/config_cache_age_unit-64f0b39fdc91aafe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/config_source_unit.rs (target/debug/deps/config_source_unit-90ecb43a633af94c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/download_bundle_unit.rs (target/debug/deps/download_bundle_unit-361712eb15570013)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/extract_bundle_unit.rs (target/debug/deps/extract_bundle_unit-fd2a50375ac61a61)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fetch_unit.rs (target/debug/deps/fetch_unit-86067293e1fcfef0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/language_cli.rs (target/debug/deps/language_cli-497d2e70d72d9bb4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/language_unit.rs (target/debug/deps/language_unit-0022492dade7ddf5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+     Running tests/lookup_network.rs (target/debug/deps/lookup_network-ba12d58bb158430d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/lookup_pages.rs (target/debug/deps/lookup_pages-f08f0019681f67ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/platform_cli.rs (target/debug/deps/platform_cli-e5bc8ab7896dd53d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests/platform_unit.rs (target/debug/deps/platform_unit-50875eac07df0eb7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/render_cli.rs (target/debug/deps/render_cli-aef7fb7dd7a8c869)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+     Running tests/render_colour_env_unit.rs (target/debug/deps/render_colour_env_unit-447e196bbfb08c45)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/render_options_cli.rs (target/debug/deps/render_options_cli-4a0b89c67bc7e616)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/render_options_unit.rs (target/debug/deps/render_options_unit-d1bd7fb0baeaccfb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/render_unit.rs (target/debug/deps/render_unit-2d435a624ee6540c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running tests/tls_insecure_cli.rs (target/debug/deps/tls_insecure_cli-f99794f5f4cad6f0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/tls_settings_unit.rs (target/debug/deps/tls_settings_unit-5cea7aeba244397b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/update_cache_unit.rs (target/debug/deps/update_cache_unit-b9c9f68f3dc9d800)
+
+running 2 tests
+test test_ac_007__unit__page_stored_now_is_fresh ... ok
+test test_ac_007__unit__page_modified_169_hours_ago_is_stale ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/update_cli.rs (target/debug/deps/update_cli-1ae3d52df1f6c0b4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+=== test @AC-007:unit: pass (exit 0, 6.7s)
+
+=== test @AC-053:unit: cargo test --all-targets ac_053__unit__
+warning: function `test_ac_020__german_page_fetched_when_tldr_language_is_de` should have a snake case name
+  --> tests/language_cli.rs:44:4
+   |
+44 | fn test_ac_020__german_page_fetched_when_tldr_language_is_de() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_german_page_fetched_when_tldr_language_is_de`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_021__english_page_served_when_language_page_missing` should have a snake case name
+  --> tests/language_cli.rs:63:4
+   |
+63 | fn test_ac_021__english_page_served_when_language_page_missing() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_english_page_served_when_language_page_missing`
+
+warning: function `test_ac_022__language_flag_overrides_env_and_shows_french` should have a snake case name
+  --> tests/language_cli.rs:81:4
+   |
+81 | fn test_ac_022__language_flag_overrides_env_and_shows_french() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_022_language_flag_overrides_env_and_shows_french`
+
+warning: function `test_ac_039__insecure_warning_is_yellow_and_printed_before_first_request` should have a snake case name
+  --> tests/tls_insecure_cli.rs:48:4
+   |
+48 | fn test_ac_039__insecure_warning_is_yellow_and_printed_before_first_request() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_insecure_warning_is_yellow_and_printed_before_first_request`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_039__insecure_mode_connects_renders_page_and_exits_zero` should have a snake case name
+  --> tests/tls_insecure_cli.rs:81:4
+   |
+81 | fn test_ac_039__insecure_mode_connects_renders_page_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_insecure_mode_connects_renders_page_and_exits_zero`
+
+warning: function `test_ac_035__unit__custom_source_trailing_slashes_are_stripped` should have a snake case name
+ --> tests/config_source_unit.rs:5:4
+  |
+5 | fn test_ac_035__unit__custom_source_trailing_slashes_are_stripped() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_unit_custom_source_trailing_slashes_are_stripped`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_037__unit__english_url_has_no_language_suffix` should have a snake case name
+ --> tests/fetch_unit.rs:7:4
+  |
+7 | fn test_ac_037__unit__english_url_has_no_language_suffix() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_english_url_has_no_language_suffix`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_037__unit__german_url_has_dot_de_suffix` should have a snake case name
+  --> tests/fetch_unit.rs:16:4
+   |
+16 | fn test_ac_037__unit__german_url_has_dot_de_suffix() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_german_url_has_dot_de_suffix`
+
+warning: function `test_ac_037__unit__command_with_spaces_is_percent_encoded` should have a snake case name
+  --> tests/fetch_unit.rs:25:4
+   |
+25 | fn test_ac_037__unit__command_with_spaces_is_percent_encoded() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_command_with_spaces_is_percent_encoded`
+
+warning: function `test_ac_035__unit__custom_source_builds_fetch_url` should have a snake case name
+  --> tests/fetch_unit.rs:34:4
+   |
+34 | fn test_ac_035__unit__custom_source_builds_fetch_url() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_unit_custom_source_builds_fetch_url`
+
+warning: function `test_ac_040__unit__cert_env_sets_custom_ca_bundle_path` should have a snake case name
+  --> tests/tls_settings_unit.rs:31:4
+   |
+31 | fn test_ac_040__unit__cert_env_sets_custom_ca_bundle_path() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_cert_env_sets_custom_ca_bundle_path`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_039__unit__allow_insecure_is_on_only_when_set_to_one` should have a snake case name
+  --> tests/tls_settings_unit.rs:41:4
+   |
+41 | fn test_ac_039__unit__allow_insecure_is_on_only_when_set_to_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_unit_allow_insecure_is_on_only_when_set_to_one`
+
+warning: function `test_ac_040__unit__missing_cert_file_fails_with_error` should have a snake case name
+  --> tests/tls_settings_unit.rs:52:4
+   |
+52 | fn test_ac_040__unit__missing_cert_file_fails_with_error() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_missing_cert_file_fails_with_error`
+
+warning: function `test_ac_040__unit__unreadable_cert_path_fails_with_error` should have a snake case name
+  --> tests/tls_settings_unit.rs:61:4
+   |
+61 | fn test_ac_040__unit__unreadable_cert_path_fails_with_error() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_unreadable_cert_path_fails_with_error`
+
+warning: function `test_ac_040__unit__no_cert_uses_system_default` should have a snake case name
+  --> tests/tls_settings_unit.rs:69:4
+   |
+69 | fn test_ac_040__unit__no_cert_uses_system_default() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_no_cert_uses_system_default`
+
+warning: `tldr` (test "language_cli") generated 3 warnings
+warning: `tldr` (test "tls_insecure_cli") generated 2 warnings
+warning: `tldr` (test "config_source_unit") generated 1 warning
+warning: `tldr` (test "fetch_unit") generated 4 warnings
+warning: `tldr` (test "tls_settings_unit") generated 5 warnings
+warning: function `test_ac_042__version_prints_name_version_and_spec_then_exits_zero` should have a snake case name
+ --> tests/cli.rs:7:4
+  |
+7 | fn test_ac_042__version_prints_name_version_and_spec_then_exits_zero() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_042_version_prints_name_version_and_spec_then_exits_zero`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one` should have a snake case name
+  --> tests/cli.rs:23:4
+   |
+23 | fn test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_041_no_arguments_prints_help_to_stderr_and_exits_one`
+
+warning: function `test_ac_043__invalid_platform_flag_exits_two` should have a snake case name
+  --> tests/cli.rs:34:4
+   |
+34 | fn test_ac_043__invalid_platform_flag_exits_two() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_043_invalid_platform_flag_exits_two`
+
+warning: function `test_ac_003__platform_page_shown_over_common` should have a snake case name
+  --> tests/platform_cli.rs:43:4
+   |
+43 | fn test_ac_003__platform_page_shown_over_common() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_003_platform_page_shown_over_common`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_004__common_page_shown_without_error_or_warning` should have a snake case name
+  --> tests/platform_cli.rs:63:4
+   |
+63 | fn test_ac_004__common_page_shown_without_error_or_warning() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_004_common_page_shown_without_error_or_warning`
+
+warning: function `test_ac_017__platform_flag_looks_up_osx_not_detected` should have a snake case name
+  --> tests/platform_cli.rs:79:4
+   |
+79 | fn test_ac_017__platform_flag_looks_up_osx_not_detected() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_platform_flag_looks_up_osx_not_detected`
+
+warning: function `test_ac_018__env_platform_windows_renders_windows_page` should have a snake case name
+  --> tests/platform_cli.rs:99:4
+   |
+99 | fn test_ac_018__env_platform_windows_renders_windows_page() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_018_env_platform_windows_renders_windows_page`
+
+warning: function `test_ac_019__invalid_env_platform_warns_in_yellow_and_proceeds` should have a snake case name
+   --> tests/platform_cli.rs:120:4
+    |
+120 | fn test_ac_019__invalid_env_platform_warns_in_yellow_and_proceeds() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_019_invalid_env_platform_warns_in_yellow_and_proceeds`
+
+warning: function `test_ac_045__page_from_non_current_platform_warns_naming_it` should have a snake case name
+   --> tests/platform_cli.rs:137:4
+    |
+137 | fn test_ac_045__page_from_non_current_platform_warns_naming_it() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_045_page_from_non_current_platform_warns_naming_it`
+
+warning: function `test_ac_045__explicit_platform_flag_prints_no_origin_warning` should have a snake case name
+   --> tests/platform_cli.rs:158:4
+    |
+158 | fn test_ac_045__explicit_platform_flag_prints_no_origin_warning() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_045_explicit_platform_flag_prints_no_origin_warning`
+
+warning: function `test_ac_046__multiple_platforms_with_page_prints_note_listing_others` should have a snake case name
+   --> tests/platform_cli.rs:174:4
+    |
+174 | fn test_ac_046__multiple_platforms_with_page_prints_note_listing_others() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_046_multiple_platforms_with_page_prints_note_listing_others`
+
+warning: function `test_ac_038__request_over_ten_seconds_exits_one_with_error_message` should have a snake case name
+  --> tests/lookup_network.rs:48:4
+   |
+48 | fn test_ac_038__request_over_ten_seconds_exits_one_with_error_message() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_038_request_over_ten_seconds_exits_one_with_error_message`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_044__sigint_during_lookup_prints_notice_and_exits_zero` should have a snake case name
+  --> tests/lookup_network.rs:80:4
+   |
+80 | fn test_ac_044__sigint_during_lookup_prints_notice_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_044_sigint_during_lookup_prints_notice_and_exits_zero`
+
+warning: function `test_ac_033__unit__is_fresh_false_when_max_age_zero` should have a snake case name
+  --> tests/cache_unit.rs:46:4
+   |
+46 | fn test_ac_033__unit__is_fresh_false_when_max_age_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_033_unit_is_fresh_false_when_max_age_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_034__unit__disabled_cache_neither_reads_nor_writes` should have a snake case name
+  --> tests/cache_unit.rs:64:4
+   |
+64 | fn test_ac_034__unit__disabled_cache_neither_reads_nor_writes() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_034_unit_disabled_cache_neither_reads_nor_writes`
+
+warning: function `test_ac_048__unit__system_cache_is_fresh_even_with_zero_max_age` should have a snake case name
+  --> tests/cache_unit.rs:90:4
+   |
+90 | fn test_ac_048__unit__system_cache_is_fresh_even_with_zero_max_age() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_048_unit_system_cache_is_fresh_even_with_zero_max_age`
+
+warning: function `test_ac_051__unit__empty_page_is_missing` should have a snake case name
+   --> tests/cache_unit.rs:106:4
+    |
+106 | fn test_ac_051__unit__empty_page_is_missing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_unit_empty_page_is_missing`
+
+warning: function `test_ac_051__unit__non_utf8_page_is_missing` should have a snake case name
+   --> tests/cache_unit.rs:129:4
+    |
+129 | fn test_ac_051__unit__non_utf8_page_is_missing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_unit_non_utf8_page_is_missing`
+
+warning: function `test_ac_055__unit__store_into_unwritable_cache_returns_and_writes_nothing` should have a snake case name
+   --> tests/cache_unit.rs:153:4
+    |
+153 | fn test_ac_055__unit__store_into_unwritable_cache_returns_and_writes_nothing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_055_unit_store_into_unwritable_cache_returns_and_writes_nothing`
+
+warning: function `test_ac_056__unit__system_cache_skips_empty_and_relative_entries` should have a snake case name
+   --> tests/cache_unit.rs:174:4
+    |
+174 | fn test_ac_056__unit__system_cache_skips_empty_and_relative_entries() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_056_unit_system_cache_skips_empty_and_relative_entries`
+
+warning: function `test_ac_017__unit__platform_flag_osx_leads_platform_list` should have a snake case name
+  --> tests/platform_unit.rs:23:4
+   |
+23 | fn test_ac_017__unit__platform_flag_osx_leads_platform_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_unit_platform_flag_osx_leads_platform_list`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_017__unit__platform_flag_beats_env_platform` should have a snake case name
+  --> tests/platform_unit.rs:32:4
+   |
+32 | fn test_ac_017__unit__platform_flag_beats_env_platform() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_unit_platform_flag_beats_env_platform`
+
+warning: function `test_ac_018__unit__env_platform_windows_leads_platform_list` should have a snake case name
+  --> tests/platform_unit.rs:41:4
+   |
+41 | fn test_ac_018__unit__env_platform_windows_leads_platform_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_018_unit_env_platform_windows_leads_platform_list`
+
+warning: function `test_ac_019__unit__invalid_env_platform_falls_back_to_detected` should have a snake case name
+  --> tests/platform_unit.rs:50:4
+   |
+50 | fn test_ac_019__unit__invalid_env_platform_falls_back_to_detected() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_019_unit_invalid_env_platform_falls_back_to_detected`
+
+warning: function `test_ac_002__words_join_to_git_commit_page_and_exit_zero` should have a snake case name
+  --> tests/lookup_pages.rs:19:4
+   |
+19 | fn test_ac_002__words_join_to_git_commit_page_and_exit_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_002_words_join_to_git_commit_page_and_exit_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_005__unknown_page_exits_one_with_not_available_message` should have a snake case name
+  --> tests/lookup_pages.rs:44:4
+   |
+44 | fn test_ac_005__unknown_page_exits_one_with_not_available_message() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_005_unknown_page_exits_one_with_not_available_message`
+
+warning: function `test_ac_035__custom_source_location_builds_fetch_url` should have a snake case name
+  --> tests/lookup_pages.rs:60:4
+   |
+60 | fn test_ac_035__custom_source_location_builds_fetch_url() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_custom_source_location_builds_fetch_url`
+
+warning: function `test_ac_036__source_flag_overrides_page_source_for_one_invocation` should have a snake case name
+  --> tests/lookup_pages.rs:78:4
+   |
+78 | fn test_ac_036__source_flag_overrides_page_source_for_one_invocation() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_036_source_flag_overrides_page_source_for_one_invocation`
+
+warning: function `test_ac_037__user_agent_header_starts_with_tldr_rust_client` should have a snake case name
+  --> tests/lookup_pages.rs:99:4
+   |
+99 | fn test_ac_037__user_agent_header_starts_with_tldr_rust_client() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_user_agent_header_starts_with_tldr_rust_client`
+
+warning: function `test_ac_050__soon_max_age_renders_page_and_exits_zero` should have a snake case name
+   --> tests/lookup_pages.rs:124:4
+    |
+124 | fn test_ac_050__soon_max_age_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_soon_max_age_renders_page_and_exits_zero`
+
+warning: function `test_ac_050__negative_max_age_renders_page_and_exits_zero` should have a snake case name
+   --> tests/lookup_pages.rs:130:4
+    |
+130 | fn test_ac_050__negative_max_age_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_negative_max_age_renders_page_and_exits_zero`
+
+warning: function `test_ac_050__unit__invalid_max_age_falls_back_to_168` should have a snake case name
+ --> tests/config_cache_age_unit.rs:6:4
+  |
+6 | fn test_ac_050__unit__invalid_max_age_falls_back_to_168() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_unit_invalid_max_age_falls_back_to_168`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_020__unit__tldr_language_de_leads_language_list` should have a snake case name
+  --> tests/language_unit.rs:29:4
+   |
+29 | fn test_ac_020__unit__tldr_language_de_leads_language_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_tldr_language_de_leads_language_list`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_020__unit__language_colon_list_keeps_order` should have a snake case name
+  --> tests/language_unit.rs:38:4
+   |
+38 | fn test_ac_020__unit__language_colon_list_keeps_order() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_language_colon_list_keeps_order`
+
+warning: function `test_ac_020__unit__pt_normalises_to_pt_pt` should have a snake case name
+  --> tests/language_unit.rs:48:4
+   |
+48 | fn test_ac_020__unit__pt_normalises_to_pt_pt() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_pt_normalises_to_pt_pt`
+
+warning: function `test_ac_020__unit__regional_codes_are_kept` should have a snake case name
+  --> tests/language_unit.rs:54:4
+   |
+54 | fn test_ac_020__unit__regional_codes_are_kept() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_regional_codes_are_kept`
+
+warning: function `test_ac_020__unit__lang_is_stripped_to_two_letter_code` should have a snake case name
+  --> tests/language_unit.rs:62:4
+   |
+62 | fn test_ac_020__unit__lang_is_stripped_to_two_letter_code() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_lang_is_stripped_to_two_letter_code`
+
+warning: function `test_ac_020__unit__lang_c_contributes_no_language` should have a snake case name
+  --> tests/language_unit.rs:71:4
+   |
+71 | fn test_ac_020__unit__lang_c_contributes_no_language() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_lang_c_contributes_no_language`
+
+warning: function `test_ac_021__unit__en_is_always_last` should have a snake case name
+  --> tests/language_unit.rs:79:4
+   |
+79 | fn test_ac_021__unit__en_is_always_last() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_unit_en_is_always_last`
+
+warning: function `test_ac_021__unit__en_is_the_fallback_with_no_preference` should have a snake case name
+  --> tests/language_unit.rs:88:4
+   |
+88 | fn test_ac_021__unit__en_is_the_fallback_with_no_preference() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_unit_en_is_the_fallback_with_no_preference`
+
+warning: function `test_ac_022__unit__language_flag_overrides_tldr_language` should have a snake case name
+  --> tests/language_unit.rs:96:4
+   |
+96 | fn test_ac_022__unit__language_flag_overrides_tldr_language() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_022_unit_language_flag_overrides_tldr_language`
+
+warning: function `test_ac_016__unit__plain_outputs_raw_bytes_without_ansi` should have a snake case name
+   --> tests/render_unit.rs:111:4
+    |
+111 | fn test_ac_016__unit__plain_outputs_raw_bytes_without_ansi() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_016_unit_plain_outputs_raw_bytes_without_ansi`
+    |
+    = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_023__unit__default_styling_per_line_type` should have a snake case name
+   --> tests/render_unit.rs:123:4
+    |
+123 | fn test_ac_023__unit__default_styling_per_line_type() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_023_unit_default_styling_per_line_type`
+
+warning: function `test_ac_026__unit__backtick_span_is_italic_yellow_regardless_of_example_colour` should have a snake case name
+   --> tests/render_unit.rs:166:4
+    |
+166 | fn test_ac_026__unit__backtick_span_is_italic_yellow_regardless_of_example_colour() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_026_unit_backtick_span_is_italic_yellow_regardless_of_example_colour`
+
+warning: function `test_ac_031__unit__parameter_styled_with_parameter_colour_and_command_with_command_colour` should have a snake case name
+   --> tests/render_unit.rs:182:4
+    |
+182 | fn test_ac_031__unit__parameter_styled_with_parameter_colour_and_command_with_command_colour() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_031_unit_parameter_styled_with_parameter_colour_and_command_with_command_colour`
+
+warning: function `test_ac_032__unit__escaped_braces_render_as_literal_text` should have a snake case name
+   --> tests/render_unit.rs:202:4
+    |
+202 | fn test_ac_032__unit__escaped_braces_render_as_literal_text() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_032_unit_escaped_braces_render_as_literal_text`
+
+warning: function `test_ac_052__unit__crlf_page_renders_same_bytes_as_lf_without_carriage_return` should have a snake case name
+   --> tests/render_unit.rs:219:4
+    |
+219 | fn test_ac_052__unit__crlf_page_renders_same_bytes_as_lf_without_carriage_return() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_052_unit_crlf_page_renders_same_bytes_as_lf_without_carriage_return`
+
+warning: `tldr` (test "cli") generated 3 warnings
+warning: `tldr` (test "platform_cli") generated 8 warnings
+warning: `tldr` (test "lookup_network") generated 2 warnings
+warning: `tldr` (test "cache_unit") generated 7 warnings
+warning: `tldr` (test "platform_unit") generated 4 warnings
+warning: `tldr` (test "lookup_pages") generated 7 warnings
+warning: `tldr` (test "config_cache_age_unit") generated 1 warning
+warning: `tldr` (test "language_unit") generated 9 warnings
+warning: `tldr` (test "render_unit") generated 6 warnings
+warning: function `test_ac_001__ls_renders_coloured_page_and_exits_zero` should have a snake case name
+  --> tests/cache_cli.rs:75:4
+   |
+75 | fn test_ac_001__ls_renders_coloured_page_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_001_ls_renders_coloured_page_and_exits_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_033__max_age_zero_fetches_cached_page_over_network` should have a snake case name
+  --> tests/cache_cli.rs:99:4
+   |
+99 | fn test_ac_033__max_age_zero_fetches_cached_page_over_network() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_033_max_age_zero_fetches_cached_page_over_network`
+
+warning: function `test_ac_034__cache_disabled_fetches_and_leaves_cache_file_alone` should have a snake case name
+   --> tests/cache_cli.rs:126:4
+    |
+126 | fn test_ac_034__cache_disabled_fetches_and_leaves_cache_file_alone() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_034_cache_disabled_fetches_and_leaves_cache_file_alone`
+
+warning: function `test_ac_048__system_cache_page_served_without_freshness_check` should have a snake case name
+   --> tests/cache_cli.rs:155:4
+    |
+155 | fn test_ac_048__system_cache_page_served_without_freshness_check() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_048_system_cache_page_served_without_freshness_check`
+
+warning: function `test_ac_051__empty_cached_page_is_fetched_again_and_stored` should have a snake case name
+   --> tests/cache_cli.rs:180:4
+    |
+180 | fn test_ac_051__empty_cached_page_is_fetched_again_and_stored() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_empty_cached_page_is_fetched_again_and_stored`
+
+warning: function `test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored` should have a snake case name
+   --> tests/cache_cli.rs:207:4
+    |
+207 | fn test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_non_utf8_cached_page_is_fetched_again_and_stored`
+
+warning: function `test_ac_055__read_only_user_cache_renders_page_and_exits_zero` should have a snake case name
+   --> tests/cache_cli.rs:235:4
+    |
+235 | fn test_ac_055__read_only_user_cache_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_055_read_only_user_cache_renders_page_and_exits_zero`
+
+warning: function `test_ac_056__empty_data_dir_entry_ignores_current_directory_tldr` should have a snake case name
+   --> tests/cache_cli.rs:260:4
+    |
+260 | fn test_ac_056__empty_data_dir_entry_ignores_current_directory_tldr() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_056_empty_data_dir_entry_ignores_current_directory_tldr`
+
+warning: `tldr` (test "cache_cli") generated 8 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.56s
+     Running unittests src/lib.rs (target/debug/deps/tldr-d18c2d5e67bbfbe9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/tldr-0f62cec61255b932)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cache_cli.rs (target/debug/deps/cache_cli-d4c7bc0883e224b2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests/cache_unit.rs (target/debug/deps/cache_unit-b936f0ece96047af)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/clear_cache_cli.rs (target/debug/deps/clear_cache_cli-fc7edf100ebc7f3c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-05bcb57a3fd4cccd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/config_cache_age_unit.rs (target/debug/deps/config_cache_age_unit-64f0b39fdc91aafe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/config_source_unit.rs (target/debug/deps/config_source_unit-90ecb43a633af94c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/download_bundle_unit.rs (target/debug/deps/download_bundle_unit-361712eb15570013)
+
+running 1 test
+test test_ac_053__unit__missing_bundle_404_is_reported_as_none_not_error ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/extract_bundle_unit.rs (target/debug/deps/extract_bundle_unit-fd2a50375ac61a61)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fetch_unit.rs (target/debug/deps/fetch_unit-86067293e1fcfef0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/language_cli.rs (target/debug/deps/language_cli-497d2e70d72d9bb4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/language_unit.rs (target/debug/deps/language_unit-0022492dade7ddf5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+     Running tests/lookup_network.rs (target/debug/deps/lookup_network-ba12d58bb158430d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/lookup_pages.rs (target/debug/deps/lookup_pages-f08f0019681f67ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/platform_cli.rs (target/debug/deps/platform_cli-e5bc8ab7896dd53d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests/platform_unit.rs (target/debug/deps/platform_unit-50875eac07df0eb7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/render_cli.rs (target/debug/deps/render_cli-aef7fb7dd7a8c869)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+     Running tests/render_colour_env_unit.rs (target/debug/deps/render_colour_env_unit-447e196bbfb08c45)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/render_options_cli.rs (target/debug/deps/render_options_cli-4a0b89c67bc7e616)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/render_options_unit.rs (target/debug/deps/render_options_unit-d1bd7fb0baeaccfb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/render_unit.rs (target/debug/deps/render_unit-2d435a624ee6540c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running tests/tls_insecure_cli.rs (target/debug/deps/tls_insecure_cli-f99794f5f4cad6f0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/tls_settings_unit.rs (target/debug/deps/tls_settings_unit-5cea7aeba244397b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/update_cache_unit.rs (target/debug/deps/update_cache_unit-b9c9f68f3dc9d800)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/update_cli.rs (target/debug/deps/update_cli-1ae3d52df1f6c0b4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+=== test @AC-053:unit: pass (exit 0, 6.8s)
+
+=== test @AC-054:unit: cargo test --all-targets ac_054__unit__
+warning: function `test_ac_020__unit__tldr_language_de_leads_language_list` should have a snake case name
+  --> tests/language_unit.rs:29:4
+   |
+29 | fn test_ac_020__unit__tldr_language_de_leads_language_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_tldr_language_de_leads_language_list`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_020__unit__language_colon_list_keeps_order` should have a snake case name
+  --> tests/language_unit.rs:38:4
+   |
+38 | fn test_ac_020__unit__language_colon_list_keeps_order() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_language_colon_list_keeps_order`
+
+warning: function `test_ac_020__unit__pt_normalises_to_pt_pt` should have a snake case name
+  --> tests/language_unit.rs:48:4
+   |
+48 | fn test_ac_020__unit__pt_normalises_to_pt_pt() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_pt_normalises_to_pt_pt`
+
+warning: function `test_ac_020__unit__regional_codes_are_kept` should have a snake case name
+  --> tests/language_unit.rs:54:4
+   |
+54 | fn test_ac_020__unit__regional_codes_are_kept() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_regional_codes_are_kept`
+
+warning: function `test_ac_020__unit__lang_is_stripped_to_two_letter_code` should have a snake case name
+  --> tests/language_unit.rs:62:4
+   |
+62 | fn test_ac_020__unit__lang_is_stripped_to_two_letter_code() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_lang_is_stripped_to_two_letter_code`
+
+warning: function `test_ac_020__unit__lang_c_contributes_no_language` should have a snake case name
+  --> tests/language_unit.rs:71:4
+   |
+71 | fn test_ac_020__unit__lang_c_contributes_no_language() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_unit_lang_c_contributes_no_language`
+
+warning: function `test_ac_021__unit__en_is_always_last` should have a snake case name
+  --> tests/language_unit.rs:79:4
+   |
+79 | fn test_ac_021__unit__en_is_always_last() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_unit_en_is_always_last`
+
+warning: function `test_ac_021__unit__en_is_the_fallback_with_no_preference` should have a snake case name
+  --> tests/language_unit.rs:88:4
+   |
+88 | fn test_ac_021__unit__en_is_the_fallback_with_no_preference() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_unit_en_is_the_fallback_with_no_preference`
+
+warning: function `test_ac_022__unit__language_flag_overrides_tldr_language` should have a snake case name
+  --> tests/language_unit.rs:96:4
+   |
+96 | fn test_ac_022__unit__language_flag_overrides_tldr_language() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_022_unit_language_flag_overrides_tldr_language`
+
+warning: function `test_ac_020__german_page_fetched_when_tldr_language_is_de` should have a snake case name
+  --> tests/language_cli.rs:44:4
+   |
+44 | fn test_ac_020__german_page_fetched_when_tldr_language_is_de() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_020_german_page_fetched_when_tldr_language_is_de`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_021__english_page_served_when_language_page_missing` should have a snake case name
+  --> tests/language_cli.rs:63:4
+   |
+63 | fn test_ac_021__english_page_served_when_language_page_missing() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_021_english_page_served_when_language_page_missing`
+
+warning: function `test_ac_022__language_flag_overrides_env_and_shows_french` should have a snake case name
+  --> tests/language_cli.rs:81:4
+   |
+81 | fn test_ac_022__language_flag_overrides_env_and_shows_french() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_022_language_flag_overrides_env_and_shows_french`
+
+warning: function `test_ac_038__request_over_ten_seconds_exits_one_with_error_message` should have a snake case name
+  --> tests/lookup_network.rs:48:4
+   |
+48 | fn test_ac_038__request_over_ten_seconds_exits_one_with_error_message() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_038_request_over_ten_seconds_exits_one_with_error_message`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_044__sigint_during_lookup_prints_notice_and_exits_zero` should have a snake case name
+  --> tests/lookup_network.rs:80:4
+   |
+80 | fn test_ac_044__sigint_during_lookup_prints_notice_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_044_sigint_during_lookup_prints_notice_and_exits_zero`
+
+warning: function `test_ac_017__unit__platform_flag_osx_leads_platform_list` should have a snake case name
+  --> tests/platform_unit.rs:23:4
+   |
+23 | fn test_ac_017__unit__platform_flag_osx_leads_platform_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_unit_platform_flag_osx_leads_platform_list`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_017__unit__platform_flag_beats_env_platform` should have a snake case name
+  --> tests/platform_unit.rs:32:4
+   |
+32 | fn test_ac_017__unit__platform_flag_beats_env_platform() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_unit_platform_flag_beats_env_platform`
+
+warning: function `test_ac_018__unit__env_platform_windows_leads_platform_list` should have a snake case name
+  --> tests/platform_unit.rs:41:4
+   |
+41 | fn test_ac_018__unit__env_platform_windows_leads_platform_list() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_018_unit_env_platform_windows_leads_platform_list`
+
+warning: function `test_ac_019__unit__invalid_env_platform_falls_back_to_detected` should have a snake case name
+  --> tests/platform_unit.rs:50:4
+   |
+50 | fn test_ac_019__unit__invalid_env_platform_falls_back_to_detected() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_019_unit_invalid_env_platform_falls_back_to_detected`
+
+warning: function `test_ac_035__unit__custom_source_trailing_slashes_are_stripped` should have a snake case name
+ --> tests/config_source_unit.rs:5:4
+  |
+5 | fn test_ac_035__unit__custom_source_trailing_slashes_are_stripped() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_unit_custom_source_trailing_slashes_are_stripped`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_003__platform_page_shown_over_common` should have a snake case name
+  --> tests/platform_cli.rs:43:4
+   |
+43 | fn test_ac_003__platform_page_shown_over_common() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_003_platform_page_shown_over_common`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_004__common_page_shown_without_error_or_warning` should have a snake case name
+  --> tests/platform_cli.rs:63:4
+   |
+63 | fn test_ac_004__common_page_shown_without_error_or_warning() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_004_common_page_shown_without_error_or_warning`
+
+warning: function `test_ac_017__platform_flag_looks_up_osx_not_detected` should have a snake case name
+  --> tests/platform_cli.rs:79:4
+   |
+79 | fn test_ac_017__platform_flag_looks_up_osx_not_detected() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_017_platform_flag_looks_up_osx_not_detected`
+
+warning: function `test_ac_018__env_platform_windows_renders_windows_page` should have a snake case name
+  --> tests/platform_cli.rs:99:4
+   |
+99 | fn test_ac_018__env_platform_windows_renders_windows_page() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_018_env_platform_windows_renders_windows_page`
+
+warning: function `test_ac_019__invalid_env_platform_warns_in_yellow_and_proceeds` should have a snake case name
+   --> tests/platform_cli.rs:120:4
+    |
+120 | fn test_ac_019__invalid_env_platform_warns_in_yellow_and_proceeds() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_019_invalid_env_platform_warns_in_yellow_and_proceeds`
+
+warning: function `test_ac_045__page_from_non_current_platform_warns_naming_it` should have a snake case name
+   --> tests/platform_cli.rs:137:4
+    |
+137 | fn test_ac_045__page_from_non_current_platform_warns_naming_it() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_045_page_from_non_current_platform_warns_naming_it`
+
+warning: function `test_ac_045__explicit_platform_flag_prints_no_origin_warning` should have a snake case name
+   --> tests/platform_cli.rs:158:4
+    |
+158 | fn test_ac_045__explicit_platform_flag_prints_no_origin_warning() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_045_explicit_platform_flag_prints_no_origin_warning`
+
+warning: function `test_ac_046__multiple_platforms_with_page_prints_note_listing_others` should have a snake case name
+   --> tests/platform_cli.rs:174:4
+    |
+174 | fn test_ac_046__multiple_platforms_with_page_prints_note_listing_others() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_046_multiple_platforms_with_page_prints_note_listing_others`
+
+warning: `tldr` (test "language_unit") generated 9 warnings
+warning: `tldr` (test "language_cli") generated 3 warnings
+warning: `tldr` (test "lookup_network") generated 2 warnings
+warning: `tldr` (test "platform_unit") generated 4 warnings
+warning: `tldr` (test "config_source_unit") generated 1 warning
+warning: `tldr` (test "platform_cli") generated 8 warnings
+warning: function `test_ac_040__unit__cert_env_sets_custom_ca_bundle_path` should have a snake case name
+  --> tests/tls_settings_unit.rs:31:4
+   |
+31 | fn test_ac_040__unit__cert_env_sets_custom_ca_bundle_path() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_cert_env_sets_custom_ca_bundle_path`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_039__unit__allow_insecure_is_on_only_when_set_to_one` should have a snake case name
+  --> tests/tls_settings_unit.rs:41:4
+   |
+41 | fn test_ac_039__unit__allow_insecure_is_on_only_when_set_to_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_unit_allow_insecure_is_on_only_when_set_to_one`
+
+warning: function `test_ac_040__unit__missing_cert_file_fails_with_error` should have a snake case name
+  --> tests/tls_settings_unit.rs:52:4
+   |
+52 | fn test_ac_040__unit__missing_cert_file_fails_with_error() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_missing_cert_file_fails_with_error`
+
+warning: function `test_ac_040__unit__unreadable_cert_path_fails_with_error` should have a snake case name
+  --> tests/tls_settings_unit.rs:61:4
+   |
+61 | fn test_ac_040__unit__unreadable_cert_path_fails_with_error() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_unreadable_cert_path_fails_with_error`
+
+warning: function `test_ac_040__unit__no_cert_uses_system_default` should have a snake case name
+  --> tests/tls_settings_unit.rs:69:4
+   |
+69 | fn test_ac_040__unit__no_cert_uses_system_default() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_040_unit_no_cert_uses_system_default`
+
+warning: function `test_ac_042__version_prints_name_version_and_spec_then_exits_zero` should have a snake case name
+ --> tests/cli.rs:7:4
+  |
+7 | fn test_ac_042__version_prints_name_version_and_spec_then_exits_zero() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_042_version_prints_name_version_and_spec_then_exits_zero`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one` should have a snake case name
+  --> tests/cli.rs:23:4
+   |
+23 | fn test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_041_no_arguments_prints_help_to_stderr_and_exits_one`
+
+warning: function `test_ac_043__invalid_platform_flag_exits_two` should have a snake case name
+  --> tests/cli.rs:34:4
+   |
+34 | fn test_ac_043__invalid_platform_flag_exits_two() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_043_invalid_platform_flag_exits_two`
+
+warning: function `test_ac_037__unit__english_url_has_no_language_suffix` should have a snake case name
+ --> tests/fetch_unit.rs:7:4
+  |
+7 | fn test_ac_037__unit__english_url_has_no_language_suffix() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_english_url_has_no_language_suffix`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_037__unit__german_url_has_dot_de_suffix` should have a snake case name
+  --> tests/fetch_unit.rs:16:4
+   |
+16 | fn test_ac_037__unit__german_url_has_dot_de_suffix() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_german_url_has_dot_de_suffix`
+
+warning: function `test_ac_037__unit__command_with_spaces_is_percent_encoded` should have a snake case name
+  --> tests/fetch_unit.rs:25:4
+   |
+25 | fn test_ac_037__unit__command_with_spaces_is_percent_encoded() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_unit_command_with_spaces_is_percent_encoded`
+
+warning: function `test_ac_035__unit__custom_source_builds_fetch_url` should have a snake case name
+  --> tests/fetch_unit.rs:34:4
+   |
+34 | fn test_ac_035__unit__custom_source_builds_fetch_url() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_unit_custom_source_builds_fetch_url`
+
+warning: function `test_ac_001__ls_renders_coloured_page_and_exits_zero` should have a snake case name
+  --> tests/cache_cli.rs:75:4
+   |
+75 | fn test_ac_001__ls_renders_coloured_page_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_001_ls_renders_coloured_page_and_exits_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_033__max_age_zero_fetches_cached_page_over_network` should have a snake case name
+  --> tests/cache_cli.rs:99:4
+   |
+99 | fn test_ac_033__max_age_zero_fetches_cached_page_over_network() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_033_max_age_zero_fetches_cached_page_over_network`
+
+warning: function `test_ac_034__cache_disabled_fetches_and_leaves_cache_file_alone` should have a snake case name
+   --> tests/cache_cli.rs:126:4
+    |
+126 | fn test_ac_034__cache_disabled_fetches_and_leaves_cache_file_alone() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_034_cache_disabled_fetches_and_leaves_cache_file_alone`
+
+warning: function `test_ac_048__system_cache_page_served_without_freshness_check` should have a snake case name
+   --> tests/cache_cli.rs:155:4
+    |
+155 | fn test_ac_048__system_cache_page_served_without_freshness_check() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_048_system_cache_page_served_without_freshness_check`
+
+warning: function `test_ac_051__empty_cached_page_is_fetched_again_and_stored` should have a snake case name
+   --> tests/cache_cli.rs:180:4
+    |
+180 | fn test_ac_051__empty_cached_page_is_fetched_again_and_stored() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_empty_cached_page_is_fetched_again_and_stored`
+
+warning: function `test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored` should have a snake case name
+   --> tests/cache_cli.rs:207:4
+    |
+207 | fn test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_non_utf8_cached_page_is_fetched_again_and_stored`
+
+warning: function `test_ac_055__read_only_user_cache_renders_page_and_exits_zero` should have a snake case name
+   --> tests/cache_cli.rs:235:4
+    |
+235 | fn test_ac_055__read_only_user_cache_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_055_read_only_user_cache_renders_page_and_exits_zero`
+
+warning: function `test_ac_056__empty_data_dir_entry_ignores_current_directory_tldr` should have a snake case name
+   --> tests/cache_cli.rs:260:4
+    |
+260 | fn test_ac_056__empty_data_dir_entry_ignores_current_directory_tldr() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_056_empty_data_dir_entry_ignores_current_directory_tldr`
+
+warning: function `test_ac_039__insecure_warning_is_yellow_and_printed_before_first_request` should have a snake case name
+  --> tests/tls_insecure_cli.rs:48:4
+   |
+48 | fn test_ac_039__insecure_warning_is_yellow_and_printed_before_first_request() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_insecure_warning_is_yellow_and_printed_before_first_request`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_039__insecure_mode_connects_renders_page_and_exits_zero` should have a snake case name
+  --> tests/tls_insecure_cli.rs:81:4
+   |
+81 | fn test_ac_039__insecure_mode_connects_renders_page_and_exits_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_039_insecure_mode_connects_renders_page_and_exits_zero`
+
+warning: function `test_ac_050__unit__invalid_max_age_falls_back_to_168` should have a snake case name
+ --> tests/config_cache_age_unit.rs:6:4
+  |
+6 | fn test_ac_050__unit__invalid_max_age_falls_back_to_168() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_unit_invalid_max_age_falls_back_to_168`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_033__unit__is_fresh_false_when_max_age_zero` should have a snake case name
+  --> tests/cache_unit.rs:46:4
+   |
+46 | fn test_ac_033__unit__is_fresh_false_when_max_age_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_033_unit_is_fresh_false_when_max_age_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_034__unit__disabled_cache_neither_reads_nor_writes` should have a snake case name
+  --> tests/cache_unit.rs:64:4
+   |
+64 | fn test_ac_034__unit__disabled_cache_neither_reads_nor_writes() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_034_unit_disabled_cache_neither_reads_nor_writes`
+
+warning: function `test_ac_048__unit__system_cache_is_fresh_even_with_zero_max_age` should have a snake case name
+  --> tests/cache_unit.rs:90:4
+   |
+90 | fn test_ac_048__unit__system_cache_is_fresh_even_with_zero_max_age() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_048_unit_system_cache_is_fresh_even_with_zero_max_age`
+
+warning: function `test_ac_051__unit__empty_page_is_missing` should have a snake case name
+   --> tests/cache_unit.rs:106:4
+    |
+106 | fn test_ac_051__unit__empty_page_is_missing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_unit_empty_page_is_missing`
+
+warning: function `test_ac_051__unit__non_utf8_page_is_missing` should have a snake case name
+   --> tests/cache_unit.rs:129:4
+    |
+129 | fn test_ac_051__unit__non_utf8_page_is_missing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_051_unit_non_utf8_page_is_missing`
+
+warning: function `test_ac_055__unit__store_into_unwritable_cache_returns_and_writes_nothing` should have a snake case name
+   --> tests/cache_unit.rs:153:4
+    |
+153 | fn test_ac_055__unit__store_into_unwritable_cache_returns_and_writes_nothing() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_055_unit_store_into_unwritable_cache_returns_and_writes_nothing`
+
+warning: function `test_ac_056__unit__system_cache_skips_empty_and_relative_entries` should have a snake case name
+   --> tests/cache_unit.rs:174:4
+    |
+174 | fn test_ac_056__unit__system_cache_skips_empty_and_relative_entries() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_056_unit_system_cache_skips_empty_and_relative_entries`
+
+warning: function `test_ac_016__unit__plain_outputs_raw_bytes_without_ansi` should have a snake case name
+   --> tests/render_unit.rs:111:4
+    |
+111 | fn test_ac_016__unit__plain_outputs_raw_bytes_without_ansi() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_016_unit_plain_outputs_raw_bytes_without_ansi`
+    |
+    = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_023__unit__default_styling_per_line_type` should have a snake case name
+   --> tests/render_unit.rs:123:4
+    |
+123 | fn test_ac_023__unit__default_styling_per_line_type() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_023_unit_default_styling_per_line_type`
+
+warning: function `test_ac_026__unit__backtick_span_is_italic_yellow_regardless_of_example_colour` should have a snake case name
+   --> tests/render_unit.rs:166:4
+    |
+166 | fn test_ac_026__unit__backtick_span_is_italic_yellow_regardless_of_example_colour() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_026_unit_backtick_span_is_italic_yellow_regardless_of_example_colour`
+
+warning: function `test_ac_031__unit__parameter_styled_with_parameter_colour_and_command_with_command_colour` should have a snake case name
+   --> tests/render_unit.rs:182:4
+    |
+182 | fn test_ac_031__unit__parameter_styled_with_parameter_colour_and_command_with_command_colour() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_031_unit_parameter_styled_with_parameter_colour_and_command_with_command_colour`
+
+warning: function `test_ac_032__unit__escaped_braces_render_as_literal_text` should have a snake case name
+   --> tests/render_unit.rs:202:4
+    |
+202 | fn test_ac_032__unit__escaped_braces_render_as_literal_text() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_032_unit_escaped_braces_render_as_literal_text`
+
+warning: function `test_ac_052__unit__crlf_page_renders_same_bytes_as_lf_without_carriage_return` should have a snake case name
+   --> tests/render_unit.rs:219:4
+    |
+219 | fn test_ac_052__unit__crlf_page_renders_same_bytes_as_lf_without_carriage_return() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_052_unit_crlf_page_renders_same_bytes_as_lf_without_carriage_return`
+
+warning: `tldr` (test "tls_settings_unit") generated 5 warnings
+warning: `tldr` (test "cli") generated 3 warnings
+warning: `tldr` (test "fetch_unit") generated 4 warnings
+warning: `tldr` (test "cache_cli") generated 8 warnings
+warning: `tldr` (test "tls_insecure_cli") generated 2 warnings
+warning: `tldr` (test "config_cache_age_unit") generated 1 warning
+warning: `tldr` (test "cache_unit") generated 7 warnings
+warning: `tldr` (test "render_unit") generated 6 warnings
+warning: function `test_ac_002__words_join_to_git_commit_page_and_exit_zero` should have a snake case name
+  --> tests/lookup_pages.rs:19:4
+   |
+19 | fn test_ac_002__words_join_to_git_commit_page_and_exit_zero() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_002_words_join_to_git_commit_page_and_exit_zero`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_005__unknown_page_exits_one_with_not_available_message` should have a snake case name
+  --> tests/lookup_pages.rs:44:4
+   |
+44 | fn test_ac_005__unknown_page_exits_one_with_not_available_message() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_005_unknown_page_exits_one_with_not_available_message`
+
+warning: function `test_ac_035__custom_source_location_builds_fetch_url` should have a snake case name
+  --> tests/lookup_pages.rs:60:4
+   |
+60 | fn test_ac_035__custom_source_location_builds_fetch_url() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_035_custom_source_location_builds_fetch_url`
+
+warning: function `test_ac_036__source_flag_overrides_page_source_for_one_invocation` should have a snake case name
+  --> tests/lookup_pages.rs:78:4
+   |
+78 | fn test_ac_036__source_flag_overrides_page_source_for_one_invocation() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_036_source_flag_overrides_page_source_for_one_invocation`
+
+warning: function `test_ac_037__user_agent_header_starts_with_tldr_rust_client` should have a snake case name
+  --> tests/lookup_pages.rs:99:4
+   |
+99 | fn test_ac_037__user_agent_header_starts_with_tldr_rust_client() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_037_user_agent_header_starts_with_tldr_rust_client`
+
+warning: function `test_ac_050__soon_max_age_renders_page_and_exits_zero` should have a snake case name
+   --> tests/lookup_pages.rs:124:4
+    |
+124 | fn test_ac_050__soon_max_age_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_soon_max_age_renders_page_and_exits_zero`
+
+warning: function `test_ac_050__negative_max_age_renders_page_and_exits_zero` should have a snake case name
+   --> tests/lookup_pages.rs:130:4
+    |
+130 | fn test_ac_050__negative_max_age_renders_page_and_exits_zero() {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_050_negative_max_age_renders_page_and_exits_zero`
+
+warning: `tldr` (test "lookup_pages") generated 7 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.46s
+     Running unittests src/lib.rs (target/debug/deps/tldr-d18c2d5e67bbfbe9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/tldr-0f62cec61255b932)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cache_cli.rs (target/debug/deps/cache_cli-d4c7bc0883e224b2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests/cache_unit.rs (target/debug/deps/cache_unit-b936f0ece96047af)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/clear_cache_cli.rs (target/debug/deps/clear_cache_cli-fc7edf100ebc7f3c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-05bcb57a3fd4cccd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/config_cache_age_unit.rs (target/debug/deps/config_cache_age_unit-64f0b39fdc91aafe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/config_source_unit.rs (target/debug/deps/config_source_unit-90ecb43a633af94c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/download_bundle_unit.rs (target/debug/deps/download_bundle_unit-361712eb15570013)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/extract_bundle_unit.rs (target/debug/deps/extract_bundle_unit-fd2a50375ac61a61)
+
+running 1 test
+test test_ac_054__unit__unsafe_entries_are_skipped_and_safe_pages_kept ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/fetch_unit.rs (target/debug/deps/fetch_unit-86067293e1fcfef0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/language_cli.rs (target/debug/deps/language_cli-497d2e70d72d9bb4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/language_unit.rs (target/debug/deps/language_unit-0022492dade7ddf5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+     Running tests/lookup_network.rs (target/debug/deps/lookup_network-ba12d58bb158430d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/lookup_pages.rs (target/debug/deps/lookup_pages-f08f0019681f67ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/platform_cli.rs (target/debug/deps/platform_cli-e5bc8ab7896dd53d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests/platform_unit.rs (target/debug/deps/platform_unit-50875eac07df0eb7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/render_cli.rs (target/debug/deps/render_cli-aef7fb7dd7a8c869)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+     Running tests/render_colour_env_unit.rs (target/debug/deps/render_colour_env_unit-447e196bbfb08c45)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/render_options_cli.rs (target/debug/deps/render_options_cli-4a0b89c67bc7e616)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/render_options_unit.rs (target/debug/deps/render_options_unit-d1bd7fb0baeaccfb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/render_unit.rs (target/debug/deps/render_unit-2d435a624ee6540c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running tests/tls_insecure_cli.rs (target/debug/deps/tls_insecure_cli-f99794f5f4cad6f0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/tls_settings_unit.rs (target/debug/deps/tls_settings_unit-5cea7aeba244397b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/update_cache_unit.rs (target/debug/deps/update_cache_unit-b9c9f68f3dc9d800)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/update_cli.rs (target/debug/deps/update_cli-1ae3d52df1f6c0b4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+=== test @AC-054:unit: pass (exit 0, 6.6s)

@@ -1,0 +1,126 @@
+{
+  "format": "factory-pull-request/1",
+  "kind": "pull_request",
+  "id": "TLDR-2",
+  "title": "TLDR-2 Crate scaffold and command-line entry",
+  "body": "Story: TLDR-2\nRun: e8c06681-bb43-4ffa-8f7c-947cf9b32685\nAcceptance criteria: AC-042, AC-041, AC-043\n\nTasks:\n- TLDR-3: Crate scaffold, CI workflow, and --version (AC-042)\n- TLDR-4: Argument surface and no-argument help (AC-041, AC-043)\n\nHandoff records: `docs/progress/TLDR-2.md`.\n\nOpened by the software factory. It merges this pull request only after the code review is clean, every test passes, and the traceability check passes.\n",
+  "base": "main",
+  "head": "story/TLDR-2-crate-scaffold-and-command-line-entry",
+  "head_sha": "b405a439a41c4343f5c5ab5a6059832422f38c1a",
+  "state": "closed",
+  "merged": true,
+  "created_at": "2026-11-30T13:24:42.088199+00:00",
+  "spec": {
+    "run_id": "e8c06681-bb43-4ffa-8f7c-947cf9b32685",
+    "story_key": "TLDR-2",
+    "summary": "Crate scaffold and command-line entry",
+    "branch": "story/TLDR-2-crate-scaffold-and-command-line-entry",
+    "base": "main",
+    "ac_ids": [
+      "AC-042",
+      "AC-041",
+      "AC-043"
+    ],
+    "tasks": [
+      {
+        "key": "TLDR-3",
+        "summary": "Crate scaffold, CI workflow, and --version",
+        "ac_ids": [
+          "AC-042"
+        ]
+      },
+      {
+        "key": "TLDR-4",
+        "summary": "Argument surface and no-argument help",
+        "ac_ids": [
+          "AC-041",
+          "AC-043"
+        ]
+      }
+    ]
+  },
+  "github": {
+    "repo": "vinayak912002/factory-test",
+    "number": 60,
+    "url": "https://github.com/vinayak912002/factory-test/pull/60"
+  },
+  "gate": {
+    "head": "b405a439a41c4343f5c5ab5a6059832422f38c1a",
+    "base": "f2d4df25f197f54c937bcaeac21a7a864882e9aa",
+    "ok": true,
+    "problems": [],
+    "review_round": 1,
+    "traceability": {
+      "story": "TLDR-2",
+      "base": "f2d4df25f197f54c937bcaeac21a7a864882e9aa",
+      "head": "b405a439a41c4343f5c5ab5a6059832422f38c1a",
+      "ok": true,
+      "passing_acs": [
+        "AC-042",
+        "AC-041",
+        "AC-043"
+      ],
+      "missing_acs": [],
+      "not_passing_acs": [],
+      "unlinked_commits": [],
+      "linked_commits": [
+        "95f7ee5d35a9d319011eb1cb0ed1a0746799359b",
+        "65818034524f685b952e6b4efe55c9eadb3644fa",
+        "ab4d6b6f93e1b96ea8ef9687bab8a5bb002533a7",
+        "beac5f109f8178b7762903f1266e5d0185efcbf2",
+        "b405a439a41c4343f5c5ab5a6059832422f38c1a"
+      ],
+      "acs": [
+        {
+          "ac": "AC-042",
+          "status": "passing",
+          "test_files": [
+            "tests/cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-042"
+          ],
+          "commits": [
+            "65818034524f685b952e6b4efe55c9eadb3644fa"
+          ]
+        },
+        {
+          "ac": "AC-041",
+          "status": "passing",
+          "test_files": [
+            "tests/cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-041"
+          ],
+          "commits": [
+            "ab4d6b6f93e1b96ea8ef9687bab8a5bb002533a7",
+            "beac5f109f8178b7762903f1266e5d0185efcbf2"
+          ]
+        },
+        {
+          "ac": "AC-043",
+          "status": "passing",
+          "test_files": [
+            "tests/cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-043"
+          ],
+          "commits": [
+            "ab4d6b6f93e1b96ea8ef9687bab8a5bb002533a7",
+            "beac5f109f8178b7762903f1266e5d0185efcbf2"
+          ]
+        }
+      ]
+    },
+    "tests": {
+      "@AC-042": "pass",
+      "@AC-041": "pass",
+      "@AC-043": "pass",
+      "suite": "pass"
+    }
+  },
+  "merged_at": "2026-11-30T13:25:37.327509+00:00",
+  "merge_commit": "e7038e9dc4ba01b2c403fbe2dc24534825334476"
+}

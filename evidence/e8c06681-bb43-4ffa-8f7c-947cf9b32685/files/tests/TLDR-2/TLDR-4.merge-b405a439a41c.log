@@ -1,0 +1,120 @@
+# test run e8c06681-bb43-4ffa-8f7c-947cf9b32685 TLDR-2 TLDR-4 merge-b405a439a41c
+
+=== check lint: cargo fmt --check && cargo clippy --all-targets -- -D warnings -A non_snake_case
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.57s
+=== check lint: pass (exit 0, 4.2s)
+
+=== check typecheck: cargo check --all-targets
+warning: function `test_ac_042__version_prints_name_version_and_spec_then_exits_zero` should have a snake case name
+ --> tests/cli.rs:7:4
+  |
+7 | fn test_ac_042__version_prints_name_version_and_spec_then_exits_zero() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_042_version_prints_name_version_and_spec_then_exits_zero`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one` should have a snake case name
+  --> tests/cli.rs:23:4
+   |
+23 | fn test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_041_no_arguments_prints_help_to_stderr_and_exits_one`
+
+warning: function `test_ac_043__invalid_platform_flag_exits_two` should have a snake case name
+  --> tests/cli.rs:34:4
+   |
+34 | fn test_ac_043__invalid_platform_flag_exits_two() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_043_invalid_platform_flag_exits_two`
+
+warning: `tldr` (test "cli") generated 3 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.52s
+=== check typecheck: pass (exit 0, 4.0s)
+
+=== check build: cargo build
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.24s
+=== check build: pass (exit 0, 3.7s)
+
+=== test @AC-041: cargo test --all-targets ac_041__
+warning: function `test_ac_042__version_prints_name_version_and_spec_then_exits_zero` should have a snake case name
+ --> tests/cli.rs:7:4
+  |
+7 | fn test_ac_042__version_prints_name_version_and_spec_then_exits_zero() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_042_version_prints_name_version_and_spec_then_exits_zero`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one` should have a snake case name
+  --> tests/cli.rs:23:4
+   |
+23 | fn test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_041_no_arguments_prints_help_to_stderr_and_exits_one`
+
+warning: function `test_ac_043__invalid_platform_flag_exits_two` should have a snake case name
+  --> tests/cli.rs:34:4
+   |
+34 | fn test_ac_043__invalid_platform_flag_exits_two() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_043_invalid_platform_flag_exits_two`
+
+warning: `tldr` (test "cli") generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.95s
+     Running unittests src/lib.rs (target/debug/deps/tldr-e495e6b132fb4843)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/tldr-5372a9ceb7d7e4b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-d9156c9d2aa06c45)
+
+running 1 test
+test test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.06s
+=== test @AC-041: pass (exit 0, 4.6s)
+
+=== test @AC-043: cargo test --all-targets ac_043__
+warning: function `test_ac_042__version_prints_name_version_and_spec_then_exits_zero` should have a snake case name
+ --> tests/cli.rs:7:4
+  |
+7 | fn test_ac_042__version_prints_name_version_and_spec_then_exits_zero() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_042_version_prints_name_version_and_spec_then_exits_zero`
+  |
+  = note: `#[warn(non_snake_case)]` on by default
+
+warning: function `test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one` should have a snake case name
+  --> tests/cli.rs:23:4
+   |
+23 | fn test_ac_041__no_arguments_prints_help_to_stderr_and_exits_one() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_041_no_arguments_prints_help_to_stderr_and_exits_one`
+
+warning: function `test_ac_043__invalid_platform_flag_exits_two` should have a snake case name
+  --> tests/cli.rs:34:4
+   |
+34 | fn test_ac_043__invalid_platform_flag_exits_two() {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `test_ac_043_invalid_platform_flag_exits_two`
+
+warning: `tldr` (test "cli") generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.01s
+     Running unittests src/lib.rs (target/debug/deps/tldr-e495e6b132fb4843)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/tldr-5372a9ceb7d7e4b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-d9156c9d2aa06c45)
+
+running 1 test
+test test_ac_043__invalid_platform_flag_exits_two ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.06s
+=== test @AC-043: pass (exit 0, 4.7s)

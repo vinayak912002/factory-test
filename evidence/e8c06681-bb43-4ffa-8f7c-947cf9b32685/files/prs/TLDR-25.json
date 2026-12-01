@@ -1,0 +1,277 @@
+{
+  "format": "factory-pull-request/1",
+  "kind": "pull_request",
+  "id": "TLDR-25",
+  "title": "TLDR-25 Page cache",
+  "body": "Story: TLDR-25\nRun: e8c06681-bb43-4ffa-8f7c-947cf9b32685\nAcceptance criteria: AC-033, AC-034, AC-048, AC-051, AC-055, AC-056, AC-001\n\nTasks:\n- TLDR-26: User and system cache (AC-033, AC-034, AC-048, AC-051, AC-055, AC-056)\n- TLDR-27: Cached lookup (AC-001, AC-033, AC-034, AC-048, AC-051, AC-055, AC-056)\n\nHandoff records: `docs/progress/TLDR-25.md`.\n\nOpened by the software factory. It merges this pull request only after the code review is clean, every test passes, and the traceability check passes.\n",
+  "base": "main",
+  "head": "story/TLDR-25-page-cache",
+  "head_sha": "0be1b78110abbc22643db973a74b46d355bb1e13",
+  "state": "closed",
+  "merged": true,
+  "created_at": "2026-12-01T12:49:11.148324+00:00",
+  "spec": {
+    "run_id": "e8c06681-bb43-4ffa-8f7c-947cf9b32685",
+    "story_key": "TLDR-25",
+    "summary": "Page cache",
+    "branch": "story/TLDR-25-page-cache",
+    "base": "main",
+    "ac_ids": [
+      "AC-033",
+      "AC-034",
+      "AC-048",
+      "AC-051",
+      "AC-055",
+      "AC-056",
+      "AC-001"
+    ],
+    "tasks": [
+      {
+        "key": "TLDR-26",
+        "summary": "User and system cache",
+        "ac_ids": [
+          "AC-033",
+          "AC-034",
+          "AC-048",
+          "AC-051",
+          "AC-055",
+          "AC-056"
+        ]
+      },
+      {
+        "key": "TLDR-27",
+        "summary": "Cached lookup",
+        "ac_ids": [
+          "AC-001",
+          "AC-033",
+          "AC-034",
+          "AC-048",
+          "AC-051",
+          "AC-055",
+          "AC-056"
+        ]
+      }
+    ]
+  },
+  "github": {
+    "repo": "vinayak912002/factory-test",
+    "number": 98,
+    "url": "https://github.com/vinayak912002/factory-test/pull/98"
+  },
+  "gate": {
+    "head": "0be1b78110abbc22643db973a74b46d355bb1e13",
+    "base": "ef69981ef45ca1a36bc578820ce027e22fc93767",
+    "ok": true,
+    "problems": [],
+    "review_round": 2,
+    "traceability": {
+      "story": "TLDR-25",
+      "base": "ef69981ef45ca1a36bc578820ce027e22fc93767",
+      "head": "0be1b78110abbc22643db973a74b46d355bb1e13",
+      "ok": true,
+      "passing_acs": [
+        "AC-033",
+        "AC-034",
+        "AC-048",
+        "AC-051",
+        "AC-055",
+        "AC-056",
+        "AC-001"
+      ],
+      "missing_acs": [],
+      "not_passing_acs": [],
+      "unlinked_commits": [],
+      "linked_commits": [
+        "80a7749c707bd3f58df84bc69767a78ea0d3e6f0",
+        "16bf47dc130251be17887f1246fdec36d45d6ded",
+        "a829f23acd3f9a0428920801b9ab9afa4bb4291a",
+        "7947bd72cfc605ad935363d1b36ae992d6773e44",
+        "ec38a75ad0b42565e3c6b2b1483b1fb678a2082b",
+        "63cd02db382ac06a902114338055d6c51f102934",
+        "4556341884d2f4723764fda6c6518815b355674e",
+        "3a8ec537a60233c774541320ef88fad05354c082",
+        "e6aca1e921f81fbb40b1ad6b55f8d625d8e45859",
+        "268add025f373debf52c75cb97498ebcd07b07d5",
+        "3f83b173d79e38d229a524887eef3125c620c481",
+        "bc7f476220ba727eb956d0e6289cab99b8bd4ac5",
+        "ff261435903b36bf5262fa3839602486b40f2df1",
+        "9ef7ffa0ed6227109201f9dd3b11182256b057a3",
+        "4d071feee346377c8a2e4beec3725f607316f473",
+        "f65405bcfe86ec690a85d33410bc6ca14336a4d3",
+        "7705ce1d4055b8758d6d82bc786ce57eec1d901b",
+        "538715352293d8f8864e3b566d7167994d52dae0",
+        "8eef305d9438fd53d6446da2a27305b53ee17d81",
+        "0be1b78110abbc22643db973a74b46d355bb1e13"
+      ],
+      "acs": [
+        {
+          "ac": "AC-033",
+          "status": "passing",
+          "test_files": [
+            "tests/cache_cli.rs",
+            "tests/cache_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-033",
+            "@AC-033:unit"
+          ],
+          "commits": [
+            "ec38a75ad0b42565e3c6b2b1483b1fb678a2082b",
+            "63cd02db382ac06a902114338055d6c51f102934",
+            "4556341884d2f4723764fda6c6518815b355674e",
+            "3a8ec537a60233c774541320ef88fad05354c082",
+            "268add025f373debf52c75cb97498ebcd07b07d5",
+            "3f83b173d79e38d229a524887eef3125c620c481",
+            "f65405bcfe86ec690a85d33410bc6ca14336a4d3",
+            "7705ce1d4055b8758d6d82bc786ce57eec1d901b"
+          ]
+        },
+        {
+          "ac": "AC-034",
+          "status": "passing",
+          "test_files": [
+            "tests/cache_cli.rs",
+            "tests/cache_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-034",
+            "@AC-034:unit"
+          ],
+          "commits": [
+            "ec38a75ad0b42565e3c6b2b1483b1fb678a2082b",
+            "63cd02db382ac06a902114338055d6c51f102934",
+            "4556341884d2f4723764fda6c6518815b355674e",
+            "3a8ec537a60233c774541320ef88fad05354c082",
+            "268add025f373debf52c75cb97498ebcd07b07d5",
+            "3f83b173d79e38d229a524887eef3125c620c481",
+            "f65405bcfe86ec690a85d33410bc6ca14336a4d3",
+            "7705ce1d4055b8758d6d82bc786ce57eec1d901b"
+          ]
+        },
+        {
+          "ac": "AC-048",
+          "status": "passing",
+          "test_files": [
+            "tests/cache_cli.rs",
+            "tests/cache_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-048",
+            "@AC-048:unit"
+          ],
+          "commits": [
+            "ec38a75ad0b42565e3c6b2b1483b1fb678a2082b",
+            "63cd02db382ac06a902114338055d6c51f102934",
+            "4556341884d2f4723764fda6c6518815b355674e",
+            "3a8ec537a60233c774541320ef88fad05354c082",
+            "268add025f373debf52c75cb97498ebcd07b07d5",
+            "3f83b173d79e38d229a524887eef3125c620c481",
+            "f65405bcfe86ec690a85d33410bc6ca14336a4d3",
+            "7705ce1d4055b8758d6d82bc786ce57eec1d901b"
+          ]
+        },
+        {
+          "ac": "AC-051",
+          "status": "passing",
+          "test_files": [
+            "tests/cache_cli.rs",
+            "tests/cache_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-051",
+            "@AC-051:unit"
+          ],
+          "commits": [
+            "ec38a75ad0b42565e3c6b2b1483b1fb678a2082b",
+            "63cd02db382ac06a902114338055d6c51f102934",
+            "4556341884d2f4723764fda6c6518815b355674e",
+            "3a8ec537a60233c774541320ef88fad05354c082",
+            "268add025f373debf52c75cb97498ebcd07b07d5",
+            "3f83b173d79e38d229a524887eef3125c620c481",
+            "f65405bcfe86ec690a85d33410bc6ca14336a4d3",
+            "7705ce1d4055b8758d6d82bc786ce57eec1d901b"
+          ]
+        },
+        {
+          "ac": "AC-055",
+          "status": "passing",
+          "test_files": [
+            "tests/cache_cli.rs",
+            "tests/cache_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-055",
+            "@AC-055:unit"
+          ],
+          "commits": [
+            "ec38a75ad0b42565e3c6b2b1483b1fb678a2082b",
+            "63cd02db382ac06a902114338055d6c51f102934",
+            "4556341884d2f4723764fda6c6518815b355674e",
+            "3a8ec537a60233c774541320ef88fad05354c082",
+            "268add025f373debf52c75cb97498ebcd07b07d5",
+            "3f83b173d79e38d229a524887eef3125c620c481",
+            "f65405bcfe86ec690a85d33410bc6ca14336a4d3",
+            "7705ce1d4055b8758d6d82bc786ce57eec1d901b"
+          ]
+        },
+        {
+          "ac": "AC-056",
+          "status": "passing",
+          "test_files": [
+            "tests/cache_cli.rs",
+            "tests/cache_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-056",
+            "@AC-056:unit"
+          ],
+          "commits": [
+            "ec38a75ad0b42565e3c6b2b1483b1fb678a2082b",
+            "63cd02db382ac06a902114338055d6c51f102934",
+            "4556341884d2f4723764fda6c6518815b355674e",
+            "3a8ec537a60233c774541320ef88fad05354c082",
+            "268add025f373debf52c75cb97498ebcd07b07d5",
+            "3f83b173d79e38d229a524887eef3125c620c481",
+            "f65405bcfe86ec690a85d33410bc6ca14336a4d3",
+            "7705ce1d4055b8758d6d82bc786ce57eec1d901b"
+          ]
+        },
+        {
+          "ac": "AC-001",
+          "status": "passing",
+          "test_files": [
+            "tests/cache_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-001"
+          ],
+          "commits": [
+            "3a8ec537a60233c774541320ef88fad05354c082",
+            "268add025f373debf52c75cb97498ebcd07b07d5",
+            "3f83b173d79e38d229a524887eef3125c620c481",
+            "f65405bcfe86ec690a85d33410bc6ca14336a4d3",
+            "7705ce1d4055b8758d6d82bc786ce57eec1d901b"
+          ]
+        }
+      ]
+    },
+    "tests": {
+      "@AC-033:unit": "pass",
+      "@AC-034:unit": "pass",
+      "@AC-048:unit": "pass",
+      "@AC-051:unit": "pass",
+      "@AC-055:unit": "pass",
+      "@AC-056:unit": "pass",
+      "@AC-001": "pass",
+      "@AC-033": "pass",
+      "@AC-034": "pass",
+      "@AC-048": "pass",
+      "@AC-051": "pass",
+      "@AC-055": "pass",
+      "@AC-056": "pass",
+      "suite": "pass"
+    }
+  },
+  "merged_at": "2026-12-01T12:52:05.199929+00:00",
+  "merge_commit": "1f861e8e7bad2e6b7cc33ea0c8e242f916ca4a1e"
+}

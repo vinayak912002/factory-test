@@ -1,0 +1,47 @@
+{
+  "schema": "factory-staging-deploy/1",
+  "runId": "e8c06681-bb43-4ffa-8f7c-947cf9b32685",
+  "deploy": 1,
+  "commit": "1fa004a99608d4ad30c62ac4ea98295935db3a6b",
+  "digest": "1fa004a99608d4ad30c62ac4ea98295935db3a6b",
+  "digestSource": "command",
+  "status": "deployed",
+  "health": [],
+  "steps": [
+    {
+      "name": "build",
+      "command": "cargo build --release",
+      "result": "pass",
+      "exitCode": 0,
+      "seconds": 56.984,
+      "timedOut": false
+    },
+    {
+      "name": "smoke",
+      "command": "./target/release/tldr --version",
+      "result": "pass",
+      "exitCode": 0,
+      "seconds": 0.734,
+      "timedOut": false
+    },
+    {
+      "name": "serve",
+      "command": "python3 -m http.server 8000 --bind 0.0.0.0 --directory /workspace/target/release",
+      "result": "pass",
+      "exitCode": 0,
+      "seconds": 0.437,
+      "timedOut": false
+    },
+    {
+      "name": "ready",
+      "command": "python3 -c \"import urllib.request; urllib.request.urlopen('http://tldr-staging:8000/tldr', timeout=5).read(1)\"",
+      "result": "pass",
+      "exitCode": 0,
+      "seconds": 0.797,
+      "timedOut": false
+    }
+  ],
+  "log": "deploy-1.log",
+  "startedAt": "2026-12-01T17:53:55.696376+00:00",
+  "finishedAt": "2026-12-01T17:54:57.085380+00:00"
+}

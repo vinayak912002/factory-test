@@ -1,0 +1,182 @@
+{
+  "format": "factory-pull-request/1",
+  "kind": "pull_request",
+  "id": "TLDR-21",
+  "title": "TLDR-21 Colour and option-form settings",
+  "body": "Story: TLDR-21\nRun: e8c06681-bb43-4ffa-8f7c-947cf9b32685\nAcceptance criteria: AC-024, AC-025, AC-027, AC-028, AC-029, AC-030\n\nTasks:\n- TLDR-22: Colour settings from TLDR_COLOR_* (AC-024, AC-025)\n- TLDR-23: Option-form display modes (AC-027, AC-028, AC-029, AC-030)\n\nHandoff records: `docs/progress/TLDR-21.md`.\n\nOpened by the software factory. It merges this pull request only after the code review is clean, every test passes, and the traceability check passes.\n",
+  "base": "main",
+  "head": "story/TLDR-21-colour-and-option-form-settings",
+  "head_sha": "0160641de633abe80444bdc7f8042d75b8dd422a",
+  "state": "closed",
+  "merged": true,
+  "created_at": "2026-12-01T05:00:53.783756+00:00",
+  "spec": {
+    "run_id": "e8c06681-bb43-4ffa-8f7c-947cf9b32685",
+    "story_key": "TLDR-21",
+    "summary": "Colour and option-form settings",
+    "branch": "story/TLDR-21-colour-and-option-form-settings",
+    "base": "main",
+    "ac_ids": [
+      "AC-024",
+      "AC-025",
+      "AC-027",
+      "AC-028",
+      "AC-029",
+      "AC-030"
+    ],
+    "tasks": [
+      {
+        "key": "TLDR-22",
+        "summary": "Colour settings from TLDR_COLOR_*",
+        "ac_ids": [
+          "AC-024",
+          "AC-025"
+        ]
+      },
+      {
+        "key": "TLDR-23",
+        "summary": "Option-form display modes",
+        "ac_ids": [
+          "AC-027",
+          "AC-028",
+          "AC-029",
+          "AC-030"
+        ]
+      }
+    ]
+  },
+  "github": {
+    "repo": "vinayak912002/factory-test",
+    "number": 79,
+    "url": "https://github.com/vinayak912002/factory-test/pull/79"
+  },
+  "gate": {
+    "head": "0160641de633abe80444bdc7f8042d75b8dd422a",
+    "base": "55e0ff8e8e5c8b9ffe4e15298581a03eb1e673ea",
+    "ok": true,
+    "problems": [],
+    "review_round": 1,
+    "traceability": {
+      "story": "TLDR-21",
+      "base": "55e0ff8e8e5c8b9ffe4e15298581a03eb1e673ea",
+      "head": "0160641de633abe80444bdc7f8042d75b8dd422a",
+      "ok": true,
+      "passing_acs": [
+        "AC-024",
+        "AC-025",
+        "AC-027",
+        "AC-028",
+        "AC-029",
+        "AC-030"
+      ],
+      "missing_acs": [],
+      "not_passing_acs": [],
+      "unlinked_commits": [],
+      "linked_commits": [
+        "df5bbeb65b217156add93983c9fe397e0f38bd19",
+        "dc2627343a232b5464623b8bbc21a509a1fb6167",
+        "7e2312b1b940a45a40f15cf0be689fa98ea4c686",
+        "a3898ac96396ab2c5bd3fa377406252ef38cf128",
+        "fe4ac6e2d1fb53e021093055b75845dc288b4ea5",
+        "2246ccb4182b9b8ac243b97a6c4398e73a344de8",
+        "d13a5c8df413b84372272f59f38394a342eb914d",
+        "ba1c01b9dbba00f8730e90c41ee89354932fa8ef",
+        "0160641de633abe80444bdc7f8042d75b8dd422a"
+      ],
+      "acs": [
+        {
+          "ac": "AC-024",
+          "status": "passing",
+          "test_files": [
+            "tests/render_colour_env_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-024"
+          ],
+          "commits": [
+            "d13a5c8df413b84372272f59f38394a342eb914d"
+          ]
+        },
+        {
+          "ac": "AC-025",
+          "status": "passing",
+          "test_files": [
+            "tests/render_colour_env_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-025"
+          ],
+          "commits": [
+            "d13a5c8df413b84372272f59f38394a342eb914d"
+          ]
+        },
+        {
+          "ac": "AC-027",
+          "status": "passing",
+          "test_files": [
+            "tests/render_options_cli.rs",
+            "tests/render_options_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-027"
+          ],
+          "commits": [
+            "ba1c01b9dbba00f8730e90c41ee89354932fa8ef"
+          ]
+        },
+        {
+          "ac": "AC-028",
+          "status": "passing",
+          "test_files": [
+            "tests/render_options_cli.rs",
+            "tests/render_options_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-028"
+          ],
+          "commits": [
+            "ba1c01b9dbba00f8730e90c41ee89354932fa8ef"
+          ]
+        },
+        {
+          "ac": "AC-029",
+          "status": "passing",
+          "test_files": [
+            "tests/render_options_cli.rs",
+            "tests/render_options_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-029"
+          ],
+          "commits": [
+            "ba1c01b9dbba00f8730e90c41ee89354932fa8ef"
+          ]
+        },
+        {
+          "ac": "AC-030",
+          "status": "passing",
+          "test_files": [
+            "tests/render_options_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-030"
+          ],
+          "commits": [
+            "ba1c01b9dbba00f8730e90c41ee89354932fa8ef"
+          ]
+        }
+      ]
+    },
+    "tests": {
+      "@AC-024": "pass",
+      "@AC-025": "pass",
+      "@AC-027": "pass",
+      "@AC-028": "pass",
+      "@AC-029": "pass",
+      "@AC-030": "pass",
+      "suite": "pass"
+    }
+  },
+  "merged_at": "2026-12-01T05:02:23.078246+00:00",
+  "merge_commit": "d9a88d73bc1e198bc1c55a818da507f589acc000"
+}

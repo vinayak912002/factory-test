@@ -1,0 +1,229 @@
+{
+  "format": "factory-pull-request/1",
+  "kind": "pull_request",
+  "id": "TLDR-11",
+  "title": "TLDR-11 Platform selection",
+  "body": "Story: TLDR-11\nRun: e8c06681-bb43-4ffa-8f7c-947cf9b32685\nAcceptance criteria: AC-017, AC-018, AC-019, AC-003, AC-004, AC-045, AC-046\n\nTasks:\n- TLDR-12: Platform resolution (AC-017, AC-018, AC-019)\n- TLDR-13: Multi-platform lookup and platform notes (AC-003, AC-004, AC-017, AC-018, AC-019, AC-045, AC-046)\n\nHandoff records: `docs/progress/TLDR-11.md`.\n\nOpened by the software factory. It merges this pull request only after the code review is clean, every test passes, and the traceability check passes.\n",
+  "base": "main",
+  "head": "story/TLDR-11-platform-selection",
+  "head_sha": "cf0989a303f06b9d3e53a853b0999f6ce1cd76c4",
+  "state": "closed",
+  "merged": true,
+  "created_at": "2026-12-01T06:26:21.179595+00:00",
+  "spec": {
+    "run_id": "e8c06681-bb43-4ffa-8f7c-947cf9b32685",
+    "story_key": "TLDR-11",
+    "summary": "Platform selection",
+    "branch": "story/TLDR-11-platform-selection",
+    "base": "main",
+    "ac_ids": [
+      "AC-017",
+      "AC-018",
+      "AC-019",
+      "AC-003",
+      "AC-004",
+      "AC-045",
+      "AC-046"
+    ],
+    "tasks": [
+      {
+        "key": "TLDR-12",
+        "summary": "Platform resolution",
+        "ac_ids": [
+          "AC-017",
+          "AC-018",
+          "AC-019"
+        ]
+      },
+      {
+        "key": "TLDR-13",
+        "summary": "Multi-platform lookup and platform notes",
+        "ac_ids": [
+          "AC-003",
+          "AC-004",
+          "AC-017",
+          "AC-018",
+          "AC-019",
+          "AC-045",
+          "AC-046"
+        ]
+      }
+    ]
+  },
+  "github": {
+    "repo": "vinayak912002/factory-test",
+    "number": 82,
+    "url": "https://github.com/vinayak912002/factory-test/pull/82"
+  },
+  "gate": {
+    "head": "cf0989a303f06b9d3e53a853b0999f6ce1cd76c4",
+    "base": "d9a88d73bc1e198bc1c55a818da507f589acc000",
+    "ok": true,
+    "problems": [],
+    "review_round": 9,
+    "traceability": {
+      "story": "TLDR-11",
+      "base": "d9a88d73bc1e198bc1c55a818da507f589acc000",
+      "head": "cf0989a303f06b9d3e53a853b0999f6ce1cd76c4",
+      "ok": true,
+      "passing_acs": [
+        "AC-017",
+        "AC-018",
+        "AC-019",
+        "AC-003",
+        "AC-004",
+        "AC-045",
+        "AC-046"
+      ],
+      "missing_acs": [],
+      "not_passing_acs": [],
+      "unlinked_commits": [],
+      "linked_commits": [
+        "e5ad9232b945d91356f05cf035c311e2584797a8",
+        "67b5691ff2fa6ea724aafcfc572c12693a979c38",
+        "43c3b8031b0a463e837952c2e8dbb1018f28573d",
+        "e7b0dd306d5c3e4493c5aa852d43a0dbea7ffa1c",
+        "9d42ebf701f3c5e90a15545dde8bbc705a85fecb",
+        "216ab5c1b5c7617b9991fee745f9835a7e9e8d42",
+        "d3ae3c87cfdcb45445a42836e04bff0b3b843ee7",
+        "8b26b45dda6a0f9b81e58de390a6921c347cfa51",
+        "02f7ffd8138ef9321e685a884b9e016b90941d76",
+        "f75967c34f375a4b251cf25574540df472403263",
+        "9646d9d0f5a05f086c8a3800482209a349a1b03a",
+        "4ad7c2390825ced763dac03f2c21981493cd370d",
+        "c63e473ba7a8170aaefdd0d0bb738e7b6ecabcab",
+        "424c5d02d005220f56e5c4257b41ed1103896e0c",
+        "e1a23082c7d39efdb0d72cb9a6e7bec9801eb3d4",
+        "f6841e811fe32670dff128c7248e0a0be3040e4e",
+        "be14d8ea72f38132873f77ef3e1927186df0ff44",
+        "f3b796ccd7b512e10e6fd140ec54c84235b90e6c",
+        "ceabe2b3fe01b85acebc4f673a2c9f522043bdf6",
+        "cf0989a303f06b9d3e53a853b0999f6ce1cd76c4"
+      ],
+      "acs": [
+        {
+          "ac": "AC-017",
+          "status": "passing",
+          "test_files": [
+            "tests/platform_cli.rs",
+            "tests/platform_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-017",
+            "@AC-017:unit"
+          ],
+          "commits": [
+            "43c3b8031b0a463e837952c2e8dbb1018f28573d",
+            "e7b0dd306d5c3e4493c5aa852d43a0dbea7ffa1c",
+            "9d42ebf701f3c5e90a15545dde8bbc705a85fecb"
+          ]
+        },
+        {
+          "ac": "AC-018",
+          "status": "passing",
+          "test_files": [
+            "tests/platform_cli.rs",
+            "tests/platform_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-018",
+            "@AC-018:unit"
+          ],
+          "commits": [
+            "43c3b8031b0a463e837952c2e8dbb1018f28573d",
+            "e7b0dd306d5c3e4493c5aa852d43a0dbea7ffa1c",
+            "9d42ebf701f3c5e90a15545dde8bbc705a85fecb"
+          ]
+        },
+        {
+          "ac": "AC-019",
+          "status": "passing",
+          "test_files": [
+            "tests/platform_cli.rs",
+            "tests/platform_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-019",
+            "@AC-019:unit"
+          ],
+          "commits": [
+            "43c3b8031b0a463e837952c2e8dbb1018f28573d",
+            "e7b0dd306d5c3e4493c5aa852d43a0dbea7ffa1c",
+            "9d42ebf701f3c5e90a15545dde8bbc705a85fecb"
+          ]
+        },
+        {
+          "ac": "AC-003",
+          "status": "passing",
+          "test_files": [
+            "tests/platform_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-003"
+          ],
+          "commits": [
+            "e7b0dd306d5c3e4493c5aa852d43a0dbea7ffa1c",
+            "9d42ebf701f3c5e90a15545dde8bbc705a85fecb"
+          ]
+        },
+        {
+          "ac": "AC-004",
+          "status": "passing",
+          "test_files": [
+            "tests/platform_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-004"
+          ],
+          "commits": [
+            "e7b0dd306d5c3e4493c5aa852d43a0dbea7ffa1c",
+            "9d42ebf701f3c5e90a15545dde8bbc705a85fecb"
+          ]
+        },
+        {
+          "ac": "AC-045",
+          "status": "passing",
+          "test_files": [
+            "tests/platform_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-045"
+          ],
+          "commits": [
+            "e7b0dd306d5c3e4493c5aa852d43a0dbea7ffa1c",
+            "9d42ebf701f3c5e90a15545dde8bbc705a85fecb"
+          ]
+        },
+        {
+          "ac": "AC-046",
+          "status": "passing",
+          "test_files": [
+            "tests/platform_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-046"
+          ],
+          "commits": [
+            "e7b0dd306d5c3e4493c5aa852d43a0dbea7ffa1c",
+            "9d42ebf701f3c5e90a15545dde8bbc705a85fecb"
+          ]
+        }
+      ]
+    },
+    "tests": {
+      "@AC-017:unit": "pass",
+      "@AC-018:unit": "pass",
+      "@AC-019:unit": "pass",
+      "@AC-003": "pass",
+      "@AC-004": "pass",
+      "@AC-017": "pass",
+      "@AC-018": "pass",
+      "@AC-019": "pass",
+      "@AC-045": "pass",
+      "@AC-046": "pass",
+      "suite": "pass"
+    }
+  },
+  "merged_at": "2026-12-01T07:31:48.202666+00:00",
+  "merge_commit": "8c532e1f51c7c0bd9f6e6b3136094c9878b285b0"
+}

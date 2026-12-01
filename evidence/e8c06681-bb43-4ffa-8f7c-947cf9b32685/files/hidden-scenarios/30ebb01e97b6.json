@@ -1,0 +1,86 @@
+{
+  "format": "factory-hidden-scenarios/1",
+  "label": "30ebb01e97b6",
+  "passed": true,
+  "scenarios": [
+    {
+      "hs_id": "HS-01",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-02",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-03",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-04",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-05",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-06",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-07",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-08",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-09",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-10",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-11",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "hs_id": "HS-12",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "reopened": {
+    "ac_ids": [],
+    "stories": [],
+    "skipped": [],
+    "unmapped_acs": []
+  }
+}

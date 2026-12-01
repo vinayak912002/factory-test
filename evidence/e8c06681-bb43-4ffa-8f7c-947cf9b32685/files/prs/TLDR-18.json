@@ -1,0 +1,286 @@
+{
+  "format": "factory-pull-request/1",
+  "kind": "pull_request",
+  "id": "TLDR-18",
+  "title": "TLDR-18 Render pages",
+  "body": "Story: TLDR-18\nRun: e8c06681-bb43-4ffa-8f7c-947cf9b32685\nAcceptance criteria: AC-016, AC-023, AC-026, AC-031, AC-032, AC-052, AC-014, AC-015, AC-047\n\nTasks:\n- TLDR-19: Page renderer with default styling (AC-016, AC-023, AC-026, AC-031, AC-032, AC-052)\n- TLDR-20: Styled output, --render, --markdown, and -c (AC-014, AC-015, AC-016, AC-023, AC-026, AC-031, AC-032, AC-047, AC-052)\n\nHandoff records: `docs/progress/TLDR-18.md`.\n\nOpened by the software factory. It merges this pull request only after the code review is clean, every test passes, and the traceability check passes.\n",
+  "base": "main",
+  "head": "story/TLDR-18-render-pages",
+  "head_sha": "c0a4e352066a599e38729d392fe33a439221693b",
+  "state": "closed",
+  "merged": true,
+  "created_at": "2026-11-30T18:49:22.838561+00:00",
+  "spec": {
+    "run_id": "e8c06681-bb43-4ffa-8f7c-947cf9b32685",
+    "story_key": "TLDR-18",
+    "summary": "Render pages",
+    "branch": "story/TLDR-18-render-pages",
+    "base": "main",
+    "ac_ids": [
+      "AC-016",
+      "AC-023",
+      "AC-026",
+      "AC-031",
+      "AC-032",
+      "AC-052",
+      "AC-014",
+      "AC-015",
+      "AC-047"
+    ],
+    "tasks": [
+      {
+        "key": "TLDR-19",
+        "summary": "Page renderer with default styling",
+        "ac_ids": [
+          "AC-016",
+          "AC-023",
+          "AC-026",
+          "AC-031",
+          "AC-032",
+          "AC-052"
+        ]
+      },
+      {
+        "key": "TLDR-20",
+        "summary": "Styled output, --render, --markdown, and -c",
+        "ac_ids": [
+          "AC-014",
+          "AC-015",
+          "AC-016",
+          "AC-023",
+          "AC-026",
+          "AC-031",
+          "AC-032",
+          "AC-047",
+          "AC-052"
+        ]
+      }
+    ]
+  },
+  "github": {
+    "repo": "vinayak912002/factory-test",
+    "number": 74,
+    "url": "https://github.com/vinayak912002/factory-test/pull/74"
+  },
+  "gate": {
+    "head": "c0a4e352066a599e38729d392fe33a439221693b",
+    "base": "05574de15881f8af0bd6865a60224aaa50f44154",
+    "ok": true,
+    "problems": [],
+    "review_round": 2,
+    "traceability": {
+      "story": "TLDR-18",
+      "base": "05574de15881f8af0bd6865a60224aaa50f44154",
+      "head": "c0a4e352066a599e38729d392fe33a439221693b",
+      "ok": true,
+      "passing_acs": [
+        "AC-016",
+        "AC-023",
+        "AC-026",
+        "AC-031",
+        "AC-032",
+        "AC-052",
+        "AC-014",
+        "AC-015",
+        "AC-047"
+      ],
+      "missing_acs": [],
+      "not_passing_acs": [],
+      "unlinked_commits": [],
+      "linked_commits": [
+        "e3a770b878f7fccf38ce1d263d495b48666cf925",
+        "33ea7cf6af311c54ba0379062718daa601e6dfc8",
+        "d7596762b0d6e1a6f42aaaabe509085956caa282",
+        "9de73235cd6a14b86c04cc70fedadf7bd2e757d9",
+        "3b8406a390a45e9b32e76196e5b38f6056175276",
+        "bfdb7bfb9d82d2463a195decf6c7dd17768da376",
+        "50cdafef149c56cf81f2660e919e434c4634353f",
+        "fb3a71938abf11963cd746f3b6ae1be574cfe55b",
+        "d133187152ad4e7ad00c885264d8a3d618340e2e",
+        "314785f4a58bb50815f37d2ce6237496261d71b4",
+        "2f841ac05071ae643c16bab85fec2e4fcffeb5b1",
+        "e4276541c4e7b279c4a1610daf56a49c57dd3d80",
+        "dbf2d951c0279f388a50459c959cd9de608547a5",
+        "c0a4e352066a599e38729d392fe33a439221693b"
+      ],
+      "acs": [
+        {
+          "ac": "AC-016",
+          "status": "passing",
+          "test_files": [
+            "tests/render_cli.rs",
+            "tests/render_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-016",
+            "@AC-016:unit"
+          ],
+          "commits": [
+            "fb3a71938abf11963cd746f3b6ae1be574cfe55b",
+            "d133187152ad4e7ad00c885264d8a3d618340e2e",
+            "314785f4a58bb50815f37d2ce6237496261d71b4",
+            "2f841ac05071ae643c16bab85fec2e4fcffeb5b1",
+            "e4276541c4e7b279c4a1610daf56a49c57dd3d80"
+          ]
+        },
+        {
+          "ac": "AC-023",
+          "status": "passing",
+          "test_files": [
+            "tests/render_cli.rs",
+            "tests/render_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-023",
+            "@AC-023:unit"
+          ],
+          "commits": [
+            "fb3a71938abf11963cd746f3b6ae1be574cfe55b",
+            "d133187152ad4e7ad00c885264d8a3d618340e2e",
+            "314785f4a58bb50815f37d2ce6237496261d71b4",
+            "2f841ac05071ae643c16bab85fec2e4fcffeb5b1",
+            "e4276541c4e7b279c4a1610daf56a49c57dd3d80"
+          ]
+        },
+        {
+          "ac": "AC-026",
+          "status": "passing",
+          "test_files": [
+            "tests/render_cli.rs",
+            "tests/render_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-026",
+            "@AC-026:unit"
+          ],
+          "commits": [
+            "fb3a71938abf11963cd746f3b6ae1be574cfe55b",
+            "d133187152ad4e7ad00c885264d8a3d618340e2e",
+            "314785f4a58bb50815f37d2ce6237496261d71b4",
+            "2f841ac05071ae643c16bab85fec2e4fcffeb5b1",
+            "e4276541c4e7b279c4a1610daf56a49c57dd3d80"
+          ]
+        },
+        {
+          "ac": "AC-031",
+          "status": "passing",
+          "test_files": [
+            "tests/render_cli.rs",
+            "tests/render_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-031",
+            "@AC-031:unit"
+          ],
+          "commits": [
+            "fb3a71938abf11963cd746f3b6ae1be574cfe55b",
+            "d133187152ad4e7ad00c885264d8a3d618340e2e",
+            "314785f4a58bb50815f37d2ce6237496261d71b4",
+            "2f841ac05071ae643c16bab85fec2e4fcffeb5b1",
+            "e4276541c4e7b279c4a1610daf56a49c57dd3d80"
+          ]
+        },
+        {
+          "ac": "AC-032",
+          "status": "passing",
+          "test_files": [
+            "tests/render_cli.rs",
+            "tests/render_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-032",
+            "@AC-032:unit"
+          ],
+          "commits": [
+            "fb3a71938abf11963cd746f3b6ae1be574cfe55b",
+            "d133187152ad4e7ad00c885264d8a3d618340e2e",
+            "314785f4a58bb50815f37d2ce6237496261d71b4",
+            "2f841ac05071ae643c16bab85fec2e4fcffeb5b1",
+            "e4276541c4e7b279c4a1610daf56a49c57dd3d80"
+          ]
+        },
+        {
+          "ac": "AC-052",
+          "status": "passing",
+          "test_files": [
+            "tests/render_cli.rs",
+            "tests/render_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-052",
+            "@AC-052:unit"
+          ],
+          "commits": [
+            "fb3a71938abf11963cd746f3b6ae1be574cfe55b",
+            "d133187152ad4e7ad00c885264d8a3d618340e2e",
+            "314785f4a58bb50815f37d2ce6237496261d71b4",
+            "2f841ac05071ae643c16bab85fec2e4fcffeb5b1",
+            "e4276541c4e7b279c4a1610daf56a49c57dd3d80"
+          ]
+        },
+        {
+          "ac": "AC-014",
+          "status": "passing",
+          "test_files": [
+            "tests/render_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-014"
+          ],
+          "commits": [
+            "2f841ac05071ae643c16bab85fec2e4fcffeb5b1",
+            "e4276541c4e7b279c4a1610daf56a49c57dd3d80"
+          ]
+        },
+        {
+          "ac": "AC-015",
+          "status": "passing",
+          "test_files": [
+            "tests/render_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-015"
+          ],
+          "commits": [
+            "2f841ac05071ae643c16bab85fec2e4fcffeb5b1",
+            "e4276541c4e7b279c4a1610daf56a49c57dd3d80"
+          ]
+        },
+        {
+          "ac": "AC-047",
+          "status": "passing",
+          "test_files": [
+            "tests/render_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-047"
+          ],
+          "commits": [
+            "2f841ac05071ae643c16bab85fec2e4fcffeb5b1",
+            "e4276541c4e7b279c4a1610daf56a49c57dd3d80"
+          ]
+        }
+      ]
+    },
+    "tests": {
+      "@AC-016:unit": "pass",
+      "@AC-023:unit": "pass",
+      "@AC-026:unit": "pass",
+      "@AC-031:unit": "pass",
+      "@AC-032:unit": "pass",
+      "@AC-052:unit": "pass",
+      "@AC-014": "pass",
+      "@AC-015": "pass",
+      "@AC-016": "pass",
+      "@AC-023": "pass",
+      "@AC-026": "pass",
+      "@AC-031": "pass",
+      "@AC-032": "pass",
+      "@AC-047": "pass",
+      "@AC-052": "pass",
+      "suite": "pass"
+    }
+  },
+  "merged_at": "2026-11-30T18:52:30.188148+00:00",
+  "merge_commit": "55e0ff8e8e5c8b9ffe4e15298581a03eb1e673ea"
+}

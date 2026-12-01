@@ -1,0 +1,236 @@
+{
+  "format": "factory-pull-request/1",
+  "kind": "pull_request",
+  "id": "TLDR-28",
+  "title": "TLDR-28 Cache update and clearing",
+  "body": "Story: TLDR-28\nRun: e8c06681-bb43-4ffa-8f7c-947cf9b32685\nAcceptance criteria: AC-006, AC-007, AC-053, AC-054, AC-008, AC-009, AC-049\n\nTasks:\n- TLDR-29: Download and extract page bundles (AC-006, AC-007, AC-053, AC-054)\n- TLDR-30: Clear the cache (AC-008, AC-009)\n- TLDR-31: --update and --update with a command (AC-006, AC-007, AC-049, AC-053, AC-054)\n\nHandoff records: `docs/progress/TLDR-28.md`.\n\nOpened by the software factory. It merges this pull request only after the code review is clean, every test passes, and the traceability check passes.\n",
+  "base": "main",
+  "head": "story/TLDR-28-cache-update-and-clearing",
+  "head_sha": "5e45f880ea80d7e45eb17e47aedf182e12fc3f99",
+  "state": "closed",
+  "merged": true,
+  "created_at": "2026-12-01T15:52:53.366487+00:00",
+  "spec": {
+    "run_id": "e8c06681-bb43-4ffa-8f7c-947cf9b32685",
+    "story_key": "TLDR-28",
+    "summary": "Cache update and clearing",
+    "branch": "story/TLDR-28-cache-update-and-clearing",
+    "base": "main",
+    "ac_ids": [
+      "AC-006",
+      "AC-007",
+      "AC-053",
+      "AC-054",
+      "AC-008",
+      "AC-009",
+      "AC-049"
+    ],
+    "tasks": [
+      {
+        "key": "TLDR-29",
+        "summary": "Download and extract page bundles",
+        "ac_ids": [
+          "AC-006",
+          "AC-007",
+          "AC-053",
+          "AC-054"
+        ]
+      },
+      {
+        "key": "TLDR-30",
+        "summary": "Clear the cache",
+        "ac_ids": [
+          "AC-008",
+          "AC-009"
+        ]
+      },
+      {
+        "key": "TLDR-31",
+        "summary": "--update and --update with a command",
+        "ac_ids": [
+          "AC-006",
+          "AC-007",
+          "AC-049",
+          "AC-053",
+          "AC-054"
+        ]
+      }
+    ]
+  },
+  "github": {
+    "repo": "vinayak912002/factory-test",
+    "number": 108,
+    "url": "https://github.com/vinayak912002/factory-test/pull/108"
+  },
+  "gate": {
+    "head": "5e45f880ea80d7e45eb17e47aedf182e12fc3f99",
+    "base": "1f861e8e7bad2e6b7cc33ea0c8e242f916ca4a1e",
+    "ok": true,
+    "problems": [],
+    "review_round": 1,
+    "traceability": {
+      "story": "TLDR-28",
+      "base": "1f861e8e7bad2e6b7cc33ea0c8e242f916ca4a1e",
+      "head": "5e45f880ea80d7e45eb17e47aedf182e12fc3f99",
+      "ok": true,
+      "passing_acs": [
+        "AC-006",
+        "AC-007",
+        "AC-053",
+        "AC-054",
+        "AC-008",
+        "AC-009",
+        "AC-049"
+      ],
+      "missing_acs": [],
+      "not_passing_acs": [],
+      "unlinked_commits": [],
+      "linked_commits": [
+        "ba2e14db736a2cf577a53599176b7935aa81b92a",
+        "cdc8ffe2bc26406ba4c312a7a36d836fed00af66",
+        "dc82d57654b39678ca5987e141041d93be928d14",
+        "50b90608a2b3eb4ccd1cbee3fbbd238585c36a84",
+        "d07dd3ba2d7d12cec9e868364a6bc3d16eee6434",
+        "48fdfcc017b10640735fce83096e761fc87a9026",
+        "90dfe3bf1e4672856877c579605347be5e20d4a2",
+        "e75138e0b011e26c0c9e5cd77cf0f2e176e0279d",
+        "8f830649f6464775948a18fe8b9297a32778c54b",
+        "05c7ff8d8028fa92a81a8435614a18d2315b64f3",
+        "196acbb6b44a7dd04f5c68873b8eaa9494aab30d",
+        "e4b37454d40520e39c1c761da012dded83b15cb7",
+        "2fdc0079b42deecd6945736c7589b6e8ffe34af5",
+        "45cd7c2248fa92f49909c741d357f82988dfa91e",
+        "2505c6a97b281f167d4b78a25e73b2c02b777a23",
+        "5e45f880ea80d7e45eb17e47aedf182e12fc3f99"
+      ],
+      "acs": [
+        {
+          "ac": "AC-006",
+          "status": "passing",
+          "test_files": [
+            "tests/update_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-006"
+          ],
+          "commits": [
+            "50b90608a2b3eb4ccd1cbee3fbbd238585c36a84",
+            "d07dd3ba2d7d12cec9e868364a6bc3d16eee6434",
+            "48fdfcc017b10640735fce83096e761fc87a9026",
+            "2505c6a97b281f167d4b78a25e73b2c02b777a23"
+          ]
+        },
+        {
+          "ac": "AC-007",
+          "status": "passing",
+          "test_files": [
+            "tests/update_cache_unit.rs",
+            "tests/update_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-007",
+            "@AC-007:unit"
+          ],
+          "commits": [
+            "50b90608a2b3eb4ccd1cbee3fbbd238585c36a84",
+            "d07dd3ba2d7d12cec9e868364a6bc3d16eee6434",
+            "48fdfcc017b10640735fce83096e761fc87a9026",
+            "2505c6a97b281f167d4b78a25e73b2c02b777a23"
+          ]
+        },
+        {
+          "ac": "AC-053",
+          "status": "passing",
+          "test_files": [
+            "tests/download_bundle_unit.rs",
+            "tests/update_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-053",
+            "@AC-053:unit"
+          ],
+          "commits": [
+            "50b90608a2b3eb4ccd1cbee3fbbd238585c36a84",
+            "d07dd3ba2d7d12cec9e868364a6bc3d16eee6434",
+            "48fdfcc017b10640735fce83096e761fc87a9026",
+            "2505c6a97b281f167d4b78a25e73b2c02b777a23"
+          ]
+        },
+        {
+          "ac": "AC-054",
+          "status": "passing",
+          "test_files": [
+            "tests/extract_bundle_unit.rs",
+            "tests/update_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-054",
+            "@AC-054:unit"
+          ],
+          "commits": [
+            "50b90608a2b3eb4ccd1cbee3fbbd238585c36a84",
+            "d07dd3ba2d7d12cec9e868364a6bc3d16eee6434",
+            "48fdfcc017b10640735fce83096e761fc87a9026",
+            "2505c6a97b281f167d4b78a25e73b2c02b777a23"
+          ]
+        },
+        {
+          "ac": "AC-008",
+          "status": "passing",
+          "test_files": [
+            "tests/clear_cache_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-008"
+          ],
+          "commits": [
+            "05c7ff8d8028fa92a81a8435614a18d2315b64f3",
+            "45cd7c2248fa92f49909c741d357f82988dfa91e"
+          ]
+        },
+        {
+          "ac": "AC-009",
+          "status": "passing",
+          "test_files": [
+            "tests/clear_cache_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-009"
+          ],
+          "commits": [
+            "05c7ff8d8028fa92a81a8435614a18d2315b64f3",
+            "45cd7c2248fa92f49909c741d357f82988dfa91e"
+          ]
+        },
+        {
+          "ac": "AC-049",
+          "status": "passing",
+          "test_files": [
+            "tests/update_cli.rs"
+          ],
+          "passing_tests": [
+            "@AC-049"
+          ],
+          "commits": [
+            "2505c6a97b281f167d4b78a25e73b2c02b777a23"
+          ]
+        }
+      ]
+    },
+    "tests": {
+      "@AC-007:unit": "pass",
+      "@AC-053:unit": "pass",
+      "@AC-054:unit": "pass",
+      "@AC-008": "pass",
+      "@AC-009": "pass",
+      "@AC-006": "pass",
+      "@AC-007": "pass",
+      "@AC-049": "pass",
+      "@AC-053": "pass",
+      "@AC-054": "pass",
+      "suite": "pass"
+    }
+  },
+  "merged_at": "2026-12-01T15:55:18.879418+00:00",
+  "merge_commit": "769010ff671121c797e79dad9acfaa69933c48f7"
+}

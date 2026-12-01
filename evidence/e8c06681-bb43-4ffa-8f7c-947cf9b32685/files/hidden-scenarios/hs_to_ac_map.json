@@ -1,0 +1,142 @@
+{
+  "format": "factory-hs-ac-map/1",
+  "run_id": "e8c06681-bb43-4ffa-8f7c-947cf9b32685",
+  "pack_sha": "95ed12b2026b77d49922ddfb08b25278f86b931908fc70a38ab7ed1bb8b7cfca",
+  "scenarios": {
+    "HS-01": {
+      "acs": [
+        "AC-053",
+        "AC-006"
+      ],
+      "tests": [
+        {
+          "file": "test_update_hs.py",
+          "name": "test_hs_01_update_skips_language_without_bundle"
+        }
+      ]
+    },
+    "HS-02": {
+      "acs": [
+        "AC-021",
+        "AC-020"
+      ],
+      "tests": [
+        {
+          "file": "test_lookup_hs.py",
+          "name": "test_hs_02_language_list_order_without_tldr_language"
+        }
+      ]
+    },
+    "HS-03": {
+      "acs": [
+        "AC-051"
+      ],
+      "tests": [
+        {
+          "file": "test_cache_hs.py",
+          "name": "test_hs_03_damaged_cache_entry_refetched"
+        }
+      ]
+    },
+    "HS-04": {
+      "acs": [
+        "AC-002"
+      ],
+      "tests": [
+        {
+          "file": "test_lookup_hs.py",
+          "name": "test_hs_04_hyphenated_argument_matches_words"
+        }
+      ]
+    },
+    "HS-05": {
+      "acs": [
+        "AC-055"
+      ],
+      "tests": [
+        {
+          "file": "test_cache_hs.py",
+          "name": "test_hs_05_unwritable_cache_still_renders"
+        }
+      ]
+    },
+    "HS-06": {
+      "acs": [
+        "AC-012"
+      ],
+      "tests": [
+        {
+          "file": "test_cache_hs.py",
+          "name": "test_hs_06_empty_search_lists_cached_names"
+        }
+      ]
+    },
+    "HS-07": {
+      "acs": [
+        "AC-056"
+      ],
+      "tests": [
+        {
+          "file": "test_system_cache_hs.py",
+          "name": "test_hs_07_empty_data_dir_entry_skipped"
+        }
+      ]
+    },
+    "HS-08": {
+      "acs": [
+        "AC-056",
+        "AC-048"
+      ],
+      "tests": [
+        {
+          "file": "test_system_cache_hs.py",
+          "name": "test_hs_08_data_dir_without_tldr_subdir_skipped"
+        }
+      ]
+    },
+    "HS-09": {
+      "acs": [
+        "AC-050"
+      ],
+      "tests": [
+        {
+          "file": "test_cache_hs.py",
+          "name": "test_hs_09_invalid_max_age_uses_default"
+        }
+      ]
+    },
+    "HS-10": {
+      "acs": [
+        "AC-035"
+      ],
+      "tests": [
+        {
+          "file": "test_lookup_hs.py",
+          "name": "test_hs_10_percent_encoded_page_name_fetched"
+        }
+      ]
+    },
+    "HS-11": {
+      "acs": [
+        "AC-052"
+      ],
+      "tests": [
+        {
+          "file": "test_render_hs.py",
+          "name": "test_hs_11_crlf_file_renders_without_carriage_returns"
+        }
+      ]
+    },
+    "HS-12": {
+      "acs": [
+        "AC-054"
+      ],
+      "tests": [
+        {
+          "file": "test_update_hs.py",
+          "name": "test_hs_12_update_skips_escaping_entries"
+        }
+      ]
+    }
+  }
+}

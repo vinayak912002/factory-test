@@ -1,0 +1,138 @@
+{
+  "format": "factory-pull-request/1",
+  "kind": "pull_request",
+  "id": "TLDR-14",
+  "title": "TLDR-14 Language selection",
+  "body": "Story: TLDR-14\nRun: e8c06681-bb43-4ffa-8f7c-947cf9b32685\nAcceptance criteria: AC-020, AC-021, AC-022\n\nTasks:\n- TLDR-15: Language resolution (AC-020, AC-021, AC-022)\n- TLDR-16: Language-aware lookup (AC-020, AC-021, AC-022)\n\nHandoff records: `docs/progress/TLDR-14.md`.\n\nOpened by the software factory. It merges this pull request only after the code review is clean, every test passes, and the traceability check passes.\n",
+  "base": "main",
+  "head": "story/TLDR-14-language-selection",
+  "head_sha": "c703b508257cdc49463feb2f0198b1f840d8e182",
+  "state": "closed",
+  "merged": true,
+  "created_at": "2026-12-01T07:48:14.677625+00:00",
+  "spec": {
+    "run_id": "e8c06681-bb43-4ffa-8f7c-947cf9b32685",
+    "story_key": "TLDR-14",
+    "summary": "Language selection",
+    "branch": "story/TLDR-14-language-selection",
+    "base": "main",
+    "ac_ids": [
+      "AC-020",
+      "AC-021",
+      "AC-022"
+    ],
+    "tasks": [
+      {
+        "key": "TLDR-15",
+        "summary": "Language resolution",
+        "ac_ids": [
+          "AC-020",
+          "AC-021",
+          "AC-022"
+        ]
+      },
+      {
+        "key": "TLDR-16",
+        "summary": "Language-aware lookup",
+        "ac_ids": [
+          "AC-020",
+          "AC-021",
+          "AC-022"
+        ]
+      }
+    ]
+  },
+  "github": {
+    "repo": "vinayak912002/factory-test",
+    "number": 88,
+    "url": "https://github.com/vinayak912002/factory-test/pull/88"
+  },
+  "gate": {
+    "head": "c703b508257cdc49463feb2f0198b1f840d8e182",
+    "base": "8c532e1f51c7c0bd9f6e6b3136094c9878b285b0",
+    "ok": true,
+    "problems": [],
+    "review_round": 1,
+    "traceability": {
+      "story": "TLDR-14",
+      "base": "8c532e1f51c7c0bd9f6e6b3136094c9878b285b0",
+      "head": "c703b508257cdc49463feb2f0198b1f840d8e182",
+      "ok": true,
+      "passing_acs": [
+        "AC-020",
+        "AC-021",
+        "AC-022"
+      ],
+      "missing_acs": [],
+      "not_passing_acs": [],
+      "unlinked_commits": [],
+      "linked_commits": [
+        "1c52dbada6d45c9eafb2f38c9084a435fa6eb928",
+        "750db916aaf881ed15efd0808069b0558cabced2",
+        "eb69049597aef4714a178da03b36e52e7690c787",
+        "c703b508257cdc49463feb2f0198b1f840d8e182"
+      ],
+      "acs": [
+        {
+          "ac": "AC-020",
+          "status": "passing",
+          "test_files": [
+            "tests/language_cli.rs",
+            "tests/language_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-020",
+            "@AC-020:unit"
+          ],
+          "commits": [
+            "750db916aaf881ed15efd0808069b0558cabced2",
+            "eb69049597aef4714a178da03b36e52e7690c787"
+          ]
+        },
+        {
+          "ac": "AC-021",
+          "status": "passing",
+          "test_files": [
+            "tests/language_cli.rs",
+            "tests/language_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-021",
+            "@AC-021:unit"
+          ],
+          "commits": [
+            "750db916aaf881ed15efd0808069b0558cabced2",
+            "eb69049597aef4714a178da03b36e52e7690c787"
+          ]
+        },
+        {
+          "ac": "AC-022",
+          "status": "passing",
+          "test_files": [
+            "tests/language_cli.rs",
+            "tests/language_unit.rs"
+          ],
+          "passing_tests": [
+            "@AC-022",
+            "@AC-022:unit"
+          ],
+          "commits": [
+            "750db916aaf881ed15efd0808069b0558cabced2",
+            "eb69049597aef4714a178da03b36e52e7690c787"
+          ]
+        }
+      ]
+    },
+    "tests": {
+      "@AC-020:unit": "pass",
+      "@AC-021:unit": "pass",
+      "@AC-022:unit": "pass",
+      "@AC-020": "pass",
+      "@AC-021": "pass",
+      "@AC-022": "pass",
+      "suite": "pass"
+    }
+  },
+  "merged_at": "2026-12-01T07:49:53.351843+00:00",
+  "merge_commit": "ef69981ef45ca1a36bc578820ce027e22fc93767"
+}
