@@ -158,6 +158,101 @@ fn test_ac_012__search_prints_case_insensitive_substring_matches_and_exits_zero(
     );
 }
 
+// @AC-012 (BR-11): the search output is exactly the set of matching command names, one per line,
+// with no other names and no extra entries.
+#[test]
+fn test_ac_012__search_output_is_exactly_the_matching_names() {
+    let cache = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
+    write_cached_page(cache.path(), "linux", "git");
+    write_cached_page(cache.path(), "linux", "git-commit");
+    write_cached_page(cache.path(), "linux", "lazygit");
+    write_cached_page(cache.path(), "linux", "ls");
+    let server = Server::new();
+
+    let output = tldr(
+        cache.path(),
+        &data.path().display().to_string(),
+        &server.url(),
+    )
+    .arg("--search")
+    .arg("git")
+    .assert()
+    .success()
+    .code(0)
+    .get_output()
+    .stdout
+    .clone();
+
+    assert_eq!(
+        stdout_names(&output),
+        names(&["git", "git-commit", "lazygit"]),
+        "AC-012: --search git prints exactly the cached names that contain git, one per line"
+    );
+}
+
+// @AC-012 (BR-11): the keyword is matched case-insensitively, so an uppercase keyword finds
+// lowercase command names as well as mixed-case ones.
+#[test]
+fn test_ac_012__search_keyword_case_does_not_matter() {
+    let cache = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
+    write_cached_page(cache.path(), "linux", "git");
+    write_cached_page(cache.path(), "linux", "GitTool");
+    write_cached_page(cache.path(), "linux", "ls");
+    let server = Server::new();
+
+    let output = tldr(
+        cache.path(),
+        &data.path().display().to_string(),
+        &server.url(),
+    )
+    .arg("--search")
+    .arg("GIT")
+    .assert()
+    .success()
+    .code(0)
+    .get_output()
+    .stdout
+    .clone();
+
+    assert_eq!(
+        stdout_names(&output),
+        names(&["git", "GitTool"]),
+        "AC-012: --search GIT matches git and GitTool case-insensitively and nothing else"
+    );
+}
+
+// @AC-012 (BR-11): the match is against command names, not against the text of the pages.
+#[test]
+fn test_ac_012__search_does_not_match_page_body_text() {
+    let cache = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
+    write_cached_page(cache.path(), "linux", "ls");
+    let body_only = cache
+        .path()
+        .join("tldr")
+        .join("pages")
+        .join("linux")
+        .join("tar.md");
+    fs::write(
+        &body_only,
+        "# tar\n\n> Works with git repositories.\n\n- Archive:\n\n`tar -c`\n",
+    )
+    .expect("write page");
+    let server = Server::new();
+
+    tldr(
+        cache.path(),
+        &data.path().display().to_string(),
+        &server.url(),
+    )
+    .arg("--search")
+    .arg("git")
+    .assert()
+    .code(1);
+}
+
 // @AC-013 (BR-11): `tldr --search zzz_no_match_xyz` exits 1 and prints a no-match message.
 #[test]
 fn test_ac_013__search_without_matches_exits_one_with_message() {
