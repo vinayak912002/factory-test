@@ -26,6 +26,7 @@ fn test_ac_002__words_join_to_git_commit_page_and_exit_zero() {
         )
         .with_status(200)
         .with_body(GIT_COMMIT_PAGE)
+        .expect_at_least(1)
         .create();
 
     tldr(&cache, &server.url())
@@ -63,6 +64,7 @@ fn test_ac_035__custom_source_location_builds_fetch_url() {
         .mock("GET", Matcher::Regex(r"^/pages/[^/]+/ls\.md$".to_string()))
         .with_status(200)
         .with_body(LS_PAGE)
+        .expect_at_least(1)
         .create();
     let source = format!("{}/pages/", server.url());
 
@@ -80,6 +82,7 @@ fn test_ac_036__source_flag_overrides_page_source_for_one_invocation() {
         .mock("GET", Matcher::Regex(r"^/[^/]+/ls\.md$".to_string()))
         .with_status(200)
         .with_body(LS_PAGE)
+        .expect_at_least(1)
         .create();
 
     tldr(&cache, "http://127.0.0.1:9")
@@ -104,6 +107,7 @@ fn test_ac_037__user_agent_header_starts_with_tldr_rust_client() {
         )
         .with_status(200)
         .with_body(LS_PAGE)
+        .expect_at_least(1)
         .create();
 
     tldr(&cache, &server.url())
@@ -134,6 +138,7 @@ fn assert_max_age_is_ignored(value: &str) {
         .mock("GET", Matcher::Regex(r"^/[^/]+/ls\.md$".to_string()))
         .with_status(200)
         .with_body(LS_PAGE)
+        .expect_at_least(1)
         .create();
 
     tldr(&cache, &server.url())
