@@ -151,22 +151,22 @@ fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Resul
     let config = Config::from_env();
     let fetcher = PageFetcher::new(&config)?;
     let source = args.source.as_deref().unwrap_or(&config.pages_source);
-    let mut platforms = platform_list(args.platform.as_deref());
-    if platforms[0] == "common" {
-        platforms.truncate(1);
-    }
+    let platforms = platform_list(args.platform.as_deref());
     let mut hits: Vec<(String, Vec<u8>)> = Vec::new();
+    let mut first_error = None;
     for platform in &platforms {
         match fetcher.fetch_page(&command, platform, "en", source) {
             Ok(Some(bytes)) => hits.push((platform.clone(), bytes)),
             Ok(None) => {}
-            Err(error) if hits.is_empty() => {
-                return Err(error).with_context(|| format!("could not fetch `{command}`"));
+            Err(error) => {
+                first_error.get_or_insert(error);
             }
-            Err(_) => {}
         }
     }
     let Some((shown, bytes)) = hits.first() else {
+        if let Some(error) = first_error {
+            return Err(error).with_context(|| format!("could not fetch `{command}`"));
+        }
         eprintln!("`{command}` documentation is not available.");
         eprintln!(
             "If you want to contribute it, feel free to send a pull request to: {CONTRIBUTE_URL}"
