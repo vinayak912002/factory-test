@@ -41,6 +41,14 @@ fn linux_ls_mock_never_hit(server: &mut Server, body: &str) -> Mock {
         .create()
 }
 
+// An empty `tldr` directory under the data dir is the system cache, so BR-07's
+// /usr/share/tldr fallback is never reached on a host that has those pages installed.
+fn data_dir_with_tldr() -> TempDir {
+    let data = TempDir::new().expect("temp dir");
+    fs::create_dir(data.path().join("tldr")).expect("make empty system cache dir");
+    data
+}
+
 fn write_page(tldr_root: &Path, bytes: &[u8]) -> PathBuf {
     let path = tldr_root.join("pages").join("linux").join("ls.md");
     fs::create_dir_all(path.parent().expect("page has a parent dir")).expect("make page dir");
@@ -53,7 +61,7 @@ fn write_page(tldr_root: &Path, bytes: &[u8]) -> PathBuf {
 #[test]
 fn test_ac_001__ls_renders_coloured_page_and_exits_zero() {
     let cache = TempDir::new().expect("temp dir");
-    let data = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
     let mut server = Server::new();
     let page = ls_mock(&mut server, LS_PAGE, 1);
 
@@ -77,7 +85,7 @@ fn test_ac_001__ls_renders_coloured_page_and_exits_zero() {
 #[test]
 fn test_ac_033__max_age_zero_fetches_cached_page_over_network() {
     let cache = TempDir::new().expect("temp dir");
-    let data = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
     write_page(&cache.path().join("tldr"), CACHED_PAGE.as_bytes());
     let data_dirs = data.path().display().to_string();
     let mut server = Server::new();
@@ -104,7 +112,7 @@ fn test_ac_033__max_age_zero_fetches_cached_page_over_network() {
 #[test]
 fn test_ac_034__cache_disabled_fetches_and_leaves_cache_file_alone() {
     let cache = TempDir::new().expect("temp dir");
-    let data = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
     let path = write_page(&cache.path().join("tldr"), CACHED_PAGE.as_bytes());
     let mut server = Server::new();
     let page = ls_mock(&mut server, NETWORK_PAGE, 1);
@@ -157,7 +165,7 @@ fn test_ac_048__system_cache_page_served_without_freshness_check() {
 #[test]
 fn test_ac_051__empty_cached_page_is_fetched_again_and_stored() {
     let cache = TempDir::new().expect("temp dir");
-    let data = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
     let path = write_page(&cache.path().join("tldr"), b"");
     let mut server = Server::new();
     let page = ls_mock(&mut server, LS_PAGE, 1);
@@ -184,7 +192,7 @@ fn test_ac_051__empty_cached_page_is_fetched_again_and_stored() {
 #[test]
 fn test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored() {
     let cache = TempDir::new().expect("temp dir");
-    let data = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
     let path = write_page(&cache.path().join("tldr"), &[0xff, 0xfe, b'#', 0x80]);
     let mut server = Server::new();
     let page = ls_mock(&mut server, LS_PAGE, 1);
@@ -212,7 +220,7 @@ fn test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored() {
 #[test]
 fn test_ac_055__read_only_user_cache_renders_page_and_exits_zero() {
     let cache = TempDir::new().expect("temp dir");
-    let data = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
     fs::write(cache.path().join("tldr"), b"not a directory")
         .expect("make cache root a regular file");
     let mut server = Server::new();
