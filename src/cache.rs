@@ -1,8 +1,13 @@
 use std::fs;
-use std::path::PathBuf;
-use std::time::{Duration, SystemTime};
+use std::path::{Component, Path, PathBuf};
+use std::time::SystemTime;
 
 use crate::config::Config;
+
+fn is_plain_name(name: &str) -> bool {
+    let mut parts = Path::new(name).components();
+    matches!(parts.next(), Some(Component::Normal(_))) && parts.next().is_none()
+}
 
 pub struct LocalCache {
     root: PathBuf,
@@ -57,6 +62,13 @@ impl LocalCache {
             .join(format!("{command}.md"))
     }
 
+    fn safe_page_path(&self, command: &str, platform: &str, language: &str) -> Option<PathBuf> {
+        [command, platform, language]
+            .iter()
+            .all(|name| is_plain_name(name))
+            .then(|| self.page_path(command, platform, language))
+    }
+
     pub fn is_fresh(
         &self,
         command: &str,
@@ -67,21 +79,24 @@ impl LocalCache {
         if self.system {
             return true;
         }
-        let path = self.page_path(command, platform, language);
+        let Some(path) = self.safe_page_path(command, platform, language) else {
+            return false;
+        };
         let Ok(modified) = fs::metadata(path).and_then(|meta| meta.modified()) else {
             return false;
         };
         let Ok(age) = SystemTime::now().duration_since(modified) else {
             return false;
         };
-        age < Duration::from_secs(max_age_hours * 3600)
+        age.as_secs() / 3600 < max_age_hours
     }
 
     pub fn load_page(&self, command: &str, platform: &str, language: &str) -> Option<Vec<u8>> {
         if !self.enabled {
             return None;
         }
-        let bytes = fs::read(self.page_path(command, platform, language)).ok()?;
+        let path = self.safe_page_path(command, platform, language)?;
+        let bytes = fs::read(path).ok()?;
         if bytes.is_empty() || std::str::from_utf8(&bytes).is_err() {
             return None;
         }
@@ -92,7 +107,9 @@ impl LocalCache {
         if !self.enabled || self.system {
             return;
         }
-        let path = self.page_path(command, platform, language);
+        let Some(path) = self.safe_page_path(command, platform, language) else {
+            return;
+        };
         if let Some(parent) = path.parent() {
             let _ = fs::create_dir_all(parent);
         }
