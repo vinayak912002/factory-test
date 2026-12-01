@@ -1,3 +1,5 @@
+#![allow(non_snake_case)]
+
 use std::io::{Cursor, Write};
 
 use tldr::fetch::extract_bundle;

@@ -1,3 +1,5 @@
+#![allow(non_snake_case)]
+
 use std::fs;
 use std::io::{Cursor, Write};
 use std::path::{Path, PathBuf};
@@ -54,15 +56,18 @@ fn bundle_mock(server: &mut Server, path: &str, zip_bytes: Vec<u8>) -> Mock {
         .create()
 }
 
-// Any request to this server fails the test: the network must not be used.
 fn offline_server() -> ServerGuard {
-    let mut server = Server::new();
+    Server::new()
+}
+
+// Any request to this server fails the test: the network must not be used. The returned mock
+// must be asserted at the end of the test.
+fn no_request_mock(server: &mut ServerGuard) -> Mock {
     server
         .mock("GET", Matcher::Any)
         .with_status(500)
         .expect(0)
-        .create();
-    server
+        .create()
 }
 
 fn cached_page(cache: &Path, language_dir: &str, platform: &str, command: &str) -> PathBuf {
@@ -98,11 +103,13 @@ fn test_ac_006__update_fills_cache_and_exits_zero() {
     let zip_bytes = bundle(&[("linux/ls.md", LS_PAGE), ("common/tar.md", TAR_PAGE)]);
     let download = bundle_mock(&mut server, "/tldr-pages.en.zip", zip_bytes);
     let download_url = format!("{}/tldr.zip", server.url());
+    let mut offline = offline_server();
+    let no_request = no_request_mock(&mut offline);
 
     tldr(
         cache.path(),
         &data.path().display().to_string(),
-        &offline_server().url(),
+        &offline.url(),
         &download_url,
     )
     .arg("--update")
@@ -111,6 +118,7 @@ fn test_ac_006__update_fills_cache_and_exits_zero() {
     .code(0);
 
     download.assert();
+    no_request.assert();
     assert_eq!(
         fs::read_to_string(cached_page(cache.path(), "pages", "linux", "ls")).expect("ls cached"),
         LS_PAGE
@@ -133,11 +141,13 @@ fn test_ac_007__ls_after_update_is_served_from_cache_offline() {
     let download = bundle_mock(&mut server, "/tldr-pages.en.zip", zip_bytes);
     let download_url = format!("{}/tldr.zip", server.url());
     let data_dirs = data.path().display().to_string();
+    let mut first_offline = offline_server();
+    let first_no_request = no_request_mock(&mut first_offline);
 
     tldr(
         cache.path(),
         &data_dirs,
-        &offline_server().url(),
+        &first_offline.url(),
         &download_url,
     )
     .arg("--update")
@@ -145,14 +155,17 @@ fn test_ac_007__ls_after_update_is_served_from_cache_offline() {
     .success()
     .code(0);
     download.assert();
+    first_no_request.assert();
 
-    let offline = offline_server();
+    let mut offline = offline_server();
+    let no_request = no_request_mock(&mut offline);
     tldr(cache.path(), &data_dirs, &offline.url(), &offline.url())
         .arg("ls")
         .assert()
         .success()
         .code(0)
         .stdout(predicate::str::contains("List all files"));
+    no_request.assert();
 }
 
 // @AC-049 (BR-08, BR-02): `tldr --update ls` updates the cache, then renders the `ls` page and exits 0.
@@ -164,7 +177,8 @@ fn test_ac_049__update_with_command_renders_page_after_updating() {
     let zip_bytes = bundle(&[("linux/ls.md", LS_PAGE)]);
     let download = bundle_mock(&mut server, "/tldr-pages.en.zip", zip_bytes);
     let download_url = format!("{}/tldr.zip", server.url());
-    let offline = offline_server();
+    let mut offline = offline_server();
+    let no_request = no_request_mock(&mut offline);
 
     tldr(
         cache.path(),
@@ -180,6 +194,7 @@ fn test_ac_049__update_with_command_renders_page_after_updating() {
     .stdout(predicate::str::contains("List all files"));
 
     download.assert();
+    no_request.assert();
     assert!(cached_page(cache.path(), "pages", "linux", "ls").is_file());
 }
 
@@ -198,11 +213,13 @@ fn test_ac_053__missing_language_bundle_warns_and_keeps_other_language() {
     let zip_bytes = bundle(&[("linux/ls.md", LS_PAGE)]);
     let download = bundle_mock(&mut server, "/tldr-pages.en.zip", zip_bytes);
     let download_url = format!("{}/tldr.zip", server.url());
+    let mut offline = offline_server();
+    let no_request = no_request_mock(&mut offline);
 
     tldr(
         cache.path(),
         &data.path().display().to_string(),
-        &offline_server().url(),
+        &offline.url(),
         &download_url,
     )
     .arg("--update")
@@ -211,11 +228,12 @@ fn test_ac_053__missing_language_bundle_warns_and_keeps_other_language() {
     .assert()
     .success()
     .code(0)
-    .stderr(predicate::str::contains("warning"))
-    .stderr(predicate::str::contains("de"));
+    .stderr(predicate::str::is_match(r"(?i)warning").expect("valid regex"))
+    .stderr(predicate::str::is_match(r"\bde\b").expect("valid regex"));
 
     missing.assert();
     download.assert();
+    no_request.assert();
     assert!(cached_page(cache.path(), "pages", "linux", "ls").is_file());
 }
 
@@ -237,11 +255,13 @@ fn test_ac_054__unsafe_bundle_entries_are_not_written_and_other_pages_stored() {
     let mut server = Server::new();
     let download = bundle_mock(&mut server, "/tldr-pages.en.zip", zip_bytes);
     let download_url = format!("{}/tldr.zip", server.url());
+    let mut offline = offline_server();
+    let no_request = no_request_mock(&mut offline);
 
     tldr(
         &cache,
         &data.path().display().to_string(),
-        &offline_server().url(),
+        &offline.url(),
         &download_url,
     )
     .arg("--update")
@@ -250,6 +270,7 @@ fn test_ac_054__unsafe_bundle_entries_are_not_written_and_other_pages_stored() {
     .code(0);
 
     download.assert();
+    no_request.assert();
     assert_eq!(
         fs::read_to_string(cached_page(&cache, "pages", "linux", "ls")).expect("ls cached"),
         LS_PAGE

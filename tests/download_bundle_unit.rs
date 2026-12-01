@@ -1,3 +1,5 @@
+#![allow(non_snake_case)]
+
 use mockito::Server;
 use tldr::config::Config;
 use tldr::fetch::PageFetcher;
