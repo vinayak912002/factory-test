@@ -6,6 +6,7 @@ use clap::{ArgAction, CommandFactory, Parser};
 
 use crate::config::Config;
 use crate::fetch::PageFetcher;
+use crate::language::resolve_languages;
 use crate::platform::{platform_list, VALID_PLATFORMS};
 use crate::render::{render_page, ColorScheme, DisplayMode};
 
@@ -152,13 +153,19 @@ fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Resul
     let fetcher = PageFetcher::new(&config)?;
     let source = args.source.as_deref().unwrap_or(&config.pages_source);
     let platforms = platform_list(args.platform.as_deref());
+    let languages = resolve_languages(args.language.as_deref());
     let mut hits: Vec<(String, Vec<u8>)> = Vec::new();
     for platform in &platforms {
-        match fetcher.fetch_page(&command, platform, "en", source) {
-            Ok(Some(bytes)) => hits.push((platform.clone(), bytes)),
-            Ok(None) => {}
-            Err(error) => {
-                return Err(error).with_context(|| format!("could not fetch `{command}`"));
+        for language in &languages {
+            match fetcher.fetch_page(&command, platform, language, source) {
+                Ok(Some(bytes)) => {
+                    hits.push((platform.clone(), bytes));
+                    break;
+                }
+                Ok(None) => {}
+                Err(error) => {
+                    return Err(error).with_context(|| format!("could not fetch `{command}`"));
+                }
             }
         }
     }
