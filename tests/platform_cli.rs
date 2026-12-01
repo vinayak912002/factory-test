@@ -124,7 +124,7 @@ fn test_ac_019__invalid_env_platform_warns_in_yellow_and_proceeds() {
 
     tldr(&cache, &server.url())
         .env("TLDR_PLATFORM", "invalid_xyz")
-        .arg("ls")
+        .args(["-c", "ls"])
         .assert()
         .success()
         .code(0)
@@ -137,15 +137,10 @@ fn test_ac_019__invalid_env_platform_warns_in_yellow_and_proceeds() {
 fn test_ac_045__page_from_non_current_platform_warns_naming_it() {
     let cache = TempDir::new().expect("temp dir");
     let mut server = Server::new();
-    let origin = if detect_platform() == "osx" {
-        "windows"
+    let (origin, page, description) = if detect_platform() == "osx" {
+        ("windows", WINDOWS_PAGE, "Windows platform page.")
     } else {
-        "osx"
-    };
-    let page = if origin == "osx" {
-        OSX_PAGE
-    } else {
-        WINDOWS_PAGE
+        ("osx", OSX_PAGE, "OSX platform page.")
     };
     let _mocks = serve_pages(&mut server, "ls", &[(origin, page)]);
 
@@ -154,9 +149,7 @@ fn test_ac_045__page_from_non_current_platform_warns_naming_it() {
         .assert()
         .success()
         .code(0)
-        .stdout(predicate::str::contains(
-            page.lines().nth(2).unwrap_or_default(),
-        ))
+        .stdout(predicate::str::contains(description))
         .stderr(predicate::str::contains(origin));
 }
 
@@ -181,20 +174,22 @@ fn test_ac_045__explicit_platform_flag_prints_no_origin_warning() {
 fn test_ac_046__multiple_platforms_with_page_prints_note_listing_others() {
     let cache = TempDir::new().expect("temp dir");
     let mut server = Server::new();
-    let others: Vec<&str> = ["osx", "windows"]
-        .into_iter()
-        .filter(|p| *p != detect_platform())
+    let mut platforms = vec!["osx", "windows", detect_platform()];
+    platforms.sort();
+    platforms.dedup();
+    let served: Vec<(&str, &str)> = platforms
+        .iter()
+        .map(|p| (*p, if *p == "osx" { OSX_PAGE } else { WINDOWS_PAGE }))
         .collect();
-    let mut served = vec![(detect_platform(), DETECTED_PAGE)];
-    served.extend(others.iter().map(|p| (*p, OSX_PAGE)));
+    let others: Vec<&str> = platforms.into_iter().filter(|p| *p != "osx").collect();
     let _mocks = serve_pages(&mut server, "ls", &served);
 
     let mut assertion = tldr(&cache, &server.url())
-        .arg("ls")
+        .args(["--platform", "osx", "ls"])
         .assert()
         .success()
         .code(0)
-        .stdout(predicate::str::contains("Detected platform page."));
+        .stdout(predicate::str::contains("OSX platform page."));
     for other in &others {
         assertion = assertion.stderr(predicate::str::contains(*other));
     }
