@@ -23,6 +23,7 @@ fn serve_option_page(server: &mut Server) -> mockito::Mock {
         .mock("GET", Matcher::Regex(r"^/[^/]+/ls\.md$".to_string()))
         .with_status(200)
         .with_body(OPTION_PAGE)
+        .expect_at_least(1)
         .create()
 }
 
