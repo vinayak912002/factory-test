@@ -71,6 +71,9 @@ impl LocalCache {
         let mut names = BTreeSet::new();
         for language in languages {
             for platform in platforms {
+                if !is_plain_name(language) || !is_plain_name(platform) {
+                    continue;
+                }
                 let dir = self.root.join(pages_dir_name(language)).join(platform);
                 let Ok(entries) = fs::read_dir(dir) else {
                     continue;
