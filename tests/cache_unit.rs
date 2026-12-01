@@ -107,7 +107,9 @@ fn test_ac_051__unit__empty_page_is_missing() {
     let home = TempDir::new().expect("temp dir");
     with_env(&[], || {
         let cache = user_cache_at(home.path());
-        let path = cache.page_path("ls", "linux", "en");
+        let path = cache
+            .page_path("ls", "linux", "en")
+            .expect("a user cache path");
         fs::create_dir_all(path.parent().expect("page has a parent dir")).expect("make page dir");
 
         fs::write(&path, b"").expect("write empty page");
@@ -130,7 +132,9 @@ fn test_ac_051__unit__non_utf8_page_is_missing() {
     let home = TempDir::new().expect("temp dir");
     with_env(&[], || {
         let cache = user_cache_at(home.path());
-        let path = cache.page_path("ls", "linux", "en");
+        let path = cache
+            .page_path("ls", "linux", "en")
+            .expect("a user cache path");
         fs::create_dir_all(path.parent().expect("page has a parent dir")).expect("make page dir");
 
         fs::write(&path, [0xff, 0xfe, b'#', 0x80]).expect("write non-utf8 page");
@@ -163,7 +167,10 @@ fn test_ac_055__unit__store_into_unwritable_cache_returns_and_writes_nothing() {
             "BR-36: a page that could not be stored is not in the cache"
         );
         assert!(
-            !cache.page_path("ls", "linux", "en").exists(),
+            !cache
+                .page_path("ls", "linux", "en")
+                .expect("a user cache path")
+                .exists(),
             "BR-36: no page file is written into an unwritable cache"
         );
     });

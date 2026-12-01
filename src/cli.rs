@@ -120,6 +120,11 @@ fn update_cache(config: &Config, languages: &[String]) -> anyhow::Result<()> {
     }
     let fetcher = PageFetcher::new(config)?;
     let cache = LocalCache::new(config);
+    if !cache.has_dir() {
+        eprintln!(
+            "warning: no user cache directory (set XDG_CACHE_HOME or HOME); `--update` stores nothing"
+        );
+    }
     for language in languages {
         let url = build_bundle_url(&config.download_cache, language);
         match fetcher.download_bundle(language, &url)? {

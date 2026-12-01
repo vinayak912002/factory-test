@@ -20,7 +20,10 @@ fn pages_dir_name(language: &str) -> String {
 }
 
 pub struct LocalCache {
-    root: PathBuf,
+    /// `None` when no user cache directory can be found (no `XDG_CACHE_HOME`, no `HOME`,
+    /// and no home directory for the user): nothing is read, stored, listed, or cleared,
+    /// and pages are still fetched and shown (BR-36).
+    root: Option<PathBuf>,
     enabled: bool,
     system: bool,
 }
@@ -28,19 +31,28 @@ pub struct LocalCache {
 impl LocalCache {
     pub fn new(config: &Config) -> Self {
         let cache_home = match std::env::var_os("XDG_CACHE_HOME") {
-            Some(dir) => PathBuf::from(dir),
+            Some(dir) => Some(PathBuf::from(dir)),
             None => match std::env::var_os("HOME") {
-                Some(home) => PathBuf::from(home).join(".cache"),
-                None => dirs::home_dir()
-                    .expect("a home directory is required for the user cache")
-                    .join(".cache"),
+                Some(home) => Some(PathBuf::from(home).join(".cache")),
+                None => dirs::home_dir().map(|home| home.join(".cache")),
             },
         };
         Self {
-            root: cache_home.join("tldr"),
+            root: cache_home.map(|dir| dir.join("tldr")),
             enabled: config.use_cache,
             system: false,
         }
+    }
+
+    /// Whether this cache has a directory to read and store pages in.
+    pub fn has_dir(&self) -> bool {
+        self.root.is_some()
+    }
+
+    fn pages_dir(&self, language: &str) -> Option<PathBuf> {
+        self.root
+            .as_ref()
+            .map(|root| root.join(pages_dir_name(language)))
     }
 
     pub fn system_cache() -> Option<Self> {
@@ -54,17 +66,16 @@ impl LocalCache {
                 usr.is_dir().then_some(usr)
             })?;
         Some(Self {
-            root,
+            root: Some(root),
             enabled: true,
             system: true,
         })
     }
 
-    pub fn page_path(&self, command: &str, platform: &str, language: &str) -> PathBuf {
-        self.root
-            .join(pages_dir_name(language))
-            .join(platform)
-            .join(format!("{command}.md"))
+    /// The page's file in this cache, or `None` when there is no cache directory.
+    pub fn page_path(&self, command: &str, platform: &str, language: &str) -> Option<PathBuf> {
+        self.pages_dir(language)
+            .map(|dir| dir.join(platform).join(format!("{command}.md")))
     }
 
     pub fn list_commands(&self, platforms: &[String], languages: &[String]) -> Vec<String> {
@@ -74,8 +85,10 @@ impl LocalCache {
                 if !is_plain_name(language) || !is_plain_name(platform) {
                     continue;
                 }
-                let dir = self.root.join(pages_dir_name(language)).join(platform);
-                let Ok(entries) = fs::read_dir(dir) else {
+                let Some(dir) = self.pages_dir(language) else {
+                    return Vec::new();
+                };
+                let Ok(entries) = fs::read_dir(dir.join(platform)) else {
                     continue;
                 };
                 for entry in entries.flatten() {
@@ -92,7 +105,10 @@ impl LocalCache {
 
     pub fn clear(&self, languages: &[String]) -> anyhow::Result<()> {
         for language in languages {
-            match fs::remove_dir_all(self.root.join(pages_dir_name(language))) {
+            let Some(dir) = self.pages_dir(language) else {
+                return Ok(());
+            };
+            match fs::remove_dir_all(dir) {
                 Ok(()) => {}
                 Err(error) if error.kind() == ErrorKind::NotFound => {}
                 Err(error) => return Err(error.into()),
@@ -102,10 +118,13 @@ impl LocalCache {
     }
 
     fn safe_page_path(&self, command: &str, platform: &str, language: &str) -> Option<PathBuf> {
-        [command, platform, language]
+        if ![command, platform, language]
             .iter()
             .all(|name| is_plain_name(name))
-            .then(|| self.page_path(command, platform, language))
+        {
+            return None;
+        }
+        self.page_path(command, platform, language)
     }
 
     pub fn is_fresh(

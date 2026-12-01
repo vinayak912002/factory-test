@@ -62,7 +62,9 @@ fn test_ac_007__unit__page_modified_169_hours_ago_is_stale() {
     with_env(&[], || {
         let cache = user_cache_at(home.path());
         cache.store_page(b"# ls\n\n> Old.\n", "ls", "linux", "en");
-        let page = cache.page_path("ls", "linux", "en");
+        let page = cache
+            .page_path("ls", "linux", "en")
+            .expect("a user cache path");
         let modified = SystemTime::now() - Duration::from_secs(169 * 3600);
         File::options()
             .write(true)
