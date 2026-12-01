@@ -24,15 +24,21 @@ fn tldr(cache: &Path, data_dirs: &str, source: &str) -> Command {
 }
 
 fn ls_mock(server: &mut Server, body: &str, hits: usize) -> Mock {
-    let mock = server
+    server
         .mock("GET", Matcher::Regex(r"^/[^/]+/ls\.md$".to_string()))
         .with_status(200)
-        .with_body(body);
-    if hits == 0 {
-        mock.expect(0).create()
-    } else {
-        mock.expect_at_least(hits).create()
-    }
+        .with_body(body)
+        .expect_at_least(hits)
+        .create()
+}
+
+fn linux_ls_mock_never_hit(server: &mut Server, body: &str) -> Mock {
+    server
+        .mock("GET", "/linux/ls.md")
+        .with_status(200)
+        .with_body(body)
+        .expect(0)
+        .create()
 }
 
 fn write_page(tldr_root: &Path, bytes: &[u8]) -> PathBuf {
@@ -130,7 +136,7 @@ fn test_ac_048__system_cache_page_served_without_freshness_check() {
     let data = TempDir::new().expect("temp dir");
     write_page(&data.path().join("tldr"), SYSTEM_PAGE.as_bytes());
     let mut server = Server::new();
-    let page = ls_mock(&mut server, NETWORK_PAGE, 0);
+    let page = linux_ls_mock_never_hit(&mut server, NETWORK_PAGE);
 
     tldr(
         cache.path(),
@@ -239,7 +245,7 @@ fn test_ac_056__empty_data_dir_entry_ignores_current_directory_tldr() {
     write_page(&share.path().join("tldr"), b"# ls\n\n> FROM SHARE.\n");
     let data_dirs = format!(":{}", share.path().display());
     let mut server = Server::new();
-    let page = ls_mock(&mut server, NETWORK_PAGE, 0);
+    let page = linux_ls_mock_never_hit(&mut server, NETWORK_PAGE);
 
     tldr(cache.path(), &data_dirs, &server.url())
         .current_dir(&cwd)
