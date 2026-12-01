@@ -1,5 +1,4 @@
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
 use assert_cmd::Command;
@@ -200,13 +199,13 @@ fn test_ac_051__non_utf8_cached_page_is_fetched_again_and_stored() {
 }
 
 // @AC-055 (BR-36, BR-05): with a user cache directory that cannot be written to, `tldr ls` renders the page and exits 0.
+// The cache root is a regular file, so no page directory can be created under it, whoever runs the test.
 #[test]
 fn test_ac_055__read_only_user_cache_renders_page_and_exits_zero() {
     let cache = TempDir::new().expect("temp dir");
     let data = TempDir::new().expect("temp dir");
-    let root = cache.path().join("tldr");
-    fs::create_dir(&root).expect("make cache root");
-    fs::set_permissions(&root, fs::Permissions::from_mode(0o555)).expect("make root read-only");
+    fs::write(cache.path().join("tldr"), b"not a directory")
+        .expect("make cache root a regular file");
     let mut server = Server::new();
     let page = ls_mock(&mut server, LS_PAGE, 1);
 
@@ -222,8 +221,6 @@ fn test_ac_055__read_only_user_cache_renders_page_and_exits_zero() {
     .stdout(predicate::str::contains("List all files"))
     .stderr(predicate::str::contains("cache").not());
 
-    fs::set_permissions(&root, fs::Permissions::from_mode(0o755))
-        .expect("restore root permissions");
     page.assert();
 }
 

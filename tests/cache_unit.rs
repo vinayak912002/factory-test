@@ -1,5 +1,4 @@
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::sync::Mutex;
 
@@ -148,13 +147,13 @@ fn test_ac_051__unit__non_utf8_page_is_missing() {
     });
 }
 
-// @AC-055:unit (BR-36): storing into a read-only cache directory returns normally and writes nothing.
+// @AC-055:unit (BR-36): storing into an unwritable cache returns normally and writes nothing.
+// The cache root is a regular file, so no page directory can be created under it, whoever runs the test.
 #[test]
-fn test_ac_055__unit__store_into_read_only_cache_returns_and_writes_nothing() {
+fn test_ac_055__unit__store_into_unwritable_cache_returns_and_writes_nothing() {
     let home = TempDir::new().expect("temp dir");
     let root = home.path().join("tldr");
-    fs::create_dir(&root).expect("make cache root");
-    fs::set_permissions(&root, fs::Permissions::from_mode(0o555)).expect("make root read-only");
+    fs::write(&root, b"not a directory").expect("make cache root a regular file");
 
     with_env(&[], || {
         let cache = user_cache_at(home.path());
@@ -165,12 +164,9 @@ fn test_ac_055__unit__store_into_read_only_cache_returns_and_writes_nothing() {
         );
         assert!(
             !cache.page_path("ls", "linux", "en").exists(),
-            "BR-36: no page file is written into a read-only cache"
+            "BR-36: no page file is written into an unwritable cache"
         );
     });
-
-    fs::set_permissions(&root, fs::Permissions::from_mode(0o755))
-        .expect("restore root permissions");
 }
 
 // @AC-056:unit (BR-07): the system cache skips empty and relative XDG_DATA_DIRS entries.
