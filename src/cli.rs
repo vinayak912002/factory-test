@@ -4,6 +4,7 @@ use anyhow::Context;
 use clap::builder::PossibleValuesParser;
 use clap::{ArgAction, CommandFactory, Parser};
 
+use crate::cache::LocalCache;
 use crate::config::Config;
 use crate::fetch::PageFetcher;
 use crate::language::resolve_languages;
@@ -154,26 +155,37 @@ fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Resul
     let source = args.source.as_deref().unwrap_or(&config.pages_source);
     let platforms = platform_list(args.platform.as_deref());
     let languages = resolve_languages(args.language.as_deref());
+    let user_cache = config.use_cache.then(|| LocalCache::new(&config));
+    let system_cache = config.use_cache.then(LocalCache::system_cache).flatten();
     let mut hits: Vec<(String, Vec<u8>)> = Vec::new();
     for platform in &platforms {
         for language in &languages {
-            match fetcher.fetch_page(&command, platform, language, source) {
-                Ok(Some(bytes)) => {
-                    hits.push((platform.clone(), bytes));
-                    break;
-                }
-                Ok(None) => {}
-                Err(error) => {
-                    return Err(error).with_context(|| format!("could not fetch `{command}`"));
-                }
+            let page = find_page(
+                system_cache.as_ref(),
+                user_cache.as_ref(),
+                &fetcher,
+                &config,
+                source,
+                &command,
+                (platform, language),
+            )?;
+            if let Some(bytes) = page {
+                hits.push((platform.clone(), bytes));
+                break;
             }
         }
     }
     let Some((shown, bytes)) = hits.first() else {
-        eprintln!("`{command}` documentation is not available.");
-        eprintln!(
-            "If you want to contribute it, feel free to send a pull request to: {CONTRIBUTE_URL}"
-        );
+        if config.network_enabled {
+            eprintln!("`{command}` documentation is not available.");
+            eprintln!(
+                "If you want to contribute it, feel free to send a pull request to: {CONTRIBUTE_URL}"
+            );
+        } else {
+            eprintln!(
+                "`{command}` is not cached and network access is disabled (TLDR_NETWORK_ENABLED=0)."
+            );
+        }
         std::process::exit(1);
     };
     output(bytes, args, mode, colors)?;
@@ -182,6 +194,38 @@ fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Resul
     }
     print_other_platforms(&command, &hits[1..]);
     Ok(())
+}
+
+fn find_page(
+    system_cache: Option<&LocalCache>,
+    user_cache: Option<&LocalCache>,
+    fetcher: &PageFetcher,
+    config: &Config,
+    source: &str,
+    command: &str,
+    (platform, language): (&str, &str),
+) -> anyhow::Result<Option<Vec<u8>>> {
+    if let Some(page) = system_cache.and_then(|cache| cache.load_page(command, platform, language))
+    {
+        return Ok(Some(page));
+    }
+    if let Some(cache) = user_cache {
+        if cache.is_fresh(command, platform, language, config.max_cache_age) {
+            if let Some(page) = cache.load_page(command, platform, language) {
+                return Ok(Some(page));
+            }
+        }
+    }
+    if !config.network_enabled {
+        return Ok(None);
+    }
+    let fetched = fetcher
+        .fetch_page(command, platform, language, source)
+        .with_context(|| format!("could not fetch `{command}`"))?;
+    if let (Some(bytes), Some(cache)) = (&fetched, user_cache) {
+        cache.store_page(bytes, command, platform, language);
+    }
+    Ok(fetched)
 }
 
 fn print_other_platforms(command: &str, others: &[(String, Vec<u8>)]) {
