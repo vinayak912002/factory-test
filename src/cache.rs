@@ -103,6 +103,12 @@ impl LocalCache {
         Some(bytes)
     }
 
+    pub fn store_bundle(&self, pages: &[(String, String, Vec<u8>)], language: &str) {
+        for (platform, command, bytes) in pages {
+            self.store_page(bytes, command, platform, language);
+        }
+    }
+
     pub fn store_page(&self, page: &[u8], command: &str, platform: &str, language: &str) {
         if !self.enabled || self.system {
             return;
