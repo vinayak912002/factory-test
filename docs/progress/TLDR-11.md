@@ -47,13 +47,25 @@ Lines marked (agent) are the agent's own notes; the others come from tool output
 
 - Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/fix/2`
 - Commit: none
-- Cost: 0.0062 USD
 
 ### fix attempt 3: failed
 
 - Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/fix/3`
 - Commit: none
-- Cost: 0.0053 USD
+
+### code_reviewer attempt 2: done
+
+- Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/code_reviewer/2`
+- Commit: none
+- Cost: 0.0064 USD
+- Summary (agent): Round 3 review of TLDR-11: lookup, platform_list and warnings match AC-003/004/017/018/019/045/046 and BR-14/15/16/17 with the owner's answers; two minor robustness notes only.
+
+### code_reviewer attempt 3: done
+
+- Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/code_reviewer/3`
+- Commit: none
+- Cost: 0.0091 USD
+- Summary (agent): Round 4 review of TLDR-11: no important findings; four minor points on the BR-17 note wording, swallowed later-platform errors, colour forcing on the BR-16 warning, and fallback ordering when the primary platform is missing.
 
 ## Task TLDR-12
 
