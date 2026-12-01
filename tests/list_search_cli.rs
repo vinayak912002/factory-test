@@ -283,3 +283,96 @@ fn test_ac_013__search_without_matches_exits_one_with_message() {
         "AC-013: a search with no matches must print a no-match message"
     );
 }
+
+// @AC-010 (BR-10): `tldr --list` prints the names cached under `common` when the current platform
+// has no pages, since BR-10's listing covers every platform in the platform list, `common` included.
+#[test]
+fn test_ac_010__list_prints_names_cached_only_under_common() {
+    let cache = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
+    write_cached_page(cache.path(), "common", "tar");
+    write_cached_page(cache.path(), "common", "git");
+    let server = Server::new();
+
+    let output = tldr(
+        cache.path(),
+        &data.path().display().to_string(),
+        &server.url(),
+    )
+    .arg("--list")
+    .assert()
+    .success()
+    .code(0)
+    .get_output()
+    .stdout
+    .clone();
+
+    assert_eq!(
+        stdout_names(&output),
+        names(&["git", "tar"]),
+        "AC-010 (BR-10): --list prints the common-platform names when the current platform has no pages"
+    );
+}
+
+// @AC-012 (BR-11): `--search <part>` finds names cached only under `common` when the current
+// platform has no pages, since the search covers every platform in the platform list.
+#[test]
+fn test_ac_012__search_finds_names_cached_only_under_common() {
+    let cache = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
+    write_cached_page(cache.path(), "common", "git");
+    write_cached_page(cache.path(), "common", "git-commit");
+    write_cached_page(cache.path(), "common", "tar");
+    let server = Server::new();
+
+    let output = tldr(
+        cache.path(),
+        &data.path().display().to_string(),
+        &server.url(),
+    )
+    .arg("--search")
+    .arg("git")
+    .assert()
+    .success()
+    .code(0)
+    .get_output()
+    .stdout
+    .clone();
+
+    assert_eq!(
+        stdout_names(&output),
+        names(&["git", "git-commit"]),
+        "AC-012 (BR-11): --search git prints the matching names cached under common"
+    );
+}
+
+// @AC-012 (BR-11): an empty keyword is a substring of every name, so `--search ""` prints every
+// cached name, including those cached only under `common`, and exits 0.
+#[test]
+fn test_ac_012__search_empty_keyword_prints_names_cached_only_under_common() {
+    let cache = TempDir::new().expect("temp dir");
+    let data = data_dir_with_tldr();
+    write_cached_page(cache.path(), "common", "git");
+    write_cached_page(cache.path(), "common", "tar");
+    let server = Server::new();
+
+    let output = tldr(
+        cache.path(),
+        &data.path().display().to_string(),
+        &server.url(),
+    )
+    .arg("--search")
+    .arg("")
+    .assert()
+    .success()
+    .code(0)
+    .get_output()
+    .stdout
+    .clone();
+
+    assert_eq!(
+        stdout_names(&output),
+        names(&["git", "tar"]),
+        "AC-012 (BR-11): --search \"\" prints every cached name, including the common ones"
+    );
+}
