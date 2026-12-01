@@ -6,7 +6,7 @@ use clap::{ArgAction, CommandFactory, Parser};
 
 use crate::config::Config;
 use crate::fetch::PageFetcher;
-use crate::platform::{detect_platform, VALID_PLATFORMS};
+use crate::platform::{platform_list, VALID_PLATFORMS};
 use crate::render::{render_page, ColorScheme, DisplayMode};
 
 const CONTRIBUTE_URL: &str = "https://github.com/tldr-pages/tldr";
@@ -151,18 +151,47 @@ fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Resul
     let config = Config::from_env();
     let fetcher = PageFetcher::new(&config)?;
     let source = args.source.as_deref().unwrap_or(&config.pages_source);
-    for platform in [detect_platform(), "common"] {
-        let page = fetcher
-            .fetch_page(&command, platform, "en", source)
-            .with_context(|| format!("could not fetch `{command}`"))?;
-        if let Some(bytes) = page {
-            output(&bytes, args, mode, colors)?;
-            return Ok(());
+    let mut platforms = platform_list(args.platform.as_deref());
+    if platforms[0] == "common" {
+        platforms.truncate(1);
+    }
+    let mut hits: Vec<(String, Vec<u8>)> = Vec::new();
+    for platform in &platforms {
+        match fetcher.fetch_page(&command, platform, "en", source) {
+            Ok(Some(bytes)) => hits.push((platform.clone(), bytes)),
+            Ok(None) => {}
+            Err(error) if hits.is_empty() => {
+                return Err(error).with_context(|| format!("could not fetch `{command}`"));
+            }
+            Err(_) => {}
         }
     }
-    eprintln!("`{command}` documentation is not available.");
+    let Some((shown, bytes)) = hits.first() else {
+        eprintln!("`{command}` documentation is not available.");
+        eprintln!(
+            "If you want to contribute it, feel free to send a pull request to: {CONTRIBUTE_URL}"
+        );
+        std::process::exit(1);
+    };
+    output(bytes, args, mode, colors)?;
+    if args.platform.is_none() && shown != &platforms[0] && shown != "common" {
+        eprintln!("warning: `{command}` page comes from the `{shown}` platform");
+    }
+    print_other_platforms(&command, &hits[1..]);
+    Ok(())
+}
+
+fn print_other_platforms(command: &str, others: &[(String, Vec<u8>)]) {
+    if others.is_empty() {
+        return;
+    }
+    let names: Vec<&str> = others
+        .iter()
+        .map(|(platform, _)| platform.as_str())
+        .collect();
     eprintln!(
-        "If you want to contribute it, feel free to send a pull request to: {CONTRIBUTE_URL}"
+        "note: `{command}` is also available for {} other platforms: {}",
+        others.len(),
+        names.join(", ")
     );
-    std::process::exit(1);
 }
