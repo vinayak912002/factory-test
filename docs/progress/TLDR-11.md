@@ -78,13 +78,6 @@ Lines marked (agent) are the agent's own notes; the others come from tool output
 - Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/fix/4`
 - Commit: `f6841e811fe32670dff128c7248e0a0be3040e4e`
 - Files changed: `src/cli.rs`
-- Cost: 0.0072 USD
-- Summary (agent): Fixed R6-F1 (per-platform fetch errors no longer stop the lookup before common) and R6-F2 (removed truncation that dropped non-common platforms when the primary is common) in src/cli.rs; serves BR-03, BR-17, BR-14.
-- Decisions (agent):
-  - R6-F1: if no platform yields a page and at least one fetch errored, the first error is returned with the 'could not fetch' context, so a network failure is still reported rather than shown as 'not available' (rests on BR-03 for the search order).
-  - R6-F2: the search covers the full platform_list when the primary is common, per the owner's answer (2a) to escalation 812cf3d3 (rests on BR-17).
-- Interfaces (agent):
-  - lookup in src/cli.rs (private fn; behaviour change only, signature unchanged)
 - Follow-ups (agent):
   - Tests were not run (blocked by policy); `cargo build --offline` passes.
   - The lookup still requests every platform even after a hit, as the BR-17 count requires.
@@ -93,8 +86,33 @@ Lines marked (agent) are the agent's own notes; the others come from tool output
 
 - Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/code_reviewer/6`
 - Commit: none
-- Cost: 0.0062 USD
-- Summary (agent): Round 7 review of TLDR-11: no important findings; three minor points on swallowed later-platform fetch errors, forced colour on the BR-16 warning, and the BR-17 note wording for a single other platform.
+
+### code_reviewer attempt 7: failed
+
+- Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/code_reviewer/7`
+- Commit: none
+
+### fix attempt 5: done
+
+- Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/fix/5`
+- Commit: `ceabe2b3fe01b85acebc4f673a2c9f522043bdf6`
+- Files changed: `src/cli.rs`
+- Cost: 0.0059 USD
+- Summary (agent): Fixed R8-F1 in src/cli.rs: lookup() returns immediately on a fetch error (AC-038, BR-25), restoring the owner's answer to escalation c5ffde27; R6-F2 full-platform search (BR-17, BR-03) kept.
+- Decisions (agent):
+  - R8-F1: followed owner answer c5ffde27 (dismissed R6-F1 behaviour), so the first fetch error ends the lookup with exit 1 and the 'could not fetch' context, rests on AC-038 and BR-25. The first_error deferral was removed.
+- Interfaces (agent):
+  - lookup in src/cli.rs (private fn; signature unchanged, error-return behaviour on fetch failure restored)
+- Follow-ups (agent):
+  - Tests were not run (blocked by policy); cargo build --offline passes.
+  - Findings R1-F1 and the owner-dismissed items are not touched here; platform_list still accepts any string (CLI is guarded by clap PossibleValuesParser).
+
+### code_reviewer attempt 8: done
+
+- Session: `e8c06681-bb43-4ffa-8f7c-947cf9b32685/TLDR-11/-/code_reviewer/8`
+- Commit: none
+- Cost: 0.0077 USD
+- Summary (agent): Round 9 review: no important findings; two minor points on the BR-16 warning colour handling and the BR-17 note wording.
 
 ## Task TLDR-12
 
