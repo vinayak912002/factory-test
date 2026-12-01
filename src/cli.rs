@@ -1,3 +1,4 @@
+use std::collections::BTreeSet;
 use std::io::{self, IsTerminal, Write};
 
 use anyhow::Context;
@@ -81,7 +82,12 @@ pub fn run() -> anyhow::Result<()> {
         let config = Config::from_env();
         let languages = resolve_languages(args.language.as_deref());
         update_cache(&config, &languages)?;
-        if args.command.is_empty() && args.render.is_none() && !args.clear_cache {
+        if args.command.is_empty()
+            && args.render.is_none()
+            && !args.clear_cache
+            && !args.list
+            && args.search.is_none()
+        {
             return Ok(());
         }
     }
@@ -90,8 +96,14 @@ pub fn run() -> anyhow::Result<()> {
         let languages = resolve_languages(args.language.as_deref());
         return LocalCache::new(&config).clear(&languages);
     }
+    if args.list {
+        return print_command_list(&args);
+    }
     if let Some(path) = &args.render {
         return render_file(path, &args, mode, &colors);
+    }
+    if let Some(keyword) = &args.search {
+        return search_commands(&args, keyword);
     }
     if !args.command.is_empty() {
         return lookup(&args, mode, &colors);
@@ -227,6 +239,48 @@ fn lookup(args: &Args, mode: DisplayMode, colors: &ColorScheme) -> anyhow::Resul
         eprintln!("warning: `{command}` page comes from the `{shown}` platform");
     }
     print_other_platforms(&command, &hits[1..]);
+    Ok(())
+}
+
+fn print_command_list(args: &Args) -> anyhow::Result<()> {
+    for name in cached_command_names(args) {
+        println!("{name}");
+    }
+    Ok(())
+}
+
+fn cached_command_names(args: &Args) -> BTreeSet<String> {
+    let config = Config::from_env();
+    let platforms = platform_list(args.platform.as_deref());
+    let languages = resolve_languages(args.language.as_deref());
+    let primary = &platforms[..1];
+    let user_cache = config.use_cache.then(|| LocalCache::new(&config));
+    let system_cache = config.use_cache.then(LocalCache::system_cache).flatten();
+    let mut names = BTreeSet::new();
+    for cache in [user_cache, system_cache].into_iter().flatten() {
+        names.extend(cache.list_commands(primary, &languages));
+    }
+    names
+}
+
+fn search_commands(args: &Args, keyword: &str) -> anyhow::Result<()> {
+    let names = cached_command_names(args);
+    if names.is_empty() {
+        println!("The cache is empty. Run `tldr --update` to download pages.");
+        return Ok(());
+    }
+    let needle = keyword.to_lowercase();
+    let matches: Vec<&String> = names
+        .iter()
+        .filter(|name| name.to_lowercase().contains(&needle))
+        .collect();
+    if matches.is_empty() {
+        eprintln!("No cached commands match `{keyword}`.");
+        std::process::exit(1);
+    }
+    for name in matches {
+        println!("{name}");
+    }
     Ok(())
 }
 
